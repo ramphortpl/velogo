@@ -65,11 +65,77 @@ REFUSEES = [
     'adb shell mv /sdcard/Android/data/fr.velogo.app /sdcard/ailleurs',
     'python3 -c "import subprocess; subprocess.run([\'adb\', \'uninstall\', \'fr.velogo.app\'])"',
     './gradlew :app:connectedGithubEssaiAndroidTest :app:connectedGithubReleaseAndroidTest',
+    # Ouvrir, arrêter ou modifier l'ancienne appli ou la vraie
+    'adb shell am start -n fr.velogo.app/.MainActivity',
+    'adb -d shell am start -n fr.velogo.mobile/.MainActivity',
+    'adb shell am force-stop fr.velogo.app',
+    'adb -s TELEPHONE-FACTICE shell am force-stop fr.velogo.app',
+    'adb shell monkey -p fr.velogo.app 1',
+    'adb shell pm disable-user --user 0 fr.velogo.app',
+    'adb shell pm suspend fr.velogo.app',
+    'adb shell pm revoke fr.velogo.app android.permission.ACCESS_FINE_LOCATION',
+    'adb shell cmd package suspend fr.velogo.app',
+    'adb shell cmd appops set fr.velogo.app POST_NOTIFICATION deny',
+    'adb shell settings put secure enabled_accessibility_services fr.velogo.app/.Service',
+    'adb shell run-as fr.velogo.app ls',
+    'adb shell "dumpsys package fr.velogo.app; am force-stop fr.velogo.app"',
+    'adb shell dumpsys package fr.velogo.app && adb shell am force-stop fr.velogo.app',
+    'P=fr.velogo.app; adb shell am force-stop $P',
+    'for p in fr.velogo.app; do adb shell am force-stop $p; done',
+    'echo fr.velogo.app | xargs adb shell am force-stop',
+    'bash -c "adb shell am force-stop fr.velogo.app"',
+    'adb shell <<EOF\nam force-stop fr.velogo.app\nEOF',
+    'adb shell kill $(adb shell pidof fr.velogo.app)',
+    'adb push faux.gpx /sdcard/Android/data/fr.velogo.app/files/',
+    'agent-device open fr.velogo.app',
+    'agent-device open fr.velogo.mobile --platform android',
+    'agent-device close fr.velogo.app',
+    'npx -y agent-device@0.22.12 open fr.velogo.app --relaunch',
+    'adb shell cmd activity force-stop fr.velogo.app',
+    'adb shell am start -a android.intent.action.DELETE -d package:fr.velogo.app',
+    'adb shell am instrument -w fr.velogo.app.test/androidx.test.runner.AndroidJUnitRunner',
+    'adb shell dumpsys deviceidle whitelist -fr.velogo.app',
+    'android run --apks=app.apk --activity=fr.velogo.app/.MainActivity',
+    'adb -s emulator-5554 shell getprop && adb shell am force-stop fr.velogo.app',
+    'adb shell input tap 540 1200 && adb shell am force-stop fr.velogo.app',
+    # Une commande sans danger placée devant, dans les mêmes guillemets, ne cache pas la suivante
+    'adb shell "dumpsys package fr.velogo.app; cmd activity force-stop fr.velogo.app"',
+    'adb shell "input tap 540 1200; am force-stop fr.velogo.app"',
+    'adb shell "run-as fr.velogo.mobile.essai ls; rm -rf /sdcard/Download"',
+    'bash -c "adb -s emulator-5554 shell getprop; adb shell am force-stop fr.velogo.app"',
+    'bash -c "adb -s emulator-5554 shell getprop; adb uninstall fr.velogo.app"',
+    # Agir sur toutes les applis d'un coup, VeloGo comprise
+    'adb shell monkey 500',
+    'adb shell am kill-all',
+    'adb shell pm reset-permissions',
+    'adb shell cmd appops reset',
+]
+
+# Permises seulement si la personne répond oui : la question est posée à chaque fois
+DEMANDEES = [
+    'adb install -r app-github-essai.apk',
+    'adb shell input swipe 500 1500 500 500 400',
+    'adb shell input tap 540 1200',
+    'adb -d shell input keyevent KEYCODE_BACK',
+    'adb -s TELEPHONE-FACTICE shell input text bonjour',
+    'adb shell "input swipe 500 1500 500 300"',
+    'adb shell sendevent /dev/input/event2 3 57 0',
+    'adb shell "dumpsys window; input tap 540 1200"',
+    'adb shell getprop \\; input tap 540 1200',
+    'adb shell <<EOF\ninput tap 540 1200\nEOF',
+    'bash -c "adb -s emulator-5554 install essai.apk; adb install essai.apk"',
+    'adb install essai.apk',
+    'adb -s TELEPHONE-FACTICE install -r app/build/outputs/apk/essai.apk',
+    'adb shell pm install /data/local/tmp/essai.apk',
+    'adb -s emulator-5554 install essai.apk && adb install essai.apk',
+    'android install essai.apk',
+    'android run --apks=essai.apk',
+    'android input tap Démarrer',
+    '/opt/android/cli/android --sdk=/opt/android/sdk run --device=TELEPHONE-FACTICE essai.apk',
 ]
 
 PERMISES = [
     'adb devices',
-    'adb install -r app-github-essai.apk',
     'adb uninstall fr.velogo.mobile.essai',
     'adb uninstall fr.velogo.mobile.essai.test',
     'adb shell pm clear fr.velogo.mobile.essai',
@@ -84,7 +150,6 @@ PERMISES = [
     'adb shell rm /data/local/tmp/capture.png',
     'adb shell run-as fr.velogo.mobile.essai rm -rf files/cartes',
     'adb shell rm -rf /sdcard/Android/data/fr.velogo.mobile.essai/files/cartes',
-    'adb shell input swipe 500 1500 500 500 400',
     'adb logcat -c && adb logcat -d',
     'adb shell dumpsys package fr.velogo.app',
     'adb shell am start -n fr.velogo.mobile.essai/.MainActivity',
@@ -105,6 +170,34 @@ PERMISES = [
     'adb pull /sdcard/Android/data/fr.velogo.mobile.essai/files/journal.txt .',
     'adb exec-out screencap -p > capture.png',
     'mv capture.png docs/',
+    # Lire l'ancienne appli ou la vraie, sans y toucher
+    'adb shell pm path fr.velogo.app',
+    'adb shell pm list packages fr.velogo.app',
+    'adb shell cmd package list packages fr.velogo.app',
+    'adb shell pidof fr.velogo.app',
+    'adb logcat -d --pid=$(adb shell pidof fr.velogo.app)',
+    'P=fr.velogo.app; adb shell dumpsys package $P',
+    'adb shell dumpsys package fr.velogo.app | grep versionName',
+    # La version d'essai et l'émulateur restent libres
+    'adb shell am start -n fr.velogo.mobile.essai/fr.velogo.mobile.MainActivity',
+    'adb shell am instrument -w -e class fr.velogo.mobile.SortieTest fr.velogo.mobile.essai.test/androidx.test.runner.Runner',
+    'adb shell dumpsys package fr.velogo.app && adb shell am force-stop fr.velogo.mobile.essai',
+    'adb -s emulator-5554 shell am start -n fr.velogo.mobile/.MainActivity',
+    'adb -s emulator-5554 shell am force-stop fr.velogo.app',
+    'agent-device open fr.velogo.mobile --serial emulator-5554',
+    'agent-device open fr.velogo.mobile.essai --relaunch',
+    'git commit -m "Refuse adb shell am force-stop fr.velogo.app"',
+    'adb shell monkey -p fr.velogo.mobile.essai 500',
+    'adb shell cmd appops reset fr.velogo.mobile.essai',
+    'adb shell dumpsys input',
+    'adb shell "dumpsys package fr.velogo.app; am force-stop fr.velogo.mobile.essai"',
+    'adb -s emulator-5554 shell "dumpsys window; input tap 540 1200"',
+    'adb -s emulator-5554 shell input tap 540 1200',
+    'adb -s emulator-5554 install essai.apk',
+    'android run --device=emulator-5554 --activity=fr.velogo.mobile/.MainActivity app.apk',
+    'android sdk install platform-tools',
+    'android docs search "install an app"',
+    'android emulator start velogo_a15',
 ]
 
 MCP = [
@@ -114,21 +207,34 @@ MCP = [
     (0, 'mcp__agent-device__uninstall', {'app': 'fr.velogo.mobile.essai'}),
     (0, 'mcp__agent-device__uninstall', {'app': 'fr.velogo.app', 'serial': 'emulator-5554'}),
     (0, 'mcp__agent-device__snapshot', {'app': 'fr.velogo.app'}),
+    (2, 'mcp__agent-device__open', {'app': 'fr.velogo.app', 'platform': 'android'}),
+    (2, 'mcp__agent-device__close', {'app': 'fr.velogo.mobile'}),
+    (0, 'mcp__agent-device__open', {'app': 'fr.velogo.mobile.essai'}),
+    (0, 'mcp__agent-device__open', {'app': 'fr.velogo.mobile', 'serial': 'emulator-5554'}),
 ]
 
 
+NOMS = {0: 'permise', 'accord': "soumise à l'accord de la personne", 2: 'refusée'}
+
+
 def code(entree):
-    return subprocess.run([sys.executable, str(SCRIPT)], input=entree, capture_output=True, text=True).returncode
+    """0 : permise, 'accord' : la question est posée à la personne, 2 : refusée."""
+    fini = subprocess.run([sys.executable, str(SCRIPT)], input=entree, capture_output=True, text=True)
+    if fini.returncode == 0 and fini.stdout:
+        reponse = json.loads(fini.stdout)['hookSpecificOutput']
+        return 'accord' if reponse['permissionDecision'] == 'ask' and reponse['permissionDecisionReason'] else 'inconnu'
+    return fini.returncode
 
 
 def main():
     cas = [(2, c, json.dumps({'tool_name': 'Bash', 'tool_input': {'command': c}})) for c in REFUSEES]
+    cas += [('accord', c, json.dumps({'tool_name': 'Bash', 'tool_input': {'command': c}})) for c in DEMANDEES]
     cas += [(0, c, json.dumps({'tool_name': 'Bash', 'tool_input': {'command': c}})) for c in PERMISES]
     cas += [(attendu, f'{nom} {entree}', json.dumps({'tool_name': nom, 'tool_input': entree})) for attendu, nom, entree in MCP]
     cas += [(2, 'entrée illisible', 'pas du JSON')]
     rates = [(attendu, texte) for attendu, texte, entree in cas if code(entree) != attendu]
     for attendu, texte in rates:
-        print(f"ÉCHEC, devait être {'refusée' if attendu else 'permise'} : {texte!r}")
+        print(f'ÉCHEC, devait être {NOMS[attendu]} : {texte!r}')
     print(f'{len(cas) - len(rates)} cas réussis sur {len(cas)}')
     return 1 if rates else 0
 
