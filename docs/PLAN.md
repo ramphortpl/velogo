@@ -1,0 +1,104 @@
+# Plan de VeloGo : Android, puis iPhone
+
+Écrit le 24/12/2026. Le détail de ce que fait l'appli est dans [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md) ; en cas de
+désaccord entre les deux, le cahier des charges l'emporte.
+
+**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit.**
+
+## Décisions prises
+
+| Sujet | Choix |
+| --- | --- |
+| Nom | VeloGo, dans tous les cas. Le risque de marque se mesure avant Google Play, au jalon 9 |
+| Identifiant | `fr.velogo.mobile` ; essai : `fr.velogo.mobile.essai`. L'ancienne appli garde `fr.velogo.app` et reste installée |
+| Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
+| Onglets | Rouler, Trajets, Historique ; les réglages derrière une roue dentée |
+| Style | Trois pistes à dessiner : Carte, Compteur, Atelier. Applis aimées : Strava, Revolut, Spotify, Apple Music, Plan |
+| Pause automatique | Inchangée : reprise au-dessus de 6 km/h |
+| Skills | Vingt, copiés dans ce dépôt à une version figée : voir [SKILLS.md](SKILLS.md) |
+
+## Architecture
+
+Tout ce qui calcule vit dans un socle commun, sans rien d'Android dedans. Sur iPhone, il restera les écrans, le GPS et le
+branchement des cartes et des itinéraires.
+
+```mermaid
+flowchart TB
+  subgraph android["Android, maintenant"]
+    a1["Écrans et notification"]
+    a2["GPS, voix, téléchargements"]
+    a3["Cartes : MapLibre et Mapbox"]
+    a4["Itinéraires : BRouter"]
+  end
+  subgraph iphone["iPhone, après la version 1.0"]
+    i1["Écrans : repris d'Android ou refaits"]
+    i2["GPS, voix, écran verrouillé"]
+    i3["Cartes : MapLibre et Mapbox"]
+    i4["Itinéraires : Beerouter, à valider"]
+  end
+  subgraph socle["Commun aux deux, testé sans téléphone"]
+    s1["Calculs : distances, pause, altitude, segments, records, GPX, lecture des cartes hors ligne"]
+    s2["Données : sorties, trajets, segments, records et réglages"]
+  end
+  android --> socle
+  iphone -.-> socle
+```
+
+| Module | Contenu | Raison |
+| --- | --- | --- |
+| `noyau` | Tous les calculs | Se teste sur l'ordinateur et se reprend tel quel sur iPhone |
+| `donnees` | Sorties, trajets, segments, réglages | Une seule base de données pour les deux systèmes |
+| `itineraire` | Une seule entrée : « calcule ce trajet » | Changer de moteur sur iPhone ne touche rien d'autre |
+| `carte` | Une seule entrée pour MapLibre et Mapbox | Un seul moteur de carte tourne à la fois |
+| `app` | Écrans, GPS, notification, versions `github` et `play` | Ce qui dépend d'Android reste à cet endroit |
+
+Pas de Hilt, l'outil d'assemblage habituel d'Android : il n'existe pas sur iPhone. Les pièces s'assemblent à la main.
+
+## Versions relevées le 24/12/2026
+
+| Brique | Version | Raison |
+| --- | --- | --- |
+| Kotlin | 2.4.21 | La 2.5.0 date du 30/11/2026, mais KSP 2.3.16, qui génère le code de la base, est encore construit sur la 2.4.21 |
+| Android Gradle Plugin, Gradle | 9.5.3, 9.9.4 | Derniers correctifs |
+| Jetpack Compose, Material 3 | BOM 2026.12.00, 1.5.0 | Écrans réutilisables sur iPhone avec Compose Multiplatform 1.13.0 |
+| Navigation 3 | 1.2.2 | Outil actuel de Google pour Compose, adapté aux grands écrans |
+| Room | 3.0.3 | Même base de données sur Android et iPhone |
+| MapLibre Native | 13.8.1, OpenGL ES | La 13.8.0 corrige encore six défauts propres à la variante Vulkan |
+| Mapbox Maps SDK | 11.37.1, variante ndk27 | Sortie le 15/12/2026, donc loin de la limite de douze mois |
+| OkHttp | 4.12.0 | Celle qu'embarque MapLibre 13.8.1 |
+| BRouter | 1.7.11 | La 1.7.10 sert de repli si les données publiées n'ont pas suivi |
+| Robolectric, Roborazzi | 4.18.1, 1.83.0 | Rendent chaque écran en image sans téléphone |
+| Planetiler, go-pmtiles, bundletool | 0.11.2, 1.31.2, 1.18.3 | Fabrique des cartes, contrôle de la version Google Play |
+
+Android visé : minSdk 26, targetSdk 37, compileSdk 37.1. L'accord entre toutes ces versions reste à prouver : c'est la
+première fabrication, au jalon 2, qui tranche.
+
+## Jalons
+
+Chaque jalon commence en mode plan et finit par des preuves : tests, captures, essai sur le téléphone.
+
+| Jalon | À voir sur le téléphone | Risque |
+| --- | --- | --- |
+| 0. Mise en route | Rien d'installé ; l'ordinateur reconnaît le téléphone | Aucun : la protection du téléphone est déjà en place |
+| 1. Style | Rien ; trois pistes en images : accueil, sortie en cours, détail, itinéraire, en clair et en sombre | Changer d'avis après le jalon 3 oblige à refaire des écrans |
+| 2. Socle | « VeloGo essai » s'ouvre avec ses onglets et son style | Perdre la clé ou son mot de passe interdit toute mise à jour future |
+| 3. Rouler | Une vraie sortie enregistrée, écran éteint | Samsung peut couper l'enregistrement : lancer l'ancienne VeloGo en parallèle pour comparer |
+| 4. Carte | La position, la boussole et les fonds de carte | Mapbox plafonne à 100 appareils par mois, émulateurs compris |
+| 5. Cartes hors ligne | Une région téléchargée, puis la carte en mode avion | Manquer de place : la taille s'affiche avant chaque téléchargement |
+| 6. Activités | Historique, statistiques, segments, et les anciennes sorties importées | Oublier de les exporter depuis l'ancienne appli (« Sauvegarder mes sorties ») avant tout ménage |
+| 7. Itinéraires | Un trajet tracé au doigt, enregistré, partagé en affiche | Un calcul trop lent sur l'A05s, mesuré dès le jalon 2 |
+| 8. Guidage | Une sortie guidée, avec la voix | Une consigne fausse : commencer par un parcours connu, et suivre la signalisation |
+| 9. Le reste | Météo, réglages, confidentialité, version Google Play | Attendre des testeurs : Google en demande 12 pendant 14 jours, à chercher dès le jalon 5. Marque VeloGo à vérifier |
+| 10. Parité | La version 1.0, après le « publie » | Une case cochée trop vite : chaque ligne de `docs/PARITE.md` cite sa preuve |
+| 11. iPhone, premiers pas | « VeloGo essai » sur l'iPhone : GPS, carte, sortie | Avec un compte Apple gratuit, l'appli ne s'ouvre plus au bout de 7 jours |
+| 12. iPhone, parité | Cartes hors ligne, itinéraires, guidage | L'App Store coûte 99 $ par an |
+
+Le jalon 2 contient deux essais techniques sans écran : calculer un itinéraire à Corte et lire une carte hors ligne. Ce
+sont les deux parties les plus risquées, autant les éprouver d'abord.
+
+## Reste à vérifier
+
+- Les registres de marques (INPI, EUIPO), avant Google Play.
+- Les conditions de Mapbox, d'Open-Meteo, de CyclOSM et de l'IGN, au jalon où chaque service entre.
+- Le numéro de table des données publiées par brouter.de, à la première fabrication des cartes.
+- La place de la roue dentée des réglages, au jalon 1.

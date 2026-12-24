@@ -1,0 +1,41 @@
+# VeloGo
+
+Appli Android de vélo pour la France, gratuite, en Kotlin et Jetpack Compose. L'iPhone viendra après la version 1.0.
+Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-moi ce que je dois vérifier moi-même.
+
+**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit.** Mets cette ligne à jour à la fin de chaque jalon.
+
+## À lire
+
+- `docs/CAHIER_DES_CHARGES.md` : tout ce que l'appli doit faire, et les pièges connus. Relis la partie utile avant chaque
+  étape ; il est long, ne le charge pas en entier à chaque fois.
+- `docs/PLAN.md` : architecture, versions, jalons, décisions prises.
+- `docs/SKILLS.md` : les skills du projet et quand s'en servir.
+
+## Règles
+
+- Mode plan au début de chaque jalon : pas une ligne de code avant que j'aie validé.
+- Ne publie aucune version (Release GitHub) tant que je n'ai pas écrit « publie ».
+- Aucun secret dans la conversation, le code, le journal ou les tests. Pour la clé et les jetons, prépare un assistant que
+  je lance moi-même (skill `wizard`).
+- Mon téléphone : n'y installe et n'y manipule que `fr.velogo.mobile.essai`. `fr.velogo.app` est mon ancienne appli, avec
+  mes vraies sorties : n'y touche jamais. Le hook `.claude/hooks/protege_telephone.py` refuse les commandes dangereuses ;
+  ne le contourne pas, et demande-moi avant de le modifier.
+- Rien de payant, et aucun compte ni aucune clé sans me prévenir.
+- N'invente rien : si une bibliothèque ou un service ne permet pas ce que je demande, dis-le et propose autre chose.
+- Fini veut dire prouvé : tests et lint au vert, captures, et la preuve notée dans `docs/PARITE.md`.
+
+## Déjà décidé, ne pas reproposer
+
+- Changer le nom VeloGo, ou faire reprendre la pause automatique dès 3,6 km/h.
+- Google Maps, l'API de Strava, les cartes IGN TOP 25, le Navigation SDK de Mapbox (cahier des charges, partie 5).
+
+## Architecture
+
+`noyau` (calculs) et `donnees` (base, réglages) sans rien d'Android, communs avec l'iPhone. `itineraire` et `carte` : une
+seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `play`. Détail dans `docs/PLAN.md`.
+
+## Commandes
+
+- Essai de la protection du téléphone : `python3 .claude/hooks/test_protege_telephone.py`
+- Le reste (fabrication, tests, captures) s'ajoute au jalon 2.

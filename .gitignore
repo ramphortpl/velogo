@@ -1,0 +1,25 @@
+# Clé de signature et secrets : jamais dans ce dépôt public
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.pem
+.env
+.env.*
+local.properties
+.claude/settings.local.json
+
+# Produit par la fabrication
+.gradle/
+.kotlin/
+build/
+*.apk
+*.aab
+*.ipa
+
+# Outils et brouillons
+.idea/
+*.iml
+.scratch/
+__pycache__/
+.DS_Store
