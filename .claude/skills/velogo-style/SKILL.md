@@ -8,18 +8,20 @@ description: Le style de VeloGo et les 40 signes d'une appli « faite par IA » 
 La consigne : « qu'elle fasse moins application IA, je veux vraiment que ça reste pro ». Ni verre, ni dégradés, ni
 reflets, ni pilules partout, ni textes d'aide bavards.
 
-Le thème choisi au jalon 1 sera décrit dans `docs/STYLE.md`. Dès qu'il existe, il l'emporte sur ce qui suit.
+Le style retenu est décrit dans `docs/STYLE.md`, avec les images des écrans : lis-le d'abord. Il l'emporte sur ce qui suit.
 
 ## Repères fixes
 
 - **Marque** : vert foncé `#014A38`, vert vif `#01CD95`, rose `#E70180`. Logo toujours posé sur une plaque claire.
-- **Fonctions** : rose pour la trace, « Terminer » et la pente qui monte ; bleu `#1565C0` pour l'itinéraire à suivre et
-  la pluie ; ambre pour ce qui demande attention ; rouge pour les erreurs et la pointe nord de la boussole. Une couleur
-  de fonction ne sert jamais de décoration.
-- **Lettres** : police du téléphone pour les textes, Barlow Condensed pour les chiffres, icônes Material Symbols.
+- **Fonctions** : vert vif pour agir ; rose pour la trace, le profil, « Terminer » et la pente qui monte ; bleu `#1565C0`
+  pour l'itinéraire à suivre et la pluie ; jaune pour le maillot du premier, nulle part ailleurs ; ambre pour ce qui demande
+  attention ; rouge pour les erreurs et la pointe nord de la boussole. Une couleur de fonction ne sert jamais de décoration.
+- **Signature** : le bas de chaque carte suit le vrai profil de la sortie, souligné par la route rose du logo.
+- **Lettres** : Archivo pour les textes et les chiffres, icônes Material Symbols.
 - **Soleil** : écran LCD peu lumineux, lu à bout de bras en roulant. Un gros chiffre vaut mieux que trois petits.
 - **Gants** : 48 dp au minimum, bien plus grand pendant une sortie.
-- **Onglets** : Rouler, Trajets, Historique. Les réglages s'ouvrent par une roue dentée.
+- **Onglets** : Accueil, Itinéraires, Rouler (case pleine, vert vif), Communauté (à partir du jalon 11), Moi. Les réglages
+  sont derrière la roue dentée de « Moi ».
 - **Applis aimées** : Strava, Revolut, Spotify, Apple Music, Plan. En reprendre la clarté et les gestes, jamais
   l'identité. L'orange de Strava, ses icônes et ses noms de fonctions sont interdits.
 
@@ -31,15 +33,16 @@ Chaque ligne : le signe, puis ce qu'on fait à la place.
 
 1. Un emoji en guise d'icône → une icône Material Symbols.
 2. Un dégradé, surtout violet ou indigo → une couleur pleine du thème.
-3. Tout l'écran en cartes blanches arrondies → des listes séparées par des filets et de l'espace.
-4. Une icône dans un petit carré teinté devant chaque ligne → l'icône seule, ou rien.
+3. Tout l'écran en cartes blanches arrondies → des blocs pleine largeur, sans arrondi, séparés par 10 dp de fond.
+4. Une icône dans un petit carré teinté devant chaque ligne → l'icône seule, ou rien. Le carré plein est réservé aux dates
+   et aux records.
 5. Des ombres partout → deux niveaux au plus, et seulement pour ce qui flotte sur la carte.
 6. Des gris choisis au hasard → les couleurs du thème.
 7. Un bouton-pilule qui flotte → un bouton large, ancré en bas, sous le pouce.
 8. Trois statistiques égales en haut de l'écran → un seul chiffre dominant, les autres en retrait.
 9. Du flou ou du verre → une plaque pleine. La carte est dans sa propre surface : Compose ne peut pas la flouter.
 10. Une pastille « Nouveau » ou un badge à chaque ligne → une pastille dit un état réel, une par ligne au plus.
-11. Des coins très arrondis partout, champs compris → deux rayons fixes, choisis au jalon 1.
+11. Des coins très arrondis partout, champs compris → un seul rayon, 8 dp, et seulement sur ce qui se touche.
 
 ### Structure
 
@@ -56,7 +59,7 @@ Chaque ligne : le signe, puis ce qu'on fait à la place.
 
 ### Navigation
 
-22. Cinq onglets et un bouton rond au milieu → nos trois onglets.
+22. Un bouton rond qui dépasse au milieu de la barre → « Rouler » est une case pleine, à la même hauteur que les autres.
 23. Un « < Retour » écrit dans la page → le retour du système et sa prévisualisation.
 24. Deux barres de titre l'une sur l'autre → une seule.
 25. Des destinations en texte libre → les clés typées de Navigation 3.

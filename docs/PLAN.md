@@ -3,7 +3,7 @@
 Écrit le 24/12/2026. Le détail de ce que fait l'appli est dans [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md) ; en cas de
 désaccord entre les deux, le cahier des charges l'emporte.
 
-**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit.**
+**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit. Le style est choisi, sur images.**
 
 ## Décisions prises
 
@@ -12,8 +12,9 @@ désaccord entre les deux, le cahier des charges l'emporte.
 | Nom | VeloGo, dans tous les cas. Le risque de marque se mesure avant Google Play, au jalon 9 |
 | Identifiant | `fr.velogo.mobile` ; essai : `fr.velogo.mobile.essai`. L'ancienne appli garde `fr.velogo.app` et reste installée |
 | Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
-| Onglets | Rouler, Trajets, Historique ; les réglages derrière une roue dentée |
-| Style | Trois pistes à dessiner : Carte, Compteur, Atelier. Applis aimées : Strava, Revolut, Spotify, Apple Music, Plan |
+| Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; les réglages derrière la roue dentée de « Moi » |
+| Style | Retenu sur images : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
+| Communauté | Compte facultatif ; fil, sorties de groupe, classement à maillots. Au jalon 11, après la version 1.0 |
 | Pause automatique | Inchangée : reprise au-dessus de 6 km/h |
 | Skills | Vingt, copiés dans ce dépôt à une version figée : voir [SKILLS.md](SKILLS.md) |
 
@@ -80,18 +81,19 @@ Chaque jalon commence en mode plan et finit par des preuves : tests, captures, e
 | Jalon | À voir sur le téléphone | Risque |
 | --- | --- | --- |
 | 0. Mise en route | Rien d'installé ; l'ordinateur reconnaît le téléphone | Aucun : la protection du téléphone est déjà en place |
-| 1. Style | Rien ; trois pistes en images : accueil, sortie en cours, détail, itinéraire, en clair et en sombre | Changer d'avis après le jalon 3 oblige à refaire des écrans |
+| 1. Style | Rien ; dix écrans sont déjà en images, il reste à dessiner les autres (guidage, réglages, statistiques, cartes hors ligne) | Changer d'avis après le jalon 3 oblige à refaire des écrans |
 | 2. Socle | « VeloGo essai » s'ouvre avec ses onglets et son style | Perdre la clé ou son mot de passe interdit toute mise à jour future |
 | 3. Rouler | Une vraie sortie enregistrée, écran éteint | Samsung peut couper l'enregistrement : lancer l'ancienne VeloGo en parallèle pour comparer |
 | 4. Carte | La position, la boussole et les fonds de carte | Mapbox plafonne à 100 appareils par mois, émulateurs compris |
 | 5. Cartes hors ligne | Une région téléchargée, puis la carte en mode avion | Manquer de place : la taille s'affiche avant chaque téléchargement |
-| 6. Activités | Historique, statistiques, segments, et les anciennes sorties importées | Oublier de les exporter depuis l'ancienne appli (« Sauvegarder mes sorties ») avant tout ménage |
+| 6. Activités | Accueil, statistiques, segments, et les anciennes sorties importées | Oublier de les exporter depuis l'ancienne appli (« Sauvegarder mes sorties ») avant tout ménage |
 | 7. Itinéraires | Un trajet tracé au doigt, enregistré, partagé en affiche | Un calcul trop lent sur l'A05s, mesuré dès le jalon 2 |
 | 8. Guidage | Une sortie guidée, avec la voix | Une consigne fausse : commencer par un parcours connu, et suivre la signalisation |
 | 9. Le reste | Météo, réglages, confidentialité, version Google Play | Attendre des testeurs : Google en demande 12 pendant 14 jours, à chercher dès le jalon 5. Marque VeloGo à vérifier |
 | 10. Parité | La version 1.0, après le « publie » | Une case cochée trop vite : chaque ligne de `docs/PARITE.md` cite sa preuve |
-| 11. iPhone, premiers pas | « VeloGo essai » sur l'iPhone : GPS, carte, sortie | Avec un compte Apple gratuit, l'appli ne s'ouvre plus au bout de 7 jours |
-| 12. iPhone, parité | Cartes hors ligne, itinéraires, guidage | L'App Store coûte 99 $ par an |
+| 11. Communauté | Le fil, les sorties de groupe et le classement, avec un compte facultatif | Un serveur à surveiller, des signalements à traiter, une loi en préparation : tout relire avant de commencer |
+| 12. iPhone, premiers pas | « VeloGo essai » sur l'iPhone : GPS, carte, sortie | Avec un compte Apple gratuit, l'appli ne s'ouvre plus au bout de 7 jours |
+| 13. iPhone, parité | Cartes hors ligne, itinéraires, guidage, communauté | L'App Store coûte 99 $ par an |
 
 Le jalon 2 contient deux essais techniques sans écran : calculer un itinéraire à Corte et lire une carte hors ligne. Ce
 sont les deux parties les plus risquées, autant les éprouver d'abord.
@@ -101,4 +103,5 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 - Les registres de marques (INPI, EUIPO), avant Google Play.
 - Les conditions de Mapbox, d'Open-Meteo, de CyclOSM et de l'IGN, au jalon où chaque service entre.
 - Le numéro de table des données publiées par brouter.de, à la première fabrication des cartes.
-- La place de la roue dentée des réglages, au jalon 1.
+- Avant la communauté : le projet de loi sur les réseaux sociaux, l'offre gratuite de Supabase, les règles de Google Play sur
+  les contenus des utilisateurs (cahier des charges, 3.21).

@@ -9,8 +9,9 @@ Elles sont reportées dans le texte, aux endroits concernés ; le tableau les r�
 | Identifiant | `fr.velogo.mobile` ; l'ancienne appli garde `fr.velogo.app` et reste installée à côté | 1 |
 | Clé de signature | Créée par un assistant dans mon terminal, rangée dans les secrets GitHub, jamais dans ce dépôt public | 1 |
 | Protection du téléphone | Le hook est en place, étendu à Gradle, fastboot et agent-device | 1 |
-| Onglets | Trois : Rouler, Trajets, Historique. Les réglages passent derrière une roue dentée | 3.1 |
-| Style | Trois pistes à dessiner : Carte, Compteur, Atelier | 3.19 |
+| Onglets | Cinq : Accueil, Itinéraires, Rouler, Communauté, Moi. Les réglages sont derrière la roue dentée de « Moi » | 3.1 |
+| Style | Retenu sur images : rangé comme Strava, aux couleurs de mon logo ; le jaune réservé au maillot du premier | 3.19, `docs/STYLE.md` |
+| Communauté | Oui, avec un compte facultatif : fil, sorties de groupe, classement à maillots. Après la version 1.0 | 3.21 |
 | Pause automatique | Inchangée : elle reprend au-dessus de 6 km/h. Une reprise dès 3,6 km/h a été proposée, je l'ai refusée | 3.2 |
 | Skills | Ceux de ma liste qui servent, plus les officiels de Google, MapLibre et JetBrains | 6 |
 | iPhone | Après la version 1.0 Android, préparé dès maintenant | 8 |
@@ -79,8 +80,9 @@ avant chaque étape.
 # 2. Le contexte
 
 - Appli Android native, France uniquement (carte bornée à la France, adresses et altitudes de l'IGN), interface en
-  français seulement, unités métriques, 100 % gratuite, sans compte, sans publicité, sans statistiques d'usage. Les
-  sorties restent sur le téléphone. L'appli tutoie.
+  français seulement, unités métriques, 100 % gratuite, sans compte obligatoire, sans publicité, sans statistiques
+  d'usage. Les sorties restent sur le téléphone ; seules celles que je montre à mes amis en sortent (3.21). L'appli
+  tutoie.
 - Téléphone de référence : Samsung Galaxy A05s (Android 15, arm64, écran LCD 90 Hz peu lumineux, ni baromètre, ni
   boussole, ni gyroscope). Elle marche sur tous les Android depuis la version 8.0 (minSdk 26 : ne le relève pas sans
   me le dire), tablettes et pliables compris, et ses bibliothèques natives acceptent les pages mémoire de 16 Ko.
@@ -115,14 +117,17 @@ sauf si tu proposes mieux.
 
 ## 3.1 Organisation
 
-- Trois onglets en bas : « Rouler » (carte et enregistrement), « Trajets » (itinéraires enregistrés), « Historique »
-  (sorties, statistiques, segments). « Réglages » s'ouvre par une roue dentée, dont la place se décide au jalon 1, sur
-  image.
+- Cinq onglets en bas : « Accueil » (ma semaine, puis mes sorties), « Itinéraires » (tracer, et mes itinéraires
+  enregistrés), « Rouler » (carte, départ, enregistrement ; une case pleine au milieu), « Communauté » (3.21) et « Moi »
+  (statistiques, records, segments, itinéraires ; les réglages derrière la roue dentée, en haut à droite).
+- « Communauté » arrive avec son jalon, le 11. D'ici là, quatre onglets : jamais un onglet vide ni un « bientôt ».
 - La carte reste en place sous les autres onglets : jamais recréée en changeant d'onglet, son rendu coupé quand elle
   est recouverte.
-- « Rouler » : en haut, une bascule « Carte » / « Données » et la pastille du GPS ; en bas, les boutons de la sortie,
-  ou le panneau d'itinéraire quand il est ouvert.
-- À la fin d'une sortie, l'appli ouvre son détail dans « Historique ».
+- « Rouler » : en haut, la pastille du GPS et la météo ; en bas, le vélo, l'itinéraire choisi et « Démarrer ». Pendant
+  la sortie, l'écran « En selle » (3.3) ; une icône, en haut à droite, passe des chiffres à la carte et retour.
+- « Itinéraires » : la carte et le panneau du tracé (3.6). Le marque-page de la barre de recherche ouvre « Mes
+  itinéraires » (3.8).
+- À la fin d'une sortie, l'appli ouvre son détail ; le retour mène à « Accueil ».
 - Grands écrans (600 dp et plus) : toutes orientations, écran de données en paysage, ce qui est pensé pour un
   téléphone garde une largeur bornée, au milieu. Rien n'est perdu en tournant ou en dépliant l'écran.
 
@@ -151,7 +156,7 @@ sauf si tu proposes mieux.
   (« Enregistrer écran éteint ») ; autorisation des notifications (Android 13 et plus).
 - Terminer la sortie arrête aussi le guidage ; arrêter le guidage laisse l'enregistrement continuer.
 
-## 3.3 Écran « Données » (le guidon)
+## 3.3 Écran « En selle » (le guidon)
 
 - La vitesse en très grand (« EN PAUSE », « À L'ARRÊT » à la place de l'unité) et huit tuiles : distance, durée en
   mouvement, vitesse moyenne, vitesse max, pente (colorée au-delà de ±4 %), dénivelé positif, altitude, heure.
@@ -321,11 +326,11 @@ sauf si tu proposes mieux.
 - Le guidage s'arrête avec la sortie ; les mises à jour de son état ne valent que pour l'itinéraire suivi (sinon un
   guidage arrêté depuis un autre fil pouvait revenir).
 
-## 3.8 Onglet « Trajets »
+## 3.8 Mes itinéraires
 
 - Les itinéraires enregistrés, les plus récents d'abord : vignette du tracé (allégé à 90 points et préparé en tâche
   de fond : la liste ne charge pas les tracés, qui pèsent des centaines de Ko), distance, durée, dénivelé, vélo, date.
-  Liste vide : « Aucun trajet enregistré », « Créer un itinéraire ».
+  Liste vide : « Aucun itinéraire enregistré », « Créer un itinéraire ».
 - Un appui rouvre le trajet sur la carte (si un guidage est en cours, une confirmation dit qu'il s'arrêtera ; une
   sortie en cours continue). Menu de chaque ligne : « Partager », « Renommer », « Supprimer » (confirmation).
 - Fermer un trajet rouvert (ou un GPX importé) le range : le bouton « Itinéraire » rouvre ensuite le tracé au doigt
@@ -340,13 +345,14 @@ sauf si tu proposes mieux.
   s'il n'arrive pas en 12 s, le tracé seul), tracé, profil d'altitude, distance, dénivelé, durée estimée, logo,
   « Itinéraire préparé avec VeloGo » ; titre et deuxième ligne modifiables (« Dimanche 9 h, devant la mairie ») ;
   envoyée en JPEG avec une légende par le partage d'Android ; ou « Envoyer plutôt le fichier GPX ». Depuis le
-  panneau d'itinéraire et depuis « Trajets ». Fichiers partagés gardés un jour (l'appli qui les reçoit doit pouvoir
+  panneau d'itinéraire et depuis « Mes itinéraires ». Fichiers partagés gardés un jour (l'appli qui les reçoit doit pouvoir
   les lire après coup).
 
-## 3.10 Historique et détail d'une sortie
+## 3.10 Accueil et détail d'une sortie
 
-- « Mes sorties » : la semaine en cours (distance, nombre de sorties, durée, dénivelé), puis les sorties par mois
-  (vignette, date, heure, distance, dénivelé) ; accès à « Statistiques » et à « Segments ».
+- « Accueil » : la semaine en cours (distance, nombre de sorties, durée, dénivelé), la prochaine sortie de groupe
+  (jalon 11), puis mes sorties en grandes cartes, les plus récentes d'abord. La liste par mois (vignette, date, heure,
+  distance, dénivelé), « Statistiques » et « Segments » s'ouvrent depuis « Moi ».
 - Détail : carte de la trace ; date, heures de départ et d'arrivée ; distance, durée en mouvement, temps total,
   vitesses moyenne et max, dénivelés positif et négatif, altitudes min et max ; l'origine de l'altitude (« recalée
   sur le relief IGN », « issue du relief hors ligne », « mesurée au GPS seul : dénivelé approximatif ») ; graphiques
@@ -470,8 +476,8 @@ sauf si tu proposes mieux.
   Réglages > Confidentialité (titres, paragraphes et listes seulement).
 - Avant de demander la position, l'appli dit à quoi elle sert et ce qui sort du téléphone (vers Open-Meteo et l'IGN,
   sans nom ni identifiant), avec le lien vers la politique.
-- « Sources et licences » : chaque carte, chaque donnée et chaque logiciel, avec sa licence et un lien ; la police des
-  chiffres ; les icônes ; et l'avertissement « Sur la route » (les cartes et les itinéraires d'OpenStreetMap peuvent
+- « Sources et licences » : chaque carte, chaque donnée et chaque logiciel, avec sa licence et un lien ; la police ; les
+  icônes ; et l'avertissement « Sur la route » (les cartes et les itinéraires d'OpenStreetMap peuvent
   être incomplets ou dépassés ; sur place, la signalisation et le code de la route font foi ; ne pas manipuler le
   téléphone en roulant).
 - Mentions des cartes cliquables (page des droits) ; lien vers Open-Meteo sous la météo.
@@ -485,24 +491,25 @@ sauf si tu proposes mieux.
   suit pas ce modèle). Une Release vX.Y.Z est proposée à tous, même marquée « pre-release » : d'où mon « publie ».
 - Version play : aucune recherche.
 
-## 3.19 Identité (à redessiner, avec ces repères)
+## 3.19 Identité (retenue le 24/12/2026)
+
+- Le style est décrit dans `docs/STYLE.md`, avec les images des écrans dans `docs/maquettes/`. Pour l'apparence, c'est lui
+  qui fait foi.
 
 - Mon logo (partie 4.7) : vert foncé #014A38, vert vif #01CD95, rose #E70180 ; toujours posé sur une plaque claire
   (son vert foncé ne se lit pas sur fond sombre).
-- Couleurs de fonction : le rose pour la trace, « Terminer » et la pente qui monte ; le bleu #1565C0 pour
-  l'itinéraire à suivre (la seule teinte qui tranche sur tous les fonds de carte) et pour la pluie ; l'ambre pour ce
-  qui demande attention ; le rouge pour les erreurs et la pointe nord de la boussole.
+- Couleurs de fonction : le vert vif pour agir et pour « Rouler » ; le rose pour la trace, le profil, « Terminer » et la
+  pente qui monte ; le bleu #1565C0 pour l'itinéraire à suivre (la seule teinte qui tranche sur tous les fonds de carte)
+  et pour la pluie ; le jaune pour le maillot du premier, nulle part ailleurs ; l'ambre pour ce qui demande attention ;
+  le rouge pour les erreurs et la pointe nord de la boussole.
 - Ma dernière consigne de style : « qu'elle fasse moins application IA, je veux vraiment que ça reste pro » : ni
-  verre, ni dégradés, ni reflets, ni pilules partout, ni textes d'aide bavards. Police du téléphone pour les textes,
-  Barlow Condensed (OFL) pour les chiffres, icônes Material Symbols (Apache 2.0) ; polices et icônes sous licence
-  libre seulement.
+  verre, ni dégradés, ni reflets, ni pilules partout, ni textes d'aide bavards. Police Archivo (OFL) pour les textes et
+  les chiffres, icônes Material Symbols (Apache 2.0) ; polices et icônes sous licence libre seulement.
 - Chiffres lisibles d'un coup d'œil au soleil sur un écran LCD peu lumineux ; cibles d'au moins 48 dp, bien plus
   grandes pendant la sortie.
 - Applis que je trouve belles : Strava, Revolut, Spotify, Apple Music et Plan. Reprendre leur clarté et leurs gestes,
   jamais leur identité.
-- Trois pistes à dessiner au jalon 1 : « Carte » (teintes papier et courbes de niveau, comme une carte de randonnée),
-  « Compteur » (très grands chiffres, noir et blanc, contraste maximal, comme un compteur de vélo), « Atelier » (fond
-  blanc, mon vert, très peu d'éléments).
+- Écartées : les pistes « Carte », « Compteur » et « Atelier », trop proches de mon ancienne appli.
 
 ## 3.20 Fabrication et vérifications
 
@@ -534,6 +541,33 @@ sauf si tu proposes mieux.
   itinéraires calculés pour de vrai sur des données réelles (partie 4.8).
 - L'ancienne appli avait 567 tests (208 sur les calculs, 16 sur les itinéraires, 343 sur l'appli) : fais au moins
   aussi bien.
+
+## 3.21 Communauté (jalon 11, après la version 1.0)
+
+Retenue le 24/12/2026, avec un compte facultatif puisque le classement et ses maillots en dépendent. Je le confirme au
+début du jalon : aucun compte ni serveur n'est créé avant.
+
+- Toute l'appli marche sans compte. L'onglet montre alors « Roule avec tes amis », avec « Créer mon compte » et « Continuer
+  sans compte ».
+- Mes sorties sont privées (« Toi seul ») tant que je ne les montre pas (« Montrer à mes amis »), sortie par sortie. Le
+  départ et l'arrivée sont coupés de la trace sur le téléphone, avant l'envoi : le serveur ne les reçoit jamais.
+- Un ami est accepté des deux côtés. L'appli ne propose aucun compte inconnu, n'envoie aucune notification non demandée, et
+  le fil s'arrête aux sorties des 7 derniers jours (« Tu as tout vu »).
+- « Fil » : les sorties de mes amis, avec « Dring » (une sonnette, pour dire bravo) et des commentaires.
+- « Sorties » : proposer une sortie (date, heure, lieu, itinéraire, allure) et s'inscrire (« Je viens »).
+- « Classement » : entre amis, sur la semaine, remis à zéro le lundi. Trois maillots : la distance (jaune), la montée
+  (chevrons roses), la régularité (bandes vertes). Qui porte le jaune le garde à côté de son nom dans tout l'onglet.
+- « Maillot Jaune » est une marque du Tour de France : ces mots n'apparaissent ni dans l'appli ni dans sa fiche. Le dessin
+  d'un maillot uni et le mot « Distance » suffisent.
+- Le compte : un pseudo, 15 ans ou plus, des conditions acceptées avant de montrer quoi que ce soit ; signaler et bloquer
+  une personne, une sortie ou un commentaire (c'est moi qui traite les signalements) ; supprimer son compte dans l'appli et
+  depuis une page web.
+- Le serveur : gratuit. Piste relevée le 24/12/2026, l'offre gratuite de Supabase : 50 000 utilisateurs actifs par mois,
+  500 Mo de base, 1 Go de fichiers, mise en pause après une semaine sans activité. Les traces y vont allégées.
+- À relire au début du jalon : le projet de loi sur les réseaux sociaux présenté le 17/12/2026 (certains interdits avant
+  13 ans, accord des parents jusqu'à 15 ans, visé pour le 01/04/2027) ; les règles de Google Play sur les contenus des
+  utilisateurs, la suppression des comptes et la sécurité des données ; la protection des données personnelles. La
+  politique de confidentialité (4.5) est complétée avant l'ouverture.
 
 # 4. Ce qu'il faut recréer autour de l'appli
 
@@ -794,9 +828,8 @@ Tests et fabrication
   0. Mise en route : ce qui manque sur l'ordinateur (dis-le avant de l'installer), mon téléphone vu par adb, l'essai du
      hook qui le protège (python3 .claude/hooks/test_protege_telephone.py), les autorisations à te donner dans
      /permissions, CLAUDE.md complété, docs/PARITE.md.
-  1. Style : trois directions dessinées en images (accueil, sortie en cours, détail d'une sortie, création
-     d'itinéraire ; en clair et en sombre). Je choisis ; tu figes le thème et les composants, avec une page qui les
-     montre tous.
+  1. Style : retenu en images le 24/12/2026 (docs/STYLE.md, docs/maquettes/). Il reste à dessiner, dans ce style, les
+     écrans qui n'y sont pas ; je valide ; tu figes le thème et les composants, avec une page qui les montre tous.
   2. Socle : projet, clé de signature, fabrication GitHub sans publication (tests, lint, APK signé et AAB), version
      d'essai sur mon téléphone, et deux essais techniques sans écran : un itinéraire calculé à Corte, une carte hors
      ligne lue.
@@ -804,15 +837,16 @@ Tests et fabrication
   4. Carte : fonds en ligne, position, boussole, Mapbox.
   5. Cartes hors ligne : la fabrique (première Release « cartes »), le téléchargement dans l'appli, le fond hors
      ligne, le relief et l'altitude.
-  6. Activités : historique, détail, statistiques, records, segments, sauvegarde et import.
-  7. Itinéraires : BRouter, tracé au doigt, recherche, boucle, trajets enregistrés, affiche, GPX.
+  6. Activités : accueil, détail, statistiques, records, segments, sauvegarde et import.
+  7. Itinéraires : BRouter, tracé au doigt, recherche, boucle, itinéraires enregistrés, affiche, GPX.
   8. Guidage : bandeau, voix, vibration, hors itinéraire, noms de rue.
   9. Le reste : météo, réglages, confidentialité, sources et licences, mises à jour, version Google Play, scénario
      d'émulateur complet.
   10. Parité : docs/PARITE.md entièrement coché ; essai sur mon téléphone ; version 1.0, publiée quand j'écris
       « publie ».
-  11. iPhone, premiers pas : « VeloGo essai » sur mon iPhone, avec le GPS, la carte et une sortie (partie 8).
-  12. iPhone, parité : cartes hors ligne, itinéraires, guidage.
+  11. Communauté : compte facultatif, fil, sorties de groupe, classement (3.21).
+  12. iPhone, premiers pas : « VeloGo essai » sur mon iPhone, avec le GPS, la carte et une sortie (partie 8).
+  13. iPhone, parité : cartes hors ligne, itinéraires, guidage, puis la communauté.
   Ensuite, les nouveautés, un jalon chacune : je te dirai lesquelles.
 - Fini veut dire : tests et lint au vert, avec la sortie des commandes ; captures de chaque écran touché (clair,
   sombre, plein soleil, tablette) ; scénario d'émulateur à jour ; version d'essai installée sur mon téléphone, avec

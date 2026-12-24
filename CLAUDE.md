@@ -3,13 +3,15 @@
 Appli Android de vélo pour la France, gratuite, en Kotlin et Jetpack Compose. L'iPhone viendra après la version 1.0.
 Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-moi ce que je dois vérifier moi-même.
 
-**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit.** Mets cette ligne à jour à la fin de chaque jalon.
+**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit. Le style est choisi, sur images.** Mets cette ligne à
+jour à la fin de chaque jalon.
 
 ## À lire
 
 - `docs/CAHIER_DES_CHARGES.md` : tout ce que l'appli doit faire, et les pièges connus. Relis la partie utile avant chaque
   étape ; il est long, ne le charge pas en entier à chaque fois.
 - `docs/PLAN.md` : architecture, versions, jalons, décisions prises.
+- `docs/STYLE.md` : le style retenu, avec les images de dix écrans dans `docs/maquettes/`. À relire avant tout écran.
 - `docs/SKILLS.md` : les skills du projet et quand s'en servir.
 
 ## Règles
@@ -25,7 +27,13 @@ Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-
 - N'invente rien : si une bibliothèque ou un service ne permet pas ce que je demande, dis-le et propose autre chose.
 - Fini veut dire prouvé : tests et lint au vert, captures, et la preuve notée dans `docs/PARITE.md`.
 
-## Déjà décidé, ne pas reproposer
+## Déjà décidé
+
+- Style : rangé comme Strava, aux couleurs de mon logo. Le jaune est réservé au maillot du premier.
+- Cinq onglets : Accueil, Itinéraires, Rouler, Communauté, Moi. « Communauté » n'apparaît qu'au jalon 11.
+- Communauté : compte facultatif, tout le reste marche sans. Aucun compte ni serveur n'est créé avant que je le dise.
+
+À ne pas reproposer :
 
 - Changer le nom VeloGo, ou faire reprendre la pause automatique dès 3,6 km/h.
 - Google Maps, l'API de Strava, les cartes IGN TOP 25, le Navigation SDK de Mapbox (cahier des charges, partie 5).

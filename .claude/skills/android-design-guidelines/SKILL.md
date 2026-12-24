@@ -11,7 +11,7 @@ metadata:
 
 > **Exceptions VeloGo : elles l'emportent sur les règles qui suivent.**
 > - Les couleurs de VeloGo sont fixes. N'utilise jamais les couleurs tirées du fond d'écran : ignore R1.1, R1.3, R1.11 et la ligne « Dynamic color enabled » de la liste finale.
-> - Trois onglets : Rouler, Trajets, Historique. Les réglages s'ouvrent par une roue dentée.
+> - Cinq onglets : Accueil, Itinéraires, Rouler (case pleine), Communauté (à partir du jalon 11), Moi. Les réglages sont derrière la roue dentée de « Moi ».
 > - Pas de bouton flottant (section 5.1) : l'action principale est un bouton large, en bas, sous le pouce.
 > - 48 dp est un minimum ; pendant une sortie, les cibles sont bien plus grandes.
 > - Le reste du style est dans le skill `velogo-style`.
