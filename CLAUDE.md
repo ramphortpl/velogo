@@ -3,8 +3,8 @@
 Appli Android de vélo pour la France, gratuite, en Kotlin et Jetpack Compose. L'iPhone viendra après la version 1.0.
 Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-moi ce que je dois vérifier moi-même.
 
-**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit. Le style est choisi, sur images.** Mets cette ligne à
-jour à la fin de chaque jalon.
+**Où on en est : jalon 0 terminé, l'ordinateur et le téléphone sont prêts. Aucun code n'est écrit. Le style est choisi, sur
+images. Prochain : le jalon 1, les écrans qui manquent.** Mets cette ligne à jour à la fin de chaque jalon.
 
 ## À lire
 
@@ -13,6 +13,8 @@ jour à la fin de chaque jalon.
 - `docs/PLAN.md` : architecture, versions, jalons, décisions prises.
 - `docs/STYLE.md` : le style retenu, avec les images de dix écrans dans `docs/maquettes/`. À relire avant tout écran.
 - `docs/SKILLS.md` : les skills du projet et quand s'en servir.
+- `docs/PARITE.md` : une case par fonction, cochée seulement avec sa preuve. Avant un jalon, cherche ses cases :
+  `grep "jalon 3 ·" docs/PARITE.md`.
 
 ## Règles
 
@@ -20,9 +22,14 @@ jour à la fin de chaque jalon.
 - Ne publie aucune version (Release GitHub) tant que je n'ai pas écrit « publie ».
 - Aucun secret dans la conversation, le code, le journal ou les tests. Pour la clé et les jetons, prépare un assistant que
   je lance moi-même (skill `wizard`).
-- Mon téléphone : n'y installe et n'y manipule que `fr.velogo.mobile.essai`. `fr.velogo.app` est mon ancienne appli, avec
-  mes vraies sorties : n'y touche jamais. Le hook `.claude/hooks/protege_telephone.py` refuse les commandes dangereuses ;
-  ne le contourne pas, et demande-moi avant de le modifier.
+- Mon téléphone, un Xiaomi Mi 9 Lite : n'y installe et n'y manipule que `fr.velogo.mobile.essai`. `fr.velogo.app` est mon
+  ancienne appli, avec mes vraies sorties, sur le Galaxy A05s : n'y touche jamais. Le hook
+  `.claude/hooks/protege_telephone.py` refuse les commandes dangereuses ; ne le contourne pas, et demande-moi avant de le
+  modifier.
+- Sur mon téléphone, c'est moi qui touche l'écran. `agent-device` ne sert que sur l'émulateur : lance-le depuis la racine du
+  projet, où `agent-device.json` l'y verrouille.
+- Ne lance jamais `android init` ni `android skills add` : ils installent des skills personnels, qui passeraient avant ceux du
+  projet.
 - Rien de payant, et aucun compte ni aucune clé sans me prévenir.
 - N'invente rien : si une bibliothèque ou un service ne permet pas ce que je demande, dis-le et propose autre chose.
 - Fini veut dire prouvé : tests et lint au vert, captures, et la preuve notée dans `docs/PARITE.md`.
@@ -45,5 +52,11 @@ seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `
 
 ## Commandes
 
-- Essai de la protection du téléphone : `python3 .claude/hooks/test_protege_telephone.py`
-- Le reste (fabrication, tests, captures) s'ajoute au jalon 2.
+```bash
+python3 .claude/hooks/test_protege_telephone.py  # essai de la protection du téléphone
+# Téléphone simulé, Android 15, sans fenêtre (en arrière-plan) ; puis son arrêt
+~/Android/Sdk/emulator/emulator -avd velogo_a15 -no-window -no-audio -no-snapshot -no-metrics -gpu swangle_indirect
+adb -s emulator-5554 emu kill
+```
+
+Le reste (fabrication, tests, captures) s'ajoute au jalon 2.

@@ -3,14 +3,16 @@
 Écrit le 24/12/2026. Le détail de ce que fait l'appli est dans [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md) ; en cas de
 désaccord entre les deux, le cahier des charges l'emporte.
 
-**Où on en est : jalon 0, pas commencé. Aucun code n'est écrit. Le style est choisi, sur images.**
+**Où on en est : jalon 0 terminé, l'ordinateur et le téléphone sont prêts. Aucun code n'est écrit. Le style est choisi, sur
+images. Prochain : le jalon 1, les écrans qui manquent.**
 
 ## Décisions prises
 
 | Sujet | Choix |
 | --- | --- |
 | Nom | VeloGo, dans tous les cas. Le risque de marque se mesure avant Google Play, au jalon 9 |
-| Identifiant | `fr.velogo.mobile` ; essai : `fr.velogo.mobile.essai`. L'ancienne appli garde `fr.velogo.app` et reste installée |
+| Identifiant | `fr.velogo.mobile` ; essai : `fr.velogo.mobile.essai`. L'ancienne appli garde `fr.velogo.app` et reste installée, sur le Galaxy A05s |
+| Téléphone de référence | Xiaomi Mi 9 Lite, sous Android 10, à la place du Galaxy A05s. L'émulateur, lui, est sous Android 15 |
 | Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
 | Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; les réglages derrière la roue dentée de « Moi » |
 | Style | Retenu sur images : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
@@ -74,6 +76,22 @@ Pas de Hilt, l'outil d'assemblage habituel d'Android : il n'existe pas sur iPhon
 Android visé : minSdk 26, targetSdk 37, compileSdk 37.1. L'accord entre toutes ces versions reste à prouver : c'est la
 première fabrication, au jalon 2, qui tranche.
 
+## Outils de l'ordinateur
+
+Installés au jalon 0, sur Ubuntu. En tout, environ 6,7 Go sur le disque.
+
+| Outil | Version | Rôle |
+| --- | --- | --- |
+| JDK | 21, à côté du Java 25 du système, qui reste celui par défaut | Transformer le code en appli |
+| SDK Android, dans `~/Android/Sdk` | build-tools 36.0.0, plateforme 37.1 | Fabriquer l'appli, parler au téléphone |
+| Émulateur `velogo_a15` | Android 15, 1080 × 2400 | Essayer l'appli sans le téléphone, et sur un Android récent |
+| `android`, de Google | 1.1.17205650, statistiques coupées dans `~/.androidrc` | Installer le SDK, lire la documentation |
+| `agent-device` | 0.22.12, verrouillé sur l'émulateur par `agent-device.json` | Toucher et lire l'écran |
+
+À prendre le moment venu, dans les Releases de leur dépôt : `pmtiles` (jalon 2), Planetiler (jalon 5), bundletool (jalon 9).
+Au jalon 10, une image d'Android 8.0, le plus ancien accepté : 1 Go à télécharger. Gradle et les bibliothèques arrivent seuls
+à la première fabrication.
+
 ## Jalons
 
 Chaque jalon commence en mode plan et finit par des preuves : tests, captures, essai sur le téléphone.
@@ -83,11 +101,11 @@ Chaque jalon commence en mode plan et finit par des preuves : tests, captures, e
 | 0. Mise en route | Rien d'installé ; l'ordinateur reconnaît le téléphone | Aucun : la protection du téléphone est déjà en place |
 | 1. Style | Rien ; dix écrans sont déjà en images, il reste à dessiner les autres (guidage, réglages, statistiques, cartes hors ligne) | Changer d'avis après le jalon 3 oblige à refaire des écrans |
 | 2. Socle | « VeloGo essai » s'ouvre avec ses onglets et son style | Perdre la clé ou son mot de passe interdit toute mise à jour future |
-| 3. Rouler | Une vraie sortie enregistrée, écran éteint | Samsung peut couper l'enregistrement : lancer l'ancienne VeloGo en parallèle pour comparer |
+| 3. Rouler | Une vraie sortie enregistrée, écran éteint | Xiaomi coupe facilement une appli, écran éteint : l'essayer tôt, et comparer avec l'ancienne VeloGo sur le Galaxy A05s |
 | 4. Carte | La position, la boussole et les fonds de carte | Mapbox plafonne à 100 appareils par mois, émulateurs compris |
 | 5. Cartes hors ligne | Une région téléchargée, puis la carte en mode avion | Manquer de place : la taille s'affiche avant chaque téléchargement |
-| 6. Activités | Accueil, statistiques, segments, et les anciennes sorties importées | Oublier de les exporter depuis l'ancienne appli (« Sauvegarder mes sorties ») avant tout ménage |
-| 7. Itinéraires | Un trajet tracé au doigt, enregistré, partagé en affiche | Un calcul trop lent sur l'A05s, mesuré dès le jalon 2 |
+| 6. Activités | Accueil, statistiques, segments, et les anciennes sorties importées | Elles sont sur le Galaxy A05s : les exporter (« Sauvegarder mes sorties ») avant de le vider ou de s'en séparer |
+| 7. Itinéraires | Un trajet tracé au doigt, enregistré, partagé en affiche | Un calcul trop lent sur le Mi 9 Lite, mesuré dès le jalon 2 |
 | 8. Guidage | Une sortie guidée, avec la voix | Une consigne fausse : commencer par un parcours connu, et suivre la signalisation |
 | 9. Le reste | Météo, réglages, confidentialité, version Google Play | Attendre des testeurs : Google en demande 12 pendant 14 jours, à chercher dès le jalon 5. Marque VeloGo à vérifier |
 | 10. Parité | La version 1.0, après le « publie » | Une case cochée trop vite : chaque ligne de `docs/PARITE.md` cite sa preuve |
@@ -100,6 +118,12 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 
 ## Reste à vérifier
 
+- Jalon 2 : l'Android Gradle Plugin 9.5 annonce la version 37 d'Android au maximum, et ce plan vise compileSdk 37.1.
+  L'ancienne appli était fabriquée ainsi : à confirmer à la première fabrication.
+- Jalon 2 : Xiaomi bloque l'installation par câble tant que « Installer via USB » est éteint, et l'allumer demanderait un
+  compte Xiaomi, d'après des témoignages. L'autre voie : ouvrir l'APK depuis le téléphone.
+- Jalon 2 : la protection du téléphone doit poser sa question avant une installation par Gradle, comme par adb.
+- Jalon 4 : le Mi 9 Lite a une boussole, et le cahier des charges s'en passe. À décider : l'appli s'en sert-elle à l'arrêt ?
 - Les registres de marques (INPI, EUIPO), avant Google Play.
 - Les conditions de Mapbox, d'Open-Meteo, de CyclOSM et de l'IGN, au jalon où chaque service entre.
 - Le numéro de table des données publiées par brouter.de, à la première fabrication des cartes.

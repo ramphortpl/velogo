@@ -9,6 +9,7 @@ Elles sont reportées dans le texte, aux endroits concernés ; le tableau les r�
 | Identifiant | `fr.velogo.mobile` ; l'ancienne appli garde `fr.velogo.app` et reste installée à côté | 1 |
 | Clé de signature | Créée par un assistant dans mon terminal, rangée dans les secrets GitHub, jamais dans ce dépôt public | 1 |
 | Protection du téléphone | Le hook est en place, étendu à Gradle, fastboot et agent-device | 1 |
+| Téléphone de référence | Xiaomi Mi 9 Lite, à la place du Samsung Galaxy A05s | 2 |
 | Onglets | Cinq : Accueil, Itinéraires, Rouler, Communauté, Moi. Les réglages sont derrière la roue dentée de « Moi » | 3.1 |
 | Style | Retenu sur images : rangé comme Strava, aux couleurs de mon logo ; le jaune réservé au maillot du premier | 3.19, `docs/STYLE.md` |
 | Communauté | Oui, avec un compte facultatif : fil, sorties de groupe, classement à maillots. Après la version 1.0 | 3.21 |
@@ -83,8 +84,11 @@ avant chaque étape.
   français seulement, unités métriques, 100 % gratuite, sans compte obligatoire, sans publicité, sans statistiques
   d'usage. Les sorties restent sur le téléphone ; seules celles que je montre à mes amis en sortent (3.21). L'appli
   tutoie.
-- Téléphone de référence : Samsung Galaxy A05s (Android 15, arm64, écran LCD 90 Hz peu lumineux, ni baromètre, ni
-  boussole, ni gyroscope). Elle marche sur tous les Android depuis la version 8.0 (minSdk 26 : ne le relève pas sans
+- Téléphone de référence : Xiaomi Mi 9 Lite (Android 10, MIUI 12, arm64, écran AMOLED de 1080 × 2340 à 60 Hz, puce
+  graphique Adreno 616, 6 Go de mémoire ; une boussole et un gyroscope, pas de baromètre). Il a remplacé le 24/12/2026 le
+  Samsung Galaxy A05s (Android 15, écran LCD 90 Hz peu lumineux, ni baromètre, ni boussole, ni gyroscope), où restent
+  l'ancienne appli et mes sorties. La partie 3 ne change pas : l'appli se passe de ces capteurs et reste lisible sur un
+  écran peu lumineux. Elle marche sur tous les Android depuis la version 8.0 (minSdk 26 : ne le relève pas sans
   me le dire), tablettes et pliables compris, et ses bibliothèques natives acceptent les pages mémoire de 16 Ko.
 - Appli publique (Google Play et Releases GitHub) : tout ce qu'elle utilise doit être permis à une appli publique.
   Conditions relevées le 26/11/2026, à relire avant de s'y fier : OpenFreeMap (aucune limite, mention « © OpenMapTiles »
@@ -537,7 +541,7 @@ sauf si tu proposes mieux.
 - Mémoire des téléchargements d'une fabrication à l'autre (cache GitHub), écrite avant toute étape qui reçoit le mot
   de passe de la clé, jamais avec lui.
 - Écrans vérifiables sans téléphone : chaque écran a une version « contenu », sans accès aux données, rendue en image
-  au format du Galaxy A05s (clair, sombre, plein soleil, tablette) ; les calculs testés sur l'ordinateur ; les
+  au format du Mi 9 Lite (clair, sombre, plein soleil, tablette) ; les calculs testés sur l'ordinateur ; les
   itinéraires calculés pour de vrai sur des données réelles (partie 4.8).
 - L'ancienne appli avait 567 tests (208 sur les calculs, 16 sur les itinéraires, 343 sur l'appli) : fais au moins
   aussi bien.
@@ -745,8 +749,8 @@ images de la fiche Google Play. Un test vérifie que le logo tient dans la zone 
 
 Appli et carte
 - Appli native en Kotlin et Jetpack Compose ; tous les calculs dans un module en Kotlin pur, testé sans Android.
-- MapLibre Native en variante OpenGL ES : la variante Vulkan recevait encore des correctifs de plantage pour le GPU
-  Adreno 6xx de l'A05s.
+- MapLibre Native en variante OpenGL ES : la variante Vulkan recevait encore des correctifs de plantage pour les GPU
+  Adreno 6xx, ceux de l'A05s et du Mi 9 Lite.
 - Dans MapLibre, les marges d'un cadrage restent attachées à la caméra : les remettre (et l'inclinaison) à chaque
   passage en suivi, une fois la transition finie. Jamais deux mises en suivi coup sur coup : l'annonce « mouvement
   annulé » de la première arrive après le début de la seconde, qui se croit finie, et la carte reste tournée.
@@ -779,7 +783,7 @@ Appli et carte
 Position, enregistrement, calculs
 - Distance : somme des pas sur l'ellipsoïde WGS84, validée contre GeographicLib.
 - « GPS ± » seulement tant que le GPS parle : après six secondes sans position, « Recherche GPS ».
-- Verrou de veille gardé pendant la sortie : l'enlever sans essai sur le Samsung risquerait des enregistrements
+- Verrou de veille gardé pendant la sortie : l'enlever sans essai sur un vrai téléphone risquerait des enregistrements
   coupés.
 - Guidage vocal : focus audio AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK le temps de la phrase ; notification d'enregistrement
   et alerte pluie silencieuses.
