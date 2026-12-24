@@ -1,0 +1,37 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><title>Cartes des maquettes</title>
+<link rel="stylesheet" href="/node_modules/maplibre-gl/dist/maplibre-gl.css">
+<link rel="stylesheet" href="/outils/polices.css">
+<style>html,body{margin:0;background:#888}#cadre{position:relative;overflow:hidden}#carte{position:absolute;inset:0}#noms{position:absolute;inset:0;pointer-events:none}</style>
+</head><body><div id="cadre"><div id="carte"></div><svg id="noms" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<script type="module">
+import * as maplibregl from '/node_modules/maplibre-gl/dist/maplibre-gl.mjs';
+import { styleCarte } from '/outils/style-carte.mjs';
+import { poseNoms } from '/outils/noms-carte.mjs';
+maplibregl.setWorkerUrl?.('/node_modules/maplibre-gl/dist/maplibre-gl-worker.mjs');
+let carte;
+const attend = (ms) => new Promise((ok) => setTimeout(ok, ms));
+window.dessine = async (s) => {
+  await document.fonts.load('700 15px Archivo'); await document.fonts.load('600 12px Archivo');
+  carte?.remove();
+  const cadre = document.getElementById('cadre');
+  cadre.style.width = s.l + 'px'; cadre.style.height = s.h + 'px';
+  document.getElementById('noms').replaceChildren();
+  const options = { container: 'carte', style: styleCarte(s.theme, s), attributionControl: false, interactive: false,
+    fadeDuration: 0, center: s.centre ?? [7.4, 43.74], zoom: s.zoom ?? 13, bearing: s.cap ?? 0, pitch: s.pente ?? 0,
+    maxPitch: 75, canvasContextAttributes: { antialias: true, preserveDrawingBuffer: true } };
+  carte = window.__carte = new maplibregl.Map(options);
+  const erreurs = [];
+  carte.on('error', (e) => erreurs.push(String(e.error?.message ?? e)));
+  await new Promise((ok) => carte.once('load', ok));
+  if (s.emprise) carte.fitBounds(s.emprise, { padding: s.marges ?? 30, animate: false, bearing: s.cap ?? 0, pitch: s.pente ?? 0, maxZoom: s.zoomMax ?? 17 });
+  if (s.decale) carte.panBy(s.decale, { animate: false });
+  await new Promise((ok) => { const vu = () => (carte.areTilesLoaded() && carte.loaded() ? ok() : carte.once('idle', vu)); carte.once('idle', vu); carte.triggerRepaint(); });
+  await attend(150);
+  poseNoms(carte, document.getElementById('noms'), s);
+  const pose = {};
+  for (const [nom, p] of Object.entries(s.reperes ?? {})) { const q = carte.project(p); pose[nom] = [Math.round(q.x * 10) / 10, Math.round(q.y * 10) / 10]; }
+  return { reperes: pose, cap: carte.getBearing(), zoom: carte.getZoom(), centre: carte.getCenter().toArray(), emprise: carte.getBounds().toArray(), erreurs };
+};
+window.routes = (couche, champs) => [...new Map(carte.querySourceFeatures('plan', { sourceLayer: couche }).map((f) => [JSON.stringify(champs.map((c) => f.properties[c])), f])).keys()];
+window.pret = true;
+</script></body></html>

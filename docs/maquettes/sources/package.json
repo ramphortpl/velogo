@@ -1,0 +1,16 @@
+{
+  "name": "velogo-maquettes",
+  "private": true,
+  "description": "Outil qui dessine et photographie les maquettes de VeloGo. Rien de tout cela n'entre dans l'appli.",
+  "type": "module",
+  "scripts": {
+    "cartes": "node cartes.mjs",
+    "images": "node fabrique.mjs",
+    "apercus": "node apercus.mjs",
+    "controle": "node controle.mjs"
+  },
+  "dependencies": {
+    "maplibre-gl": "6.23.1",
+    "playwright-core": "1.64.1"
+  }
+}

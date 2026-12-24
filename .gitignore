@@ -23,3 +23,6 @@ build/
 .scratch/
 __pycache__/
 .DS_Store
+
+# Outil de dessin des maquettes (docs/maquettes/sources)
+node_modules/

@@ -3,8 +3,8 @@
 Écrit le 24/12/2026. Le détail de ce que fait l'appli est dans [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md) ; en cas de
 désaccord entre les deux, le cahier des charges l'emporte.
 
-**Où on en est : jalon 0 terminé, l'ordinateur et le téléphone sont prêts. Aucun code n'est écrit. Le style est choisi, sur
-images. Prochain : le jalon 1, les écrans qui manquent.**
+**Où on en est : jalon 1 dessiné, à valider. Tous les écrans de la version 1.0 sont en images, dans [STYLE.md](STYLE.md).
+Aucun code n'est écrit. Prochain : l'accord sur ces images, puis le jalon 2, le socle.**
 
 ## Décisions prises
 
@@ -14,7 +14,7 @@ images. Prochain : le jalon 1, les écrans qui manquent.**
 | Identifiant | `fr.velogo.mobile` ; essai : `fr.velogo.mobile.essai`. L'ancienne appli garde `fr.velogo.app` et reste installée, sur le Galaxy A05s |
 | Téléphone de référence | Xiaomi Mi 9 Lite, sous Android 10, à la place du Galaxy A05s. L'émulateur, lui, est sous Android 15 |
 | Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
-| Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; les réglages derrière la roue dentée de « Moi » |
+| Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; quatre jusqu'au jalon 11, sans Communauté. Les réglages derrière la roue dentée de « Moi » |
 | Style | Retenu sur images : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
 | Communauté | Compte facultatif ; fil, sorties de groupe, classement à maillots. Au jalon 11, après la version 1.0 |
 | Pause automatique | Inchangée : reprise au-dessus de 6 km/h |
@@ -88,6 +88,9 @@ Installés au jalon 0, sur Ubuntu. En tout, environ 6,7 Go sur le disque.
 | `android`, de Google | 1.1.17205650, statistiques coupées dans `~/.androidrc` | Installer le SDK, lire la documentation |
 | `agent-device` | 0.22.12, verrouillé sur l'émulateur par `agent-device.json` | Toucher et lire l'écran |
 
+Au jalon 1, l'outil qui dessine les maquettes s'est ajouté dans `docs/maquettes/sources/`, et nulle part ailleurs : MapLibre
+GL JS 6.23.1 et Playwright 1.64.1. Rien de tout cela n'entre dans l'appli.
+
 À prendre le moment venu, dans les Releases de leur dépôt : `pmtiles` (jalon 2), Planetiler (jalon 5), bundletool (jalon 9).
 Au jalon 10, une image d'Android 8.0, le plus ancien accepté : 1 Go à télécharger. Gradle et les bibliothèques arrivent seuls
 à la première fabrication.
@@ -99,7 +102,7 @@ Chaque jalon commence en mode plan et finit par des preuves : tests, captures, e
 | Jalon | À voir sur le téléphone | Risque |
 | --- | --- | --- |
 | 0. Mise en route | Rien d'installé ; l'ordinateur reconnaît le téléphone | Aucun : la protection du téléphone est déjà en place |
-| 1. Style | Rien ; dix écrans sont déjà en images, il reste à dessiner les autres (guidage, réglages, statistiques, cartes hors ligne) | Changer d'avis après le jalon 3 oblige à refaire des écrans |
+| 1. Style | Rien ; tous les écrans de la version 1.0 sont en images, dont neuf images en « plein soleil » à regarder dehors | Changer d'avis après le jalon 3 oblige à refaire des écrans |
 | 2. Socle | « VeloGo essai » s'ouvre avec ses onglets et son style | Perdre la clé ou son mot de passe interdit toute mise à jour future |
 | 3. Rouler | Une vraie sortie enregistrée, écran éteint | Xiaomi coupe facilement une appli, écran éteint : l'essayer tôt, et comparer avec l'ancienne VeloGo sur le Galaxy A05s |
 | 4. Carte | La position, la boussole et les fonds de carte | Mapbox plafonne à 100 appareils par mois, émulateurs compris |
@@ -118,6 +121,11 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 
 ## Reste à vérifier
 
+- Jalon 2 : les deux images du logo (cahier des charges, 4.7) manquent encore dans `docs/logo/`. Les maquettes n'en ont qu'une
+  petite copie, de 288 points, un peu floue sur l'écran de démarrage (51) et l'affiche (28).
+- Jalon 7 : le menu d'« Itinéraires » dit « Mes trajets » dans le cahier des charges (3.6), « Mes itinéraires » partout
+  ailleurs. Les images disent « Mes itinéraires » : à confirmer.
+- Jalon 9 : le texte de la page « Confidentialité » (39) est provisoire. Le vrai s'écrit avec `docs/CONFIDENTIALITE.md`.
 - Jalon 2 : l'Android Gradle Plugin 9.5 annonce la version 37 d'Android au maximum, et ce plan vise compileSdk 37.1.
   L'ancienne appli était fabriquée ainsi : à confirmer à la première fabrication.
 - Jalon 2 : Xiaomi bloque l'installation par câble tant que « Installer via USB » est éteint, et l'allumer demanderait un

@@ -48,6 +48,8 @@ skills voisins qui ne sont pas ici : c'est normal.
 
 ## À ajouter plus tard
 
+Au jalon 1, aucun : `velogo-style` et `maplibre-cartography`, déjà là, ont suffi pour dessiner les écrans.
+
 | Quand | Skill | Source | Rôle |
 | --- | --- | --- | --- |
 | Jalon 5 | `maplibre-terrain-rendering`, `maplibre-pmtiles-patterns` | maplibre/maplibre-agent-skills | Relief ombré, fabrique des cartes |

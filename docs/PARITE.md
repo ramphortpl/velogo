@@ -1,7 +1,8 @@
 # Suivi : ce que VeloGo doit savoir faire
 
 Une case par fonction, tirée de la partie 3 du [cahier des charges](CAHIER_DES_CHARGES.md) et rangée dans le même ordre, plus
-trois exigences écrites dans ses parties 1 et 2. Pour un détail, c'est le cahier qui fait foi.
+trois exigences écrites dans ses parties 1 et 2. Pour un détail, c'est le cahier qui fait foi. À la fin, une case par écran
+dessiné au jalon 1.
 
 - Une case se coche seulement quand sa preuve est écrite au bout de la ligne : le nom d'un test, le fichier d'une capture, ou
   la date d'un essai sur l'émulateur ou sur le téléphone.
@@ -462,3 +463,58 @@ Ces cases ne bloquent pas la version 1.0.
 - [ ] **3.21.18** Supprimer son compte dans l'appli et depuis une page web · jalon 11 · preuve :
 - [ ] **3.21.19** Serveur gratuit ; les traces y vont allégées · jalon 11 · preuve :
 - [ ] **3.21.20** Politique de confidentialité complétée avant l'ouverture · jalon 11 · preuve :
+
+## Écrans dessinés
+
+Une case par écran de [STYLE.md](STYLE.md), avec le numéro de son image. Cochée, elle dit que l'écran est dessiné, contrôlé et
+regardé, rien de plus : la fonction reste à faire, dans sa propre case, plus haut. Les images sont dans `docs/maquettes/`.
+
+Preuve commune, le 24/12/2026 : `node controle.mjs`, sans défaut, sur ces 108 images, puis sur les écrans du téléphone aux textes
+agrandis (130 % en roulant, 200 % ailleurs ; ceux de la tablette, à 130 %, en roulant seulement). Contrastes, zones de touche,
+textes coupés ou superposés, boutons cachés ou hors de l'écran, et les 186 textes cités par la partie 3 du cahier des charges :
+165 sont sur un écran ; les 21 autres ont leur raison, écrite dans `docs/maquettes/sources/controle.mjs`.
+
+- [ ] **É0** Les écrans sont validés, le style est figé · jalon 1 · preuve :
+- [x] **É9** En selle, en plein soleil, et avec le GPS perdu · jalon 1 · preuve : `plein-soleil/9-en-selle.webp`, `clair/9-gps-perdu.webp`, `sombre/9-gps-perdu.webp`, `plein-soleil/9-gps-perdu.webp`
+- [x] **É11** Guidage, avec ou sans enregistrement · jalon 1 · preuve : `clair/11-guidage.webp`, `sombre/11-guidage.webp`, `plein-soleil/11-guidage.webp`, `clair/11-guidage-seul.webp`, `sombre/11-guidage-seul.webp`
+- [x] **É12** Hors itinéraire, avec l'alerte qui se voit sans l'ambre en plein soleil · jalon 1 · preuve : `clair/12-hors-itineraire.webp`, `sombre/12-hors-itineraire.webp`, `plein-soleil/12-hors-itineraire.webp`
+- [x] **É13** Arrivée · jalon 1 · preuve : `clair/13-arrivee.webp`, `sombre/13-arrivee.webp`, `plein-soleil/13-arrivee.webp`
+- [x] **É14** Guidage, côté chiffres · jalon 1 · preuve : `clair/14-guidage-chiffres.webp`, `sombre/14-guidage-chiffres.webp`, `plein-soleil/14-guidage-chiffres.webp`
+- [x] **É15** La sortie sur la carte · jalon 1 · preuve : `clair/15-sortie-sur-la-carte.webp`, `sombre/15-sortie-sur-la-carte.webp`, `plein-soleil/15-sortie-sur-la-carte.webp`
+- [x] **É16** « EN PAUSE » et « À L'ARRÊT » · jalon 1 · preuve : `clair/16-en-pause.webp`, `sombre/16-en-pause.webp`, `plein-soleil/16-en-pause.webp`, `clair/16-a-l-arret.webp`, `sombre/16-a-l-arret.webp`, `plein-soleil/16-a-l-arret.webp`
+- [x] **É17** Première ouverture · jalon 1 · preuve : `clair/17-premiere-ouverture.webp`, `sombre/17-premiere-ouverture.webp`
+- [x] **É18** Signal GPS · jalon 1 · preuve : `clair/18-signal-gps.webp`, `sombre/18-signal-gps.webp`
+- [x] **É19** Fond de carte · jalon 1 · preuve : `clair/19-fond-de-carte.webp`, `sombre/19-fond-de-carte.webp`
+- [x] **É20** Météo · jalon 1 · preuve : `clair/20-meteo.webp`, `sombre/20-meteo.webp`
+- [x] **É21** Météo du trajet · jalon 1 · preuve : `clair/21-meteo-du-trajet.webp`, `sombre/21-meteo-du-trajet.webp`
+- [x] **É22** Itinéraires, carte vierge et calcul en cours · jalon 1 · preuve : `clair/22-carte-vierge.webp`, `sombre/22-carte-vierge.webp`, `clair/22-calcul-en-cours.webp`, `sombre/22-calcul-en-cours.webp`
+- [x] **É23** Chercher un lieu · jalon 1 · preuve : `clair/23-chercher-un-lieu.webp`, `sombre/23-chercher-un-lieu.webp`
+- [x] **É24** Un point touché · jalon 1 · preuve : `clair/24-point-touche.webp`, `sombre/24-point-touche.webp`
+- [x] **É25** Détails du tracé · jalon 1 · preuve : `clair/25-details-du-trace.webp`, `sombre/25-details-du-trace.webp`
+- [x] **É26** Mes itinéraires · jalon 1 · preuve : `clair/26-mes-itineraires.webp`, `sombre/26-mes-itineraires.webp`
+- [x] **É27** Partager un itinéraire · jalon 1 · preuve : `clair/27-partager.webp`, `sombre/27-partager.webp`
+- [x] **É28** L'affiche · jalon 1 · preuve : `clair/28-affiche.webp`
+- [x] **É29** Cartes hors ligne, dans toutes leurs situations · jalon 1 · preuve : `clair/29-cartes-hors-ligne.webp`, `sombre/29-cartes-hors-ligne.webp`
+- [x] **É30** Accueil, sans la communauté · jalon 1 · preuve : `clair/30-accueil.webp`, `sombre/30-accueil.webp`
+- [x] **É31** Détail d'une sortie, sans la communauté · jalon 1 · preuve : `clair/31-detail-sortie.webp`, `sombre/31-detail-sortie.webp`
+- [x] **É32** Moi, sans la communauté · jalon 1 · preuve : `clair/32-moi.webp`, `sombre/32-moi.webp`
+- [x] **É33** Mes sorties par mois · jalon 1 · preuve : `clair/33-mes-sorties.webp`, `sombre/33-mes-sorties.webp`
+- [x] **É34** Statistiques et records · jalon 1 · preuve : `clair/34-statistiques.webp`, `sombre/34-statistiques.webp`
+- [x] **É35** Mes segments · jalon 1 · preuve : `clair/35-mes-segments.webp`, `sombre/35-mes-segments.webp`
+- [x] **É36** Un segment · jalon 1 · preuve : `clair/36-segment.webp`, `sombre/36-segment.webp`
+- [x] **É37** Créer un segment · jalon 1 · preuve : `clair/37-creer-un-segment.webp`, `sombre/37-creer-un-segment.webp`
+- [x] **É38** Réglages, versions GitHub et Google Play · jalon 1 · preuve : `clair/38-reglages.webp`, `sombre/38-reglages.webp`, `clair/38-reglages-google-play.webp`, `sombre/38-reglages-google-play.webp`
+- [x] **É39** Confidentialité (texte provisoire), sources et licences · jalon 1 · preuve : `clair/39-confidentialite.webp`, `sombre/39-confidentialite.webp`, `clair/39-sources-et-licences.webp`, `sombre/39-sources-et-licences.webp`
+- [x] **É40** Planche des écrans vides · jalon 1 · preuve : `clair/40-ecrans-vides.webp`, `sombre/40-ecrans-vides.webp`
+- [x] **É41** Planche des messages et des erreurs · jalon 1 · preuve : `clair/41-messages-et-erreurs.webp`, `sombre/41-messages-et-erreurs.webp`
+- [x] **É42** Planche des menus et des confirmations · jalon 1 · preuve : `clair/42-menus-et-confirmations.webp`, `sombre/42-menus-et-confirmations.webp`
+- [x] **É43** Tablette, accueil · jalon 1 · preuve : `tablette/43-accueil-clair.webp`, `tablette/43-accueil-sombre.webp`
+- [x] **É44** Tablette, itinéraires · jalon 1 · preuve : `tablette/44-itineraires-clair.webp`, `tablette/44-itineraires-sombre.webp`
+- [x] **É45** Tablette, en selle · jalon 1 · preuve : `tablette/45-en-selle-clair.webp`, `tablette/45-en-selle-sombre.webp`
+- [x] **É46** Tablette, guidage · jalon 1 · preuve : `tablette/46-guidage-clair.webp`, `tablette/46-guidage-sombre.webp`
+- [x] **É47** Page des composants · jalon 1 · preuve : `clair/47-composants.webp`, `sombre/47-composants.webp`, `plein-soleil/47-composants.webp`
+- [x] **É48** Rouler, quatre onglets, avec ou sans itinéraire · jalon 1 · preuve : `clair/48-rouler.webp`, `sombre/48-rouler.webp`, `clair/48-rouler-avec-itineraire.webp`, `sombre/48-rouler-avec-itineraire.webp`
+- [x] **É49** Itinéraires, quatre onglets, et un itinéraire enregistré, rouvert · jalon 1 · preuve : `clair/49-itineraires.webp`, `sombre/49-itineraires.webp`, `clair/49-itineraire-rouvert.webp`, `sombre/49-itineraire-rouvert.webp`
+- [x] **É50** Notification, écran verrouillé, avec « Pause » et « Reprendre », et l'alerte pluie · jalon 1 · preuve : `clair/50-notification.webp`, `sombre/50-notification.webp`
+- [x] **É51** Écran de démarrage, avec une petite copie du logo · jalon 1 · preuve : `clair/51-demarrage.webp`
+- [x] **É52** Accord avant la première carte Mapbox · jalon 1 · preuve : `clair/52-accord-mapbox.webp`, `sombre/52-accord-mapbox.webp`

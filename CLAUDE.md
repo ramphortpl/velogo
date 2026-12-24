@@ -3,15 +3,15 @@
 Appli Android de vélo pour la France, gratuite, en Kotlin et Jetpack Compose. L'iPhone viendra après la version 1.0.
 Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-moi ce que je dois vérifier moi-même.
 
-**Où on en est : jalon 0 terminé, l'ordinateur et le téléphone sont prêts. Aucun code n'est écrit. Le style est choisi, sur
-images. Prochain : le jalon 1, les écrans qui manquent.** Mets cette ligne à jour à la fin de chaque jalon.
+**Où on en est : jalon 1 dessiné, à valider. Tous les écrans de la version 1.0 sont en images. Aucun code n'est écrit.
+Prochain : mon accord sur ces images, puis le jalon 2, le socle.** Mets cette ligne à jour à la fin de chaque jalon.
 
 ## À lire
 
 - `docs/CAHIER_DES_CHARGES.md` : tout ce que l'appli doit faire, et les pièges connus. Relis la partie utile avant chaque
   étape ; il est long, ne le charge pas en entier à chaque fois.
 - `docs/PLAN.md` : architecture, versions, jalons, décisions prises.
-- `docs/STYLE.md` : le style retenu, avec les images de dix écrans dans `docs/maquettes/`. À relire avant tout écran.
+- `docs/STYLE.md` : le style retenu, avec les images de tous les écrans, numérotées. À relire avant tout écran.
 - `docs/SKILLS.md` : les skills du projet et quand s'en servir.
 - `docs/PARITE.md` : une case par fonction, cochée seulement avec sa preuve. Avant un jalon, cherche ses cases :
   `grep "jalon 3 ·" docs/PARITE.md`.
@@ -57,6 +57,8 @@ python3 .claude/hooks/test_protege_telephone.py  # essai de la protection du té
 # Téléphone simulé, Android 15, sans fenêtre (en arrière-plan) ; puis son arrêt
 ~/Android/Sdk/emulator/emulator -avd velogo_a15 -no-window -no-audio -no-snapshot -no-metrics -gpu swangle_indirect
 adb -s emulator-5554 emu kill
+# Images des écrans, depuis docs/maquettes/sources (la première fois : npm ci). Sans numéro : toutes
+node fabrique.mjs 11 12 && node apercus.mjs && node controle.mjs
 ```
 
 Le reste (fabrication, tests, captures) s'ajoute au jalon 2.
