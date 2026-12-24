@@ -5,8 +5,8 @@ description: Automates Apple-platform apps (iOS, tvOS, macOS), Android devices (
 # agent-device
 
 > **Règles VeloGo**
-> - Rien de payant : jamais `connect cloud`, `auth login` ni DeviceRouter. Seulement l'émulateur local et mon téléphone branché.
-> - Sur mon téléphone, seule la version d'essai (`fr.velogo.mobile.essai`) se manipule, se vide ou se réinstalle.
+> - Rien de payant : jamais `connect cloud`, `auth login` ni DeviceRouter. Seulement l'émulateur local.
+> - Jamais sur mon téléphone : l'outil y installerait ses propres applis d'assistance. Lance-le depuis la racine du projet : `agent-device.json` l'y verrouille sur `emulator-5554` ; ne le contourne pas.
 > - Demande-moi avant d'installer ou de mettre à jour l'outil `agent-device`.
 
 For a normal app-driving task, start immediately. Do not probe first with `--help`, `--version`, `devices`, `appstate`, `snapshot`, or `screenshot`:
