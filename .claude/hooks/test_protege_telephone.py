@@ -109,6 +109,59 @@ REFUSEES = [
     'adb shell am kill-all',
     'adb shell pm reset-permissions',
     'adb shell cmd appops reset',
+    # La commande suit un « $( … ); » ou un « ( … ); » : shlex en fait un seul mot, « ); »
+    'V=$(adb shell dumpsys package fr.velogo.app | grep versionName); adb uninstall fr.velogo.app',
+    "SERIE=$(adb devices | awk 'NR==2{print $1}'); adb -s $SERIE shell am force-stop fr.velogo.app",
+    'M=$(adb -s emulator-5554 shell getprop ro.product.model); adb uninstall fr.velogo.app',
+    '(cd app && ls); adb uninstall fr.velogo.app',
+    'diff <(adb shell pm clear fr.velogo.app) /dev/null',
+    # Un # entre guillemets n'est pas un commentaire : la suite de la ligne compte
+    'V="$(git log --grep "Corrige #12")"; adb uninstall fr.velogo.app',
+    'echo "a \\\n b"; git commit -m "Corrige #12"; adb uninstall fr.velogo.app',
+    'cat > note.txt <<\'EOF\'\nl\'appli\nEOF\ngit commit -m "Corrige l\'essai #12"; adb uninstall fr.velogo.app',
+    'ligne=${ligne%% #*}; adb uninstall fr.velogo.app',
+    'cat <<EOF\n# $(adb uninstall fr.velogo.app)\nEOF',
+    # Et un vrai commentaire ne compte pas
+    '# export ANDROID_SERIAL=emulator-5554\n./gradlew uninstallAll',
+    "# l'essai : export ANDROID_SERIAL=emulator-5554\n./gradlew uninstallAll",
+    'ls # note \\\nadb uninstall fr.velogo.app',
+    # Des parenthèses dans un texte, à l'intérieur d'un $( … )
+    'echo "Fait : $(adb shell "cmd activity force-stop fr.velogo.app; echo \'(ok)\'")"',
+    # Un guillemet jamais refermé
+    'echo "essai&&adb uninstall fr.velogo.app',
+    # Dans un $( … ), ou à côté d'une lecture ou d'un émulateur entre les mêmes guillemets
+    'echo "Résultat : $(adb uninstall fr.velogo.app)"',
+    "adb -s $(adb devices | awk 'NR==2{print $1}') shell run-as fr.velogo.app rm -rf files",
+    'adb shell "dumpsys package fr.velogo.app | grep versionName; cmd activity force-stop fr.velogo.app"',
+    'NOTE="a; b" adb uninstall fr.velogo.app',
+    'echo "l\'appli : $(adb uninstall fr.velogo.app), c\'est fait"',
+    'git commit -m "Refuse `adb uninstall fr.velogo.app`"',
+    # Le nom vient d'une recherche ou d'une variable
+    'for p in $(adb shell pm list packages | grep velogo | cut -d: -f2); do adb shell am force-stop $p; done',
+    'P=fr.velogo.app; adb push faux.gpx /sdcard/Android/data/$P/files/',
+    # adb par une variable, ou nourri par son entrée
+    'ADB=/opt/android/platform-tools/adb; $ADB shell run-as fr.velogo.app rm -rf files',
+    'echo "am force-stop fr.velogo.app" | adb shell',
+    "adb shell <<'EOF'\ncmd activity force-stop fr.velogo.app\nEOF",
+    "adb shell <<'EOF' > journal.txt\ncmd activity force-stop fr.velogo.app\nEOF",
+    'adb shell sh <<EOF | tee journal.txt\nrm -rf /sdcard/Download\nEOF',
+    'adb shell < commandes.txt',
+    'adb -s emulator-5554 shell <<EOF\necho $(adb uninstall fr.velogo.app)\nEOF',
+    # Choisir un émulateur dans un texte ou dans une parenthèse ne vaut pas pour la suite
+    "cat > essai.sh <<'EOF'\nexport ANDROID_SERIAL=emulator-5554\nEOF\n./gradlew uninstallAll",
+    'echo "export ANDROID_SERIAL=emulator-5554" >> notes.txt; ./gradlew uninstallAll',
+    '(export ANDROID_SERIAL=emulator-5554 && ./gradlew connectedCheck); adb shell am force-stop fr.velogo.app',
+    'export ANDROID_SERIAL=emulator-5554; ./gradlew test; export ANDROID_SERIAL=R58N123ABC; ./gradlew uninstallAll',
+    'export ANDROID_SERIAL=emulator-5554; X=$(export ANDROID_SERIAL=R58N123ABC; ./gradlew uninstallAll)',
+    # Une parenthèse seule, dans un « case », ferme le $( trop tôt
+    'V=$(case a in a) echo b;; esac | cat); adb uninstall fr.velogo.app',
+    # Des apostrophes dans les commentaires
+    "ls app # l'APK\nadb uninstall fr.velogo.app # retire l'appli",
+    # --device et --serial ne disent rien à adb : l'appareil branché recevrait la commande
+    'adb uninstall fr.velogo.app --device emulator-5554',
+    'adb shell pm clear fr.velogo.app --serial emulator-5554',
+    # Gradle installerait une autre version que l'essai
+    './gradlew :app:installGithubRelease',
 ]
 
 # Permises seulement si la personne répond oui : la question est posée à chaque fois
@@ -132,6 +185,14 @@ DEMANDEES = [
     'android run --apks=essai.apk',
     'android input tap Démarrer',
     '/opt/android/cli/android --sdk=/opt/android/sdk run --device=TELEPHONE-FACTICE essai.apk',
+    'APK=$(ls -t app/build/outputs/apk/github/essai/*.apk | head -1); adb install -r "$APK"',
+    'adb shell "input tap 540 1200; dumpsys window | grep mCurrentFocus"',
+    "timeout 60 bash -c 'adb -s emulator-5554 wait-for-device; adb shell input tap 540 1200'",
+    'adb shell monkey -p fr.velogo.mobile.essai 500',
+    'adb shell monkey -p fr.velogo.mobile.essai 500 2>&1',
+    'adb shell /system/bin/input tap 540 1200',
+    'echo "$(git log --grep "Corrige #12")"; adb shell input tap 540 1200',
+    './gradlew :app:installGithubEssai',
 ]
 
 PERMISES = [
@@ -187,7 +248,6 @@ PERMISES = [
     'agent-device open fr.velogo.mobile --serial emulator-5554',
     'agent-device open fr.velogo.mobile.essai --relaunch',
     'git commit -m "Refuse adb shell am force-stop fr.velogo.app"',
-    'adb shell monkey -p fr.velogo.mobile.essai 500',
     'adb shell cmd appops reset fr.velogo.mobile.essai',
     'adb shell dumpsys input',
     'adb shell "dumpsys package fr.velogo.app; am force-stop fr.velogo.mobile.essai"',
@@ -198,7 +258,41 @@ PERMISES = [
     'android sdk install platform-tools',
     'android docs search "install an app"',
     'android emulator start velogo_a15',
+    'adb shell monkey -p fr.velogo.mobile.essai -c android.intent.category.LAUNCHER 1',
+    'adb shell monkey -p fr.velogo.mobile.essai -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1',
+    "adb -s emulator-5554 shell <<'EOF' > journal.txt\ncmd activity force-stop fr.velogo.mobile\nEOF",
+    'adb shell dumpsys package com.android.shell',
+    'git commit -m "Protège ; adb uninstall refusé"  # l\'essai',
+    'adb -s emulator-5554 shell "wm size; input tap 540 1200"  # ouvre l\'onglet',
+    'ligne=${ligne%% #*}; adb -s emulator-5554 shell "wm size; input tap 540 1200"',
+    'adb -s emulator-5554 shell "wm size; input tap 1 1"; git commit -m "$(cat <<\'EOF\'\nÉcran de 6,5"\nEOF\n)"',
+    '(export ANDROID_SERIAL=emulator-5554 && ./gradlew connectedCheck)',
+    'export ANDROID_SERIAL=emulator-5554; BILAN=$(./gradlew connectedCheck)',
+    "bash <<'EOF'\nexport ANDROID_SERIAL=emulator-5554\n./gradlew connectedCheck\nEOF",
+    'adb shell ps -p "$(adb shell pidof fr.velogo.app)"',
+    'adb shell pm dump fr.velogo.app',
+    './gradlew :outils:installDist',
+    'echo "Version : $(adb shell "dumpsys package fr.velogo.app | grep -E \'(versionName|lastUpdate)\'")"',
+    'V=$(adb shell dumpsys package fr.velogo.app | grep versionName); echo "$V"',
+    'adb shell "ps -A | grep fr.velogo.app"',
+    'adb shell "am force-stop fr.velogo.mobile.essai; dumpsys package fr.velogo.app | grep versionName"',
+    'adb shell am force-stop fr.velogo.mobile.essai  # jamais fr.velogo.app',
+    'adb shell "getprop ro.product.model; getprop ro.build.version.release"',
+    'ANDROID_SERIAL=emulator-5554 ./gradlew installGithubEssai',
+    # Un texte pris tel quel par le terminal ne lance rien
+    "git commit -m 'Refuse `adb uninstall fr.velogo.app`'",
+    "git commit -m \"$(cat <<'EOF'\nRefuse `adb uninstall fr.velogo.app` (et l'arrêt)\nEOF\n)\"",
 ]
+
+# Chaque mot des listes du script a son essai : en retirer un doit se voir ici
+CITE = 'echo "adb uninstall fr.velogo.app"'
+REFUSEES += [f'{CITE} | {m}' for m in ('bash', 'zsh', 'dash')] + [f'eval "$({CITE})"']
+REFUSEES += [f'adb shell {m} fr.velogo.app grep' for m in 'am appops kill killall monkey pkill run-as settings'.split()]
+REFUSEES += [f'agent-device {m} fr.velogo.app grep' for m in ('open', 'close')]
+DEMANDEES += [f'android {m}' for m in ('device', 'layout', 'profiler', 'screen')]
+PERMISES += [f'{m} "adb uninstall fr.velogo.app"' for m in 'awk cat diff gh head less ls printf rg sed tail wc'.split()]
+PERMISES += [f'{m} {CITE}' for m in ('sudo', 'env A=1', 'timeout 5', 'nohup', 'time', 'nice', 'command', 'exec', '!')]
+PERMISES += [f'if ls; then {CITE}; else {CITE}; fi', f'for i in 1 2; do {CITE}; done', f'{{ {CITE}; }}']
 
 MCP = [
     (2, 'mcp__agent-device__uninstall', {'app': 'fr.velogo.app', 'platform': 'android'}),

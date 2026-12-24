@@ -122,7 +122,9 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
   L'ancienne appli était fabriquée ainsi : à confirmer à la première fabrication.
 - Jalon 2 : Xiaomi bloque l'installation par câble tant que « Installer via USB » est éteint, et l'allumer demanderait un
   compte Xiaomi, d'après des témoignages. L'autre voie : ouvrir l'APK depuis le téléphone.
-- Jalon 2 : la protection du téléphone doit poser sa question avant une installation par Gradle, comme par adb.
+- Jalon 2 : par Gradle, la protection du téléphone refuse d'installer une autre version que l'essai, et demande l'accord pour
+  l'essai. À éprouver avec les vraies tâches du projet. Elle ne lit pas l'intérieur des scripts : ceux du projet nommeront
+  toujours l'émulateur.
 - Jalon 4 : le Mi 9 Lite a une boussole, et le cahier des charges s'en passe. À décider : l'appli s'en sert-elle à l'arrêt ?
 - Les registres de marques (INPI, EUIPO), avant Google Play.
 - Les conditions de Mapbox, d'Open-Meteo, de CyclOSM et de l'IGN, au jalon où chaque service entre.

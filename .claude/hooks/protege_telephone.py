@@ -8,10 +8,11 @@ Ce qui passe : la version d'essai (fr.velogo.mobile.essai), les émulateurs nomm
 (adb -s emulator-5554, adb -e, ANDROID_SERIAL=emulator-5554, --serial ou --device emulator-5554) et, pour l'ancienne appli et
 la vraie, ce qui ne fait que lire (dumpsys, pidof, logcat, pm list, pm path).
 Ce qui demande l'accord de la personne : toucher l'écran du téléphone (le script ne sait pas quelle appli est affichée) et y
-installer une appli.
+installer une appli, par adb, par l'outil android ou par Gradle (là, seulement la version d'essai : les autres sont refusées).
 Dans le doute, la commande est refusée. Limite : le script lit la commande, pas le contenu d'un fichier de script.
 Après une modification : python3 .claude/hooks/test_protege_telephone.py
 """
+import functools
 import json
 import re
 import shlex
@@ -22,7 +23,7 @@ VELOGO = re.compile(r'fr\.velogo\.(app|mobile)(?!\.essai|\w)')
 PERTE = re.compile(r'uninstall|clear-app-state|\b(pm|package)\b\W{0,6}clear\b', re.I)
 PAQUET = re.compile(r'[A-Za-z]\w*(\.[A-Za-z]\w*)+')
 ARCHIVE = re.compile(r'\.(apk|apks|aab|ipa|zip)$', re.I)
-SEPARATEURS = {';', ';;', '&&', '||', '|', '|&', '&', '(', ')'}
+SEPARATEUR = re.compile(r'[;|&()]+')  # shlex colle les suites : « ); » est un seul mot
 # Ces outils lisent ou citent du texte : y trouver « adb uninstall » ne lance rien.
 LECTEURS = {'grep', 'rg', 'git', 'gh', 'echo', 'printf', 'cat', 'sed', 'awk', 'less', 'head', 'tail', 'ls', 'wc', 'diff'}
 RELAIS = {'sh', 'bash', 'zsh', 'dash', 'eval', 'xargs'}
@@ -32,11 +33,13 @@ EFFACEMENT = re.compile(
     r'|\bsm (partition|format|forget)\b|\bcontent delete\b')
 # L'ancienne appli ou la vraie, et pas une classe du code (fr.velogo.mobile.MainActivity). Ce qui les lit, ce qui les touche.
 APPLI = re.compile(r'fr\.velogo\.(app|mobile)(\.test)?(?!\.?\w)')
+CHERCHE = re.compile(r'\b(grep|packages)\b[^|;&)]*velogo(?!\S*essai)')
 OUTILS_APPLI = {'adb', 'pm', 'am', 'monkey', 'agent-device', 'android'}
-LECTURES = {'dumpsys', 'pidof', 'logcat'}
+LECTURES = {'dumpsys', 'pidof', 'logcat', 'ps', 'grep'}
 LECTURES_PM = {'list', 'path', 'dump'}
 LECTURES_MCP = {'snapshot', 'screenshot'}
 GESTES = {'am', 'monkey', 'appops', 'deviceidle', 'settings', 'run-as', 'kill', 'pkill', 'killall', 'open', 'close'}
+INSTALLE = re.compile(r'[:\w-]*\binstall(?!Dist)', re.I)  # tâches Gradle : installGithubEssai, :app:install…
 # Les commandes de l'outil android de Google qui agissent sur un appareil.
 ANDROID_APPAREIL = {'run', 'install', 'input', 'layout', 'screen', 'profiler', 'device'}
 TOUCHE = "elle ouvre, arrête ou modifie VeloGo (l'ancienne appli ou la vraie) sur le téléphone"
@@ -45,6 +48,60 @@ CONSEIL = ("Si c'est vraiment voulu, explique à la personne ce qui serait perdu
            "(adb -s emulator-5554 …).")
 
 
+def prepare(texte):
+    """Coupe une ligne en morceaux à juger chacun seul : les $( … ), les ` … `, les ( … ) et les textes <<EOF en sortent. Rien
+    n'est jeté, sauf un commentaire qui ne peut rien cacher."""
+    morceaux = []
+
+    def message(m):  # $(cat <<EOF … EOF) : un texte, à sa place ; ses guillemets ne comptent pas
+        corps = re.sub(r'["\'\\]|<<', ' ', m[3])
+        return '\2\3cat ' + (corps.translate(str.maketrans('`$()', '\1\2\3\4')) if m[1] else corps) + '\4'
+
+    def envoi(m):  # adb shell <<EOF … EOF : lu comme adb shell "…", et <<'EOF' comme adb shell '…'
+        corps = m[5] or ''
+        return m[1] + (shlex.quote(corps) if m[2] else '"' + re.sub(r'["\\]', r'\\\g<0>', corps) + '"') + m[4]
+
+    def document(m):  # … <<EOF … EOF
+        morceaux.extend(prepare(m[4] or ''))
+        return f'<<{m[2]}{m[3]}'
+
+    def lit(i, fin='', cite=False):
+        """Lit comme le terminal, de i jusqu'au signe fin. Rend ce qui reste à sa place, et l'endroit où reprendre."""
+        place, guillemet = '', False
+        while i < len(texte) and (texte[i] != fin or guillemet and fin != '`'):
+            signe, paire = texte[i], texte[i:i + 2]
+            if signe == '\\':
+                bout, i = paire, i + 2
+            elif signe == "'" and not guillemet and not cite:
+                bout = texte[i:texte.find("'", i + 1) + 1 or None]
+                i += len(bout)
+            elif paire == '$(' or signe == '`' or signe == '(' and not guillemet:
+                bout, i = lit(i + (2 if signe == '$' else 1), '`' if signe == '`' else ')')
+                morceaux.append(bout)
+                bout = ' ; ' if signe == '(' else '$_'
+            elif paire == '${':
+                bout, i = lit(i + 2, '}', guillemet)
+                bout = '${' + bout + '}'
+            elif signe == '#' and not guillemet and fin != '}' and (place[-1:] or ' ') in ' \t\n;|&()':
+                bout = re.compile('[^\n`]*' if fin == '`' else '[^\n]*').match(texte, i)[0]
+                i += len(bout)
+                if re.search(r'["\'`$\\{}()]', bout):  # mal lu, un # pourrait cacher une commande : la suite est jugée à part
+                    morceaux.append(re.sub(r'["\'\\#]', ' ', bout))
+                bout = ''
+            else:
+                guillemet ^= signe == '"'
+                bout, i = signe, i + 1
+            place += bout
+        return place, i + 1
+
+    texte = re.sub(r"""(\bshell\b[^\n;|&]*?)<<-?\s*(['"]?)(\w+)\2([^\n]*)\n(?:(.*?)\n)??\s*\3\b""", envoi, texte, flags=re.S)
+    texte = re.sub(r"""\$\(cat <<-?\s*(['"]?)(\w+)\1(.*?\n)\s*\2\s*\)""", message, texte, flags=re.S)
+    texte = re.sub(r"""(?<!<)<<-?\s*(['"]?)(\w+)\1([^\n]*)\n(?:(.*?)\n)??\s*\2\b""", document, texte, flags=re.S)
+    morceaux.insert(0, lit(0)[0])
+    return [m.translate(str.maketrans('\1\2\3\4', '`$()')) for m in morceaux]
+
+
+@functools.cache  # les mêmes textes reviennent souvent
 def mots(texte):
     """Découpe une ligne de commande en mots, séparateurs compris."""
     texte = texte.replace('\\\n', ' ').replace('\n', ' ; ').replace('`', ' ')
@@ -54,14 +111,14 @@ def mots(texte):
         lecteur.commenters = ''
         return list(lecteur)
     except ValueError:  # guillemet jamais refermé
-        return [m for m in re.split(r'[\s"\']+', texte) if m]
+        return re.findall(r'[;|&()]+|[^\s"\';|&()]+', texte)
 
 
 def segments(texte):
-    """Les commandes d'une ligne, séparées par ; && || | …"""
+    """Les commandes d'un morceau, séparées par ; && || | …"""
     courant, tous = [], []
     for mot in mots(texte):
-        if mot in SEPARATEURS:
+        if SEPARATEUR.fullmatch(mot):
             tous.append(courant)
             courant = []
         else:
@@ -73,7 +130,7 @@ def aplatit(segment):
     """Ouvre les textes entre guillemets : adb shell "pm clear x" devient adb, shell, pm, clear, x."""
     plat = []
     for mot in segment:
-        plat += aplatit([m for m in mots(mot) if m not in SEPARATEURS and m != mot]) if re.search(r'\s', mot) else [mot]
+        plat += aplatit([m for m in mots(mot) if not SEPARATEUR.fullmatch(m) and m != mot]) if re.search(r'\s', mot) else [mot]
     return plat
 
 
@@ -81,7 +138,7 @@ def une_a_une(segment):
     """Chaque commande des textes entre guillemets : adb shell "ls; pm clear x" donne adb shell ls, puis adb shell pm clear x."""
     toutes = []
     for i, mot in enumerate(segment):
-        for dedans in segments(mot) if re.search(r'\s', mot) else []:
+        for dedans in [s for morceau in prepare(mot) for s in segments(morceau)] if re.search(r'\s', mot) else []:
             if dedans != [mot]:
                 toutes += [aplatit(segment[:i]) + c + aplatit(segment[i + 1:]) for c in une_a_une(dedans)]
     return toutes or [aplatit(segment)]
@@ -89,7 +146,8 @@ def une_a_une(segment):
 
 def outil(mot):
     """Le nom nu d'un programme : /opt/sdk/adb donne adb, agent-device@0.22.12 donne agent-device."""
-    return re.sub(r'(\.(exe|bat)|@[\w.-]+)$', '', mot.rsplit('/', 1)[-1])
+    nom = re.sub(r'(\.(exe|bat)|@[\w.-]+)$', '', mot.rsplit('/', 1)[-1])
+    return 'adb' if re.fullmatch(r'\$\{?ADB\}?', nom, re.I) else nom
 
 
 def premier(segment):
@@ -103,15 +161,22 @@ def premier(segment):
 
 def emulateur(segment, partout):
     """Vrai si la commande désigne un émulateur, faux si elle désigne un appareil ou ne dit rien."""
-    for i, mot in enumerate(segment):
-        suivant = segment[i + 1] if i + 1 < len(segment) else ''
-        if mot in ('-s', '--serial', '--device'):
+    noms = [outil(mot) for mot in segment]
+    if 'adb' in noms:  # adb ne lit que ce qui suit son nom : un « --serial » plus loin part au téléphone, sans effet
+        option, serie = (segment[noms.index('adb') + 1:] + ['', ''])[:2]
+        if option in ('-s', '-e', '-d'):
+            return option == '-e' or option == '-s' and serie.startswith('emulator-')
+    for mot, suivant in zip(segment, segment[1:] + ['']):
+        if 'adb' not in noms and mot in ('-s', '--serial', '--device'):
             return suivant.startswith('emulator-')
-        if re.match(r'(ANDROID_SERIAL|--serial|--device)=', mot):
+        if re.match(r'ANDROID_SERIAL=' if 'adb' in noms else r'(ANDROID_SERIAL|--serial|--device)=', mot):
             return mot.split('=', 1)[1].startswith('emulator-')
-        if outil(mot) == 'adb' and suivant in ('-e', '-d'):
-            return suivant == '-e'
     return partout
+
+
+def exporte(morceau):
+    """Vrai si une commande de ce morceau choisit l'appareil des suivantes : export ANDROID_SERIAL=…"""
+    return any('export ANDROID_SERIAL=' in ' '.join(aplatit(s)) for s in segments(morceau) if premier(s) not in LECTEURS)
 
 
 def cibles_permises(suite):
@@ -126,6 +191,8 @@ def chemin_permis(chemin):
 
 
 def controle_adb(m):
+    if re.search(r'(?<!\S)shell( -\w+)*( \d? ?(?!<<<)[<>].*)?$', ' '.join(m)):
+        return 'elle donne à adb shell, par un tube ou un fichier, des commandes que ce script ne voit pas'
     for verbe in ('uninstall', 'clear'):
         if verbe in m and (verbe == 'uninstall' or 'pm' in m or 'package' in m):
             if not cibles_permises(m[m.index(verbe) + 1:]):
@@ -156,21 +223,23 @@ def controle_velogo(m, commande, relais):
     if collectif or (re.search(r'\bmonkey\b|\bappops reset\b', texte) and not ESSAI.search(texte)):
         return 'elle agit sur toutes les applis du téléphone, VeloGo comprise'
     verbes_pm = {b for a, b in zip(m, m[1:]) if a in ('pm', 'package') and re.fullmatch(r'[a-z][a-z-]*', b)}
-    geste = GESTES & set(m) or verbes_pm - LECTURES_PM
-    if APPLI.search(texte):
-        return TOUCHE if geste or not (LECTURES & set(m) or verbes_pm) else None
-    # Le nom peut arriver par une variable ($P) ou par xargs : il est alors ailleurs dans la commande.
-    indirect = '$' in texte or (relais and not ESSAI.search(texte))
-    return TOUCHE if geste and indirect and APPLI.search(commande) else None
+    lecture = (LECTURES & set(m) or verbes_pm) and not (GESTES & set(m) or verbes_pm - LECTURES_PM)
+    # Le nom peut arriver par une variable ($P), par xargs ou par « grep velogo » : il est alors ailleurs dans la commande.
+    ailleurs = ('$' in texte or relais) and not ESSAI.search(texte) and (APPLI.search(commande) or CHERCHE.search(commande))
+    return TOUCHE if (APPLI.search(texte) or ailleurs) and not lecture else None
 
 
 def question(m):
     """Ce que la personne accepte elle-même, à chaque fois : un appui sur son écran, une appli installée."""
-    noms = [outil(mot) for mot in m]
-    if premier(m) in ('input', 'sendevent') or ('adb' in noms and {'input', 'sendevent'} & set(m) and 'dumpsys' not in m):
-        return "elle touche l'écran de ton téléphone : regarde d'abord quelle appli est affichée"
-    if 'adb' in noms and any(re.fullmatch(r'install(-[a-z-]+)?', mot) for mot in m):
-        return 'elle installe une appli sur ton téléphone'
+    noms, texte = [outil(mot) for mot in m], ' '.join(m)
+    appui = re.search(r'(?<!\S)(/system/bin/)?(input|sendevent)(?!\S)', texte)
+    if premier(m) in ('input', 'sendevent') or ('adb' in noms and appui and 'dumpsys' not in m):
+        return "cette commande touche l'écran de ton téléphone : regarde d'abord quelle appli est affichée"
+    if 'monkey' in noms and not re.search(r'LAUNCHER 1\b|^[^<>]* 1$', texte):  # « 1 » ouvre l'appli, sans plus
+        return "cette commande appuie au hasard sur l'écran de ton téléphone"
+    if ('adb' in noms and any(re.fullmatch(r'install(-[a-z-]+)?', mot) for mot in m)) or (
+            {'gradlew', 'gradle'} & set(noms) and any(INSTALLE.match(mot) for mot in m)):
+        return 'cette commande installe une appli sur ton téléphone'
     if 'android' in noms:
         suite = m[noms.index('android') + 1:]
         if next((mot for mot in suite if not mot.startswith('-')), '') in ANDROID_APPAREIL:
@@ -180,6 +249,8 @@ def question(m):
 
 def controle_gradle(m):
     for tache in m[1:]:
+        if INSTALLE.match(tache) and 'essai' not in tache.lower():
+            return "cette tâche Gradle installe sur le téléphone branché une autre version que l'essai"
         if re.search(r'uninstall|connected\w*(test|check|coverage)|deviceandroidtest|devicecheck', tache, re.I):
             if 'essai' not in tache.lower():
                 return ("cette tâche Gradle désinstalle l'appli du téléphone branché, parfois seulement à la fin des "
@@ -197,12 +268,15 @@ CONTROLES = {'adb': controle_adb, 'pm': controle_adb, 'agent-device': controle_a
 
 def verdict(commande):
     """La raison du refus, puis ce qu'il faut demander à la personne (None, None : la commande peut passer)."""
-    tous, a_demander = segments(commande), None
+    morceaux = prepare(commande)
+    tous = [(segment, morceau) for morceau in morceaux for segment in segments(morceau)]
+    a_demander, commande = None, ' ; '.join(morceaux)
     series = re.findall(r'\bANDROID_SERIAL=["\']?([^\s"\';&|]*)', commande)
-    partout = (bool(re.search(r'\bexport\s+ANDROID_SERIAL=', commande)) and 'unset' not in commande
-               and all(s.startswith('emulator-') for s in series))
-    relais = any(premier(s) in RELAIS for s in tous)
-    for segment in tous:
+    emulateurs = 'unset' not in commande and all(s.startswith('emulator-') for s in series)
+    exports = {morceau: emulateurs and (exporte(morceaux[0]) or exporte(morceau)) for morceau in morceaux}
+    relais = any(premier(segment) in RELAIS for segment, _ in tous)
+    for segment, morceau in tous:
+        partout = exports[morceau]
         if premier(segment) in LECTEURS and not relais:
             continue
         entier = aplatit(segment)
