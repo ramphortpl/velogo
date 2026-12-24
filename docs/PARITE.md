@@ -1,14 +1,20 @@
 # Suivi : ce que VeloGo doit savoir faire
 
-Une case par fonction, tirée de la partie 3 du [cahier des charges](CAHIER_DES_CHARGES.md) et rangée dans le même ordre. Pour
-un détail, c'est le cahier qui fait foi.
+Une case par fonction, tirée de la partie 3 du [cahier des charges](CAHIER_DES_CHARGES.md) et rangée dans le même ordre, plus
+trois exigences écrites dans ses parties 1 et 2. Pour un détail, c'est le cahier qui fait foi.
 
 - Une case se coche seulement quand sa preuve est écrite au bout de la ligne : le nom d'un test, le fichier d'une capture, ou
   la date d'un essai sur l'émulateur ou sur le téléphone.
 - « jalon » dit quand la fonction est attendue. Au jalon 10, ce sont surtout des règles valables pour tous les écrans : à
   respecter dès le premier, à cocher à la fin.
-- La version 1.0 sort quand toutes les cases de 3.1 à 3.20 sont cochées, sauf celle de la publication elle-même. La
+- La version 1.0 sort quand toutes les cases jusqu'à 3.20 sont cochées, sauf celle de la publication elle-même. La
   communauté (3.21) vient après.
+
+## Parties 1 et 2 : le projet, le contexte
+
+- [ ] **1.1** Un jeton secret de Mapbox (« sk. ») collé par erreur est refusé par la fabrication, et signalé · jalon 4 · preuve :
+- [ ] **2.1** Batterie : la version github demande directement à Android de ne pas la mettre en veille ; la version play ouvre la fiche de l'appli, sans cette autorisation · jalon 3 · preuve :
+- [ ] **2.2** Pas de sauvegarde dans le cloud d'Android ; le transfert vers un autre appareil reste permis · jalon 2 · preuve :
 
 ## 3.1 Organisation
 
