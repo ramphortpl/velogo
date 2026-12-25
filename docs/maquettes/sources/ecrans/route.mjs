@@ -6,7 +6,6 @@ import { GUIDAGE } from '../cartes.mjs';
 
 const petite = BOUCLE.t; const grande = CORNICHE.t;
 const km = (m) => kmA(BOUCLE, m);
-const TOUS = ['clair', 'sombre', 'soleil'];
 
 export const tuile = (nom, valeur, unite = '', pente = '') => `<div class="${pente ? `pente ${pente}` : ''}"><div class="l">${nom}</div><div class="c">${valeur}<span class="unite">${unite ? ` ${unite}` : ''}</span></div></div>`;
 const bande = (haut, distance, duree) => `<div class="bande" style="top:${haut}px"><div><div class="l">Distance</div><div class="c">${distance}<span class="unite"> km</span></div></div><div><div class="l">Durée</div><div class="c tnum">${duree}</div></div></div>`;
@@ -73,7 +72,7 @@ const bordSuivi = (T, fait, options = {}) => profilSuivi(petite, fait, { l: T.L,
 export const RESTANT = `<span>${km(RESTE)} km</span><span>${GUIDEE.reste}</span><span style="margin-left:auto">arrivée à ${GUIDEE.arrivee}</span>`;
 
 function guidage(T, { enregistre = true } = {}) {
-  const haut = enregistre ? { vers: 'chiffres' } : { vers: 'rien', etat: 'Guidage seul', point: 'creux' };
+  const haut = enregistre ? { vers: 'chiffres' } : { vers: 'rien', etat: 'Guidage sans enregistrement', point: 'creux' };
   return surCarte(T, { nom: 'guidage',
     tete: `${hautSelle({ heure: GUIDEE.heure, ...haut })}${manoeuvre('turn_right', '150', 'm', "À droite · Avenue du Cap d'Ail", RESTANT)}`,
     bas: enregistre ? panneau({ vitesse: GUIDEE.vitesse, distance: km(FAIT), duree: GUIDEE.duree, bord: bordSuivi(T, FAIT) })
@@ -108,7 +107,7 @@ function guidageChiffres(T) {
     ${commandes()}</div>`;
 }
 function sortieCarte(T) {
-  return surCarte(T, { nom: 'sortie', classe: 'selle dessus', tete: hautSelle({ vers: 'chiffres' }),
+  return surCarte(T, { nom: 'sortie', classe: 'selle', tete: hautSelle({ vers: 'chiffres' }),
     bas: panneau({ boutons: ['fond', 'marche', 'centre'], ecart: 76, vitesse: EN_ROUTE.vitesse, distance: EN_ROUTE.km, duree: EN_ROUTE.duree, bord: bordProfil(grande, { l: T.L, h: 66, couleur: 'var(--selle-route)', fond: 'var(--selle)', trait: 5, a: EN_ROUTE.metres, plein: true, style: 'left:0;top:-65px' }) }) });
 }
 
@@ -130,15 +129,14 @@ function notification(T) {
 }
 
 export const ROUTE = [
-  { n: 9, nom: 'en-selle', titre: 'En selle', themes: ['soleil'], dessine: (T) => enSelle(T) },
-  { n: 9, nom: 'gps-perdu', titre: 'En selle, GPS perdu', themes: TOUS, dessine: (T) => enSelle(T, { vitesse: '–', pente: '–', alerte: SANS_GPS }) },
-  { n: 11, nom: 'guidage', titre: 'Guidage', themes: TOUS, dessine: (T) => guidage(T) },
+  { n: 9, nom: 'gps-perdu', titre: 'En selle, GPS perdu', dessine: (T) => enSelle(T, { vitesse: '–', pente: '–', alerte: SANS_GPS }) },
+  { n: 11, nom: 'guidage', titre: 'Guidage', dessine: (T) => guidage(T) },
   { n: 11, nom: 'guidage-seul', titre: 'Guidage, sans enregistrer', dessine: (T) => guidage(T, { enregistre: false }) },
-  { n: 12, nom: 'hors-itineraire', titre: 'Hors itinéraire', themes: TOUS, dessine: hors },
-  { n: 13, nom: 'arrivee', titre: 'Arrivée', themes: TOUS, dessine: arrivee },
-  { n: 14, nom: 'guidage-chiffres', titre: 'Guidage, côté chiffres', themes: TOUS, dessine: guidageChiffres },
-  { n: 15, nom: 'sortie-sur-la-carte', titre: 'La sortie sur la carte', themes: TOUS, dessine: sortieCarte },
-  { n: 16, nom: 'en-pause', titre: 'En pause', themes: TOUS, dessine: (T) => enSelle(T, { vitesse: '0,0', pente: '0,0', haut: hautSelle({ etat: 'Sortie en pause', point: 'pause', heure: '10:07' }), repos: true, reprendre: true, unite: etiquette('EN PAUSE') }) },
-  { n: 16, nom: 'a-l-arret', titre: "À l'arrêt", themes: TOUS, dessine: (T) => enSelle(T, { vitesse: '0,0', pente: '0,0', haut: hautSelle({ etat: 'Reprise automatique', heure: '10:07' }), unite: etiquette("À L'ARRÊT") }) },
-  { n: 50, nom: 'notification', titre: 'Notification, écran verrouillé', planche: true, dessine: notification },
+  { n: 12, nom: 'hors-itineraire', titre: 'Hors itinéraire', dessine: hors },
+  { n: 13, nom: 'arrivee', titre: 'Arrivée', dessine: arrivee },
+  { n: 14, nom: 'guidage-chiffres', titre: 'Guidage, côté chiffres', dessine: guidageChiffres },
+  { n: 15, nom: 'sortie-sur-la-carte', titre: 'La sortie sur la carte', dessine: sortieCarte },
+  { n: 16, nom: 'en-pause', titre: 'En pause', dessine: (T) => enSelle(T, { vitesse: '0,0', pente: '0,0', haut: hautSelle({ etat: 'Sortie en pause', point: 'pause', heure: '10:07' }), repos: true, reprendre: true, unite: etiquette('EN PAUSE') }) },
+  { n: 16, nom: 'a-l-arret', titre: "À l'arrêt", dessine: (T) => enSelle(T, { vitesse: '0,0', pente: '0,0', haut: hautSelle({ etat: 'Reprise automatique', heure: '10:07' }), unite: etiquette("À L'ARRÊT") }) },
+  { n: 50, nom: 'notification', titre: 'Notification, écran verrouillé', dessine: notification },
 ];

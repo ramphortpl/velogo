@@ -115,7 +115,7 @@ rg -n 'rememberInfiniteTransition|infiniteRepeatable' -g '*.kt' .
 
 ## Avant de dire « fini »
 
-1. Regarde les captures : clair, sombre, plein soleil, tablette, et textes agrandis à 200 %.
+1. Regarde les captures : clair, sombre, tablette, et textes agrandis à 200 %, ou à 130 % sur les écrans où l'on roule.
 2. Pour chaque écran, écris en deux phrases où l'œil va d'abord. Si ce n'est ni le chiffre ni l'action qui compte,
    recommence.
 3. Ouvre l'écran comme si tu arrivais par hasard : quelle appli, quel écran, comment revenir ? Une réponse qui manque est

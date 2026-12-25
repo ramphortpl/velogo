@@ -6,7 +6,6 @@ import { ecrans, travauxDe, sortie } from './fabrique.mjs';
 
 /** `l` : largeur d'une vignette. `themes` : ceux à montrer, clair et sombre d'ordinaire. */
 export const GROUPES = [
-  { nom: 'plein-soleil', numeros: [9, 11, 12, 13, 14, 15, 16], themes: ['soleil'], l: 361 },
   { nom: 'lancement', numeros: [51, 17, 48], l: 304 },
   { nom: 'sur-la-route', numeros: [9, 11, 12, 13, 14, 15, 16], l: 304 },
   { nom: 'notification', numeros: [50], l: 960 },

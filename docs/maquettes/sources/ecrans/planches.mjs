@@ -60,7 +60,7 @@ function messages() {
     vue(fenetre('Pas de GPS', 'Cet appareil n\'a pas de GPS. Il peut préparer un itinéraire, pas enregistrer une sortie.', ['Compris']), 'Certaines tablettes'),
     vue(fenetre('Enregistrer écran éteint', 'L\'économie de batterie peut arrêter VeloGo quand l\'écran s\'éteint.', ['Plus tard', 'Désactiver']), 'Avant la première sortie'),
     vue(fenetre('Garder la sortie sous les yeux', 'Une notification montre la distance et permet la pause, écran verrouillé.', ['Plus tard', 'Autoriser']), 'Android 13 et plus'),
-    vue(fenetre('Enregistrer aussi la sortie ?', 'Sans enregistrement, le guidage s\'arrête dès que VeloGo n\'est plus à l\'écran.', ['Guidage seul', 'Enregistrer']), 'Après « Démarrer le guidage »')],
+    vue(fenetre('Enregistrer aussi la sortie ?', 'Sans enregistrement, le guidage s\'arrête dès que VeloGo n\'est plus à l\'écran.', ['Guidage sans enregistrement', 'Enregistrer']), 'Après « Démarrer le guidage »')],
   [groupe('Dans « Itinéraires »'),
     vue(encart('download', 'Il manque la carte hors ligne de cette zone.', 'Cartes hors ligne', { ton: A, second: 'VeloGo s\'en sert pour calculer le tracé.' }), 'Point posé hors des régions téléchargées'),
     vue(encart('merge', 'Repasse par le départ après 29 km, puis continue 11 km.', 'Arrêter au départ', { ton: A }), 'Un tracé de 40 km qui cache une boucle de 29 km'),
@@ -105,7 +105,7 @@ function menus() {
 }
 
 export const PLANCHES = [
-  { n: 40, nom: 'ecrans-vides', titre: 'Écrans vides', planche: true, dpr: 1.5, dessine: vides },
-  { n: 41, nom: 'messages-et-erreurs', titre: 'Messages et erreurs', planche: true, dpr: 1.5, dessine: messages },
-  { n: 42, nom: 'menus-et-confirmations', titre: 'Menus et confirmations', planche: true, dpr: 1.5, dessine: menus },
+  { n: 40, nom: 'ecrans-vides', titre: 'Écrans vides', dpr: 1.5, dessine: vides },
+  { n: 41, nom: 'messages-et-erreurs', titre: 'Messages et erreurs', dpr: 1.5, dessine: messages },
+  { n: 42, nom: 'menus-et-confirmations', titre: 'Menus et confirmations', dpr: 1.5, dessine: menus },
 ];

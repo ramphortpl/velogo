@@ -12,7 +12,7 @@ const EN_ROULANT = [9, 11, 12, 13, 14, 15, 16, 45, 46];
 const SANS_ECRAN = {
   'Communauté': 'jalon 11', 'bientôt': 'mot interdit, pas un texte', 'fused': 'nom technique', 'network': 'nom technique',
   'Mapbox Satellite': 'absent tant que MAPBOX_SATELLITE ne vaut pas « oui »', 'fusible': 'nom technique',
-  'related to vehicle usage': 'conditions de Mapbox', 'Mes trajets': 'devenu « Mes itinéraires », comme partout ailleurs',
+  'related to vehicle usage': 'conditions de Mapbox',
   'Dans 150 mètres, tourne à gauche, rue de la Gare': 'dit par la voix', 'D 81': 'dit par la voix', 'départementale 81': 'dit par la voix',
   "Tu t'écartes de l'itinéraire.": 'dit par la voix', 'améliorer': 'mot entre guillemets, pas un texte', 'huit': 'mot entre guillemets, pas un texte',
   'queue': 'nom technique', 'depuis ma position': 'mot entre guillemets, pas un texte', '…, puis …': 'écran 47, « À gauche, puis à droite »',
@@ -142,9 +142,9 @@ function citations() {
 /** Chaque image du dossier est montrée dans docs/STYLE.md, et chaque image citée par un document existe. */
 function images() {
   const docs = new URL('../../', import.meta.url); const defauts = []; const lit = (f) => fs.readFileSync(new URL(f, docs), 'utf8');
-  const citees = new Set([...lit('STYLE.md').matchAll(/\(maquettes\/([^)]+\.webp)\)/g)].map((m) => m[1])); const suivies = [...lit('PARITE.md').matchAll(/`((?:clair|sombre|plein-soleil|tablette)\/[^`]+\.webp)`/g)].map((m) => m[1]);
+  const citees = new Set([...lit('STYLE.md').matchAll(/\(maquettes\/([^)]+\.webp)\)/g)].map((m) => m[1])); const suivies = [...lit('PARITE.md').matchAll(/`((?:clair|sombre|tablette)\/[^`]+\.webp)`/g)].map((m) => m[1]);
   for (const f of new Set([...citees, ...suivies])) if (!fs.existsSync(new URL(`maquettes/${f}`, docs))) defauts.push(`image citée mais absente : ${f}`);
-  for (const d of ['clair', 'sombre', 'plein-soleil', 'tablette', 'apercus']) for (const f of fs.readdirSync(new URL(`maquettes/${d}/`, docs))) if (!citees.has(`${d}/${f}`)) defauts.push(`image absente de STYLE.md : ${d}/${f}`);
+  for (const d of ['clair', 'sombre', 'tablette', 'apercus']) for (const f of fs.readdirSync(new URL(`maquettes/${d}/`, docs))) if (!citees.has(`${d}/${f}`)) defauts.push(`image absente de STYLE.md : ${d}/${f}`);
   return { defauts, nombre: citees.size };
 }
 const plat = (t) => t.toLowerCase().replace(/[\u00a0\u202f\s]+/g, ' ').replace(/’/g, "'").replace(/…$|\.$/, '').trim();
@@ -153,12 +153,12 @@ if (process.argv[1]?.endsWith('controle.mjs')) {
   const debut = Date.now(); await fabriqueCartes([], { force: false });
   const voulus = process.argv.slice(2); const tous = await ecrans(); const liste = voulus.length ? tous.filter((e) => voulus.includes(String(e.n)) || voulus.includes(e.nom)) : tous;
   const gardees = process.env.VOIR_AGRANDIS; // dossier où garder les images aux textes agrandis
-  const travaux = [...travauxDe(liste), ...liste.filter(agrandissement).flatMap((e) => (e.themes ?? ['clair']).filter((th) => th !== 'sombre').map((th) => ({ e, th, grand: agrandissement(e) })))]; const pages = Object.fromEntries(travaux.map(({ e, th }) => [cle(e, th), page(e, th)]));
+  const travaux = [...travauxDe(liste), ...liste.filter(agrandissement).map((e) => ({ e, th: 'clair', grand: agrandissement(e) }))]; const pages = Object.fromEntries(travaux.map(({ e, th }) => [cle(e, th), page(e, th)]));
   const serveur = await ouvreServeur(pages); const navigateur = await lanceNavigateur(); const ouvertes = []; const mots = new Set(); let rates = 0; let vus = 0; let pire = { c: 99 }; let cibles = 0;
   await enParallele(travaux, 6, async ({ e, th, grand }, rang) => {
     const p = ouvertes[rang] ??= await (await navigateur.newContext({ viewport: { width: 1800, height: 3200 } })).newPage();
     await p.goto(`${serveur.adresse}/page/${encodeURIComponent(cle(e, th))}`, { waitUntil: 'networkidle' }); await p.evaluate(() => document.fonts.ready);
-    if (grand) { await p.evaluate(agrandit, grand); if (gardees) fs.writeFileSync(`${gardees}/${e.n}-${e.nom}${th === 'clair' ? '' : `-${th}`}.png`, await p.locator('body > *').first().screenshot()); }
+    if (grand) { await p.evaluate(agrandit, grand); if (gardees) fs.writeFileSync(`${gardees}/${e.n}-${e.nom}.png`, await p.locator('body > *').first().screenshot()); }
     const r = await p.evaluate(releve, { mini: EN_ROULANT.includes(e.n) ? 56 : 48 }); r.mots.forEach((m) => mots.add(m)); vus += r.textes.length;
     await p.addStyleTag({ content: '* { color: transparent !important; } svg text { fill: transparent !important; stroke: transparent !important; }' });
     const png = (await p.locator('body > *').first().screenshot()).toString('base64'); const c = await p.evaluate(contrastes, { png, textes: r.textes });

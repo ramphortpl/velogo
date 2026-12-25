@@ -77,9 +77,8 @@ dessiné au jalon 1.
 - [ ] **3.3.4** En paysage : la vitesse à gauche, les tuiles à droite · jalon 3 · preuve :
 - [ ] **3.3.5** La météo du moment, sous les données · jalon 9 · preuve :
 - [ ] **3.3.6** Sur la carte pendant une sortie : un rappel compact (vitesse, distance, durée) · jalon 4 · preuve :
-- [ ] **3.3.7** Thème « plein soleil » : noir sur blanc, tuiles cernées de noir, sans ombres ; un réglage, éteint par défaut · jalon 3 · preuve :
-- [ ] **3.3.8** Écran toujours allumé pendant la sortie ; un réglage, activé par défaut · jalon 3 · preuve :
-- [ ] **3.3.9** Luminosité au maximum pendant la sortie ; un réglage, éteint par défaut · jalon 3 · preuve :
+- [ ] **3.3.7** Écran toujours allumé pendant la sortie ; un réglage, activé par défaut · jalon 3 · preuve :
+- [ ] **3.3.8** Luminosité au maximum pendant la sortie ; un réglage, éteint par défaut · jalon 3 · preuve :
 
 ## 3.4 Position et GPS
 
@@ -183,7 +182,7 @@ dessiné au jalon 1.
 - [ ] **3.6.22** Menu ⋮ : « Inverser le sens » · jalon 7 · preuve :
 - [ ] **3.6.23** Menu ⋮ : « Tout effacer », qui s'annule · jalon 7 · preuve :
 - [ ] **3.6.24** Menu ⋮ : « Partager l'itinéraire » · jalon 7 · preuve :
-- [ ] **3.6.25** Menu ⋮ : « Mes trajets » · jalon 7 · preuve :
+- [ ] **3.6.25** Menu ⋮ : « Mes itinéraires » · jalon 7 · preuve :
 - [ ] **3.6.26** Menu ⋮ : « Importer un fichier GPX » · jalon 7 · preuve :
 - [ ] **3.6.27** Menu ⋮ : guidage vocal, oui ou non · jalon 8 · preuve :
 - [ ] **3.6.28** Boucle (deux points au moins) : après le dernier point, l'itinéraire revient au départ · jalon 7 · preuve :
@@ -359,7 +358,7 @@ dessiné au jalon 1.
 ## 3.16 Réglages, liste exacte
 
 - [ ] **3.16.1** En tête, version github : « VeloGo x.y.z est disponible » et « Télécharger », quand une mise à jour existe · jalon 9 · preuve :
-- [ ] **3.16.2** Pendant la sortie : « Pause automatique » (oui), « Écran toujours allumé » (oui), « Luminosité au maximum » (non), « Écran guidon « plein soleil » » (non) · jalon 9 · preuve :
+- [ ] **3.16.2** Pendant la sortie : « Pause automatique » (oui), « Écran toujours allumé » (oui), « Luminosité au maximum » (non) · jalon 9 · preuve :
 - [ ] **3.16.3** Cartes : « Cartes hors ligne » · jalon 9 · preuve :
 - [ ] **3.16.4** Itinéraires et guidage : « Guidage vocal » (non), « Vibration » (oui), « Allure » (Tranquille, Normale, Sportive) · jalon 9 · preuve :
 - [ ] **3.16.5** Météo : « Afficher la météo » (oui), « Alerte pluie » (oui) · jalon 9 · preuve :
@@ -435,7 +434,7 @@ De 3.20.1 à 3.20.6 : automatiquement, à chaque envoi sur une branche de travai
 - [ ] **3.20.18** Le scénario retrouve les éléments par leur texte ou leur description, et vérifie un itinéraire à l'écran (points bleus comptés) · jalon 9 · preuve :
 - [ ] **3.20.19** Le scénario écarte les pannes de l'émulateur sans jamais masquer une panne de l'appli · jalon 9 · preuve :
 - [ ] **3.20.20** Mémoire des téléchargements écrite avant toute étape qui reçoit le mot de passe de la clé, jamais avec lui · jalon 2 · preuve :
-- [ ] **3.20.21** Chaque écran a une version « contenu », rendue en image au format du Mi 9 Lite : clair, sombre, plein soleil, tablette · jalon 10 · preuve :
+- [ ] **3.20.21** Chaque écran a une version « contenu », rendue en image au format du Mi 9 Lite : clair, sombre, tablette · jalon 10 · preuve :
 - [ ] **3.20.22** Calculs testés sur l'ordinateur ; itinéraires calculés pour de vrai, sur des données réelles · jalon 7 · preuve :
 - [ ] **3.20.23** Au moins 567 tests (208 sur les calculs, 16 sur les itinéraires, 343 sur l'appli) · jalon 10 · preuve :
 
@@ -469,19 +468,19 @@ Ces cases ne bloquent pas la version 1.0.
 Une case par écran de [STYLE.md](STYLE.md), avec le numéro de son image. Cochée, elle dit que l'écran est dessiné, contrôlé et
 regardé, rien de plus : la fonction reste à faire, dans sa propre case, plus haut. Les images sont dans `docs/maquettes/`.
 
-Preuve commune, le 24/12/2026 : `node controle.mjs`, sans défaut, sur ces 108 images, puis sur les écrans du téléphone aux textes
+Preuve commune, le 25/12/2026 : `node controle.mjs`, sans défaut, sur ces 98 images, puis sur les écrans du téléphone aux textes
 agrandis (130 % en roulant, 200 % ailleurs ; ceux de la tablette, à 130 %, en roulant seulement). Contrastes, zones de touche,
-textes coupés ou superposés, boutons cachés ou hors de l'écran, et les 186 textes cités par la partie 3 du cahier des charges :
-165 sont sur un écran ; les 21 autres ont leur raison, écrite dans `docs/maquettes/sources/controle.mjs`.
+textes coupés ou superposés, boutons cachés ou hors de l'écran, et les 183 textes cités par la partie 3 du cahier des charges :
+163 sont sur un écran ; les 20 autres ont leur raison, écrite dans `docs/maquettes/sources/controle.mjs`.
 
 - [ ] **É0** Les écrans sont validés, le style est figé · jalon 1 · preuve :
-- [x] **É9** En selle, en plein soleil, et avec le GPS perdu · jalon 1 · preuve : `plein-soleil/9-en-selle.webp`, `clair/9-gps-perdu.webp`, `sombre/9-gps-perdu.webp`, `plein-soleil/9-gps-perdu.webp`
-- [x] **É11** Guidage, avec ou sans enregistrement · jalon 1 · preuve : `clair/11-guidage.webp`, `sombre/11-guidage.webp`, `plein-soleil/11-guidage.webp`, `clair/11-guidage-seul.webp`, `sombre/11-guidage-seul.webp`
-- [x] **É12** Hors itinéraire, avec l'alerte qui se voit sans l'ambre en plein soleil · jalon 1 · preuve : `clair/12-hors-itineraire.webp`, `sombre/12-hors-itineraire.webp`, `plein-soleil/12-hors-itineraire.webp`
-- [x] **É13** Arrivée · jalon 1 · preuve : `clair/13-arrivee.webp`, `sombre/13-arrivee.webp`, `plein-soleil/13-arrivee.webp`
-- [x] **É14** Guidage, côté chiffres · jalon 1 · preuve : `clair/14-guidage-chiffres.webp`, `sombre/14-guidage-chiffres.webp`, `plein-soleil/14-guidage-chiffres.webp`
-- [x] **É15** La sortie sur la carte · jalon 1 · preuve : `clair/15-sortie-sur-la-carte.webp`, `sombre/15-sortie-sur-la-carte.webp`, `plein-soleil/15-sortie-sur-la-carte.webp`
-- [x] **É16** « EN PAUSE » et « À L'ARRÊT » · jalon 1 · preuve : `clair/16-en-pause.webp`, `sombre/16-en-pause.webp`, `plein-soleil/16-en-pause.webp`, `clair/16-a-l-arret.webp`, `sombre/16-a-l-arret.webp`, `plein-soleil/16-a-l-arret.webp`
+- [x] **É9** En selle, GPS perdu · jalon 1 · preuve : `clair/9-gps-perdu.webp`, `sombre/9-gps-perdu.webp`
+- [x] **É11** Guidage, avec ou sans enregistrement · jalon 1 · preuve : `clair/11-guidage.webp`, `sombre/11-guidage.webp`, `clair/11-guidage-seul.webp`, `sombre/11-guidage-seul.webp`
+- [x] **É12** Hors itinéraire, avec une alerte qui ne tient pas à la seule couleur · jalon 1 · preuve : `clair/12-hors-itineraire.webp`, `sombre/12-hors-itineraire.webp`
+- [x] **É13** Arrivée · jalon 1 · preuve : `clair/13-arrivee.webp`, `sombre/13-arrivee.webp`
+- [x] **É14** Guidage, côté chiffres · jalon 1 · preuve : `clair/14-guidage-chiffres.webp`, `sombre/14-guidage-chiffres.webp`
+- [x] **É15** La sortie sur la carte · jalon 1 · preuve : `clair/15-sortie-sur-la-carte.webp`, `sombre/15-sortie-sur-la-carte.webp`
+- [x] **É16** « EN PAUSE » et « À L'ARRÊT » · jalon 1 · preuve : `clair/16-en-pause.webp`, `sombre/16-en-pause.webp`, `clair/16-a-l-arret.webp`, `sombre/16-a-l-arret.webp`
 - [x] **É17** Première ouverture · jalon 1 · preuve : `clair/17-premiere-ouverture.webp`, `sombre/17-premiere-ouverture.webp`
 - [x] **É18** Signal GPS · jalon 1 · preuve : `clair/18-signal-gps.webp`, `sombre/18-signal-gps.webp`
 - [x] **É19** Fond de carte · jalon 1 · preuve : `clair/19-fond-de-carte.webp`, `sombre/19-fond-de-carte.webp`
@@ -512,7 +511,7 @@ textes coupés ou superposés, boutons cachés ou hors de l'écran, et les 186 t
 - [x] **É44** Tablette, itinéraires · jalon 1 · preuve : `tablette/44-itineraires-clair.webp`, `tablette/44-itineraires-sombre.webp`
 - [x] **É45** Tablette, en selle · jalon 1 · preuve : `tablette/45-en-selle-clair.webp`, `tablette/45-en-selle-sombre.webp`
 - [x] **É46** Tablette, guidage · jalon 1 · preuve : `tablette/46-guidage-clair.webp`, `tablette/46-guidage-sombre.webp`
-- [x] **É47** Page des composants · jalon 1 · preuve : `clair/47-composants.webp`, `sombre/47-composants.webp`, `plein-soleil/47-composants.webp`
+- [x] **É47** Page des composants · jalon 1 · preuve : `clair/47-composants.webp`, `sombre/47-composants.webp`
 - [x] **É48** Rouler, quatre onglets, avec ou sans itinéraire · jalon 1 · preuve : `clair/48-rouler.webp`, `sombre/48-rouler.webp`, `clair/48-rouler-avec-itineraire.webp`, `sombre/48-rouler-avec-itineraire.webp`
 - [x] **É49** Itinéraires, quatre onglets, et un itinéraire enregistré, rouvert · jalon 1 · preuve : `clair/49-itineraires.webp`, `sombre/49-itineraires.webp`, `clair/49-itineraire-rouvert.webp`, `sombre/49-itineraire-rouvert.webp`
 - [x] **É50** Notification, écran verrouillé, avec « Pause » et « Reprendre », et l'alerte pluie · jalon 1 · preuve : `clair/50-notification.webp`, `sombre/50-notification.webp`

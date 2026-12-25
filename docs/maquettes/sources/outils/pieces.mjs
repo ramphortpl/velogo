@@ -83,9 +83,9 @@ export function position(p, { sens, incline = false, precision = 32, t = 1 } = {
   return `<svg role="img" aria-label="Ta position" width="${2 * c}" height="${2 * c}" viewBox="${-c} ${-c} ${2 * c} ${2 * c}" class="abs" style="left:${p[0] - c}px;top:${p[1] - c}px${incline ? ';transform:perspective(420px) rotateX(38deg)' : ''}">${precision ? `<circle r="${precision}" fill="var(--precision)"/>` : ''}${dessin}</svg>`;
 }
 /** Boussole dessinée par l'appli : la pointe nord est rouge. */
-export const boussole = (angle, t = 48) => `<svg role="img" aria-label="Boussole : remettre le nord en haut" width="${t}" height="${t}" viewBox="-24 -24 48 48"><g transform="rotate(${angle})"><path d="M0-17L6 0H-6Z" fill="var(--nord)"/><path d="M0 17L6 0H-6Z" fill="var(--sud)" stroke="var(--sud-trait, none)" stroke-width="1.6" stroke-linejoin="round"/></g></svg>`;
+export const boussole = (angle, t = 48) => `<svg role="img" aria-label="Boussole : remettre le nord en haut" width="${t}" height="${t}" viewBox="-24 -24 48 48"><g transform="rotate(${angle})"><path d="M0-17L6 0H-6Z" fill="var(--nord)"/><path d="M0 17L6 0H-6Z" fill="var(--sud)"/></g></svg>`;
 
-/** L'état se lit à la couleur et à la forme : rond plein, anneau, croix (en plein soleil, tout est noir). */
+/** L'état se lit à la couleur et à la forme : rond plein, anneau, croix. */
 const GPS = {
   bon: ['var(--gps-bon)', '<circle r="5" fill="currentColor"/>'],
   moyen: ['var(--ambre-texte)', '<circle r="4" fill="none" stroke="currentColor" stroke-width="3"/>'],

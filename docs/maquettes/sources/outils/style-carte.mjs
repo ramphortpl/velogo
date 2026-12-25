@@ -7,10 +7,6 @@ export const CARTE = {
   sombre: { terre: '#12241E', mer: '#07222B', cote: '#1F4A52', bati: '#1D322A', route: '#51675D', bord: '#0A1712',
     petite: '#294038', autoroute: '#4C6158', cyclable: '#02A578', ombre: '#050B08', lumiere: '#2B443A', relief: 0.5,
     rose: '#FF3FA6', bleu: '#5AA5F5', fait: '#7E9188', contour: '#0A1712', fleche: '#FFFFFF', flecheBord: '#0A1712' },
-  // Plein soleil : noir sur blanc, sans relief ni bâtiments. Seule la route garde sa couleur.
-  soleil: { terre: '#FFFFFF', mer: '#D4D4D4', cote: '#000000', bati: '#FFFFFF', route: '#FFFFFF', bord: '#000000',
-    petite: '#FFFFFF', autoroute: '#FFFFFF', cyclable: '#000000', ombre: '#FFFFFF', lumiere: '#FFFFFF', relief: 0,
-    rose: '#E70180', bleu: '#1565C0', fait: '#8A8A8A', contour: '#FFFFFF', fleche: '#FFFFFF', flecheBord: '#000000' },
 };
 
 const parZoom = (...paires) => ['interpolate', ['exponential', 1.5], ['zoom'], ...paires];
@@ -33,47 +29,39 @@ const ROUTES = [
  */
 export function styleCarte(theme, { traces = {}, epaisseur = 1 } = {}) {
   const c = CARTE[theme];
-  const soleil = theme === 'soleil';
   const geo = (g) => ({ type: 'geojson', data: g ?? { type: 'FeatureCollection', features: [] }, tolerance: 0.1 });
   const larg = (stops, fois = 1) => parZoom(...stops.map((v, i) => (i % 2 ? v * fois : v)));
   const couches = [
     { id: 'terre', type: 'background', paint: { 'background-color': c.terre } },
-  ];
-  if (c.relief) {
-    couches.push({ id: 'relief', type: 'hillshade', source: 'relief', paint: {
+    { id: 'relief', type: 'hillshade', source: 'relief', paint: {
       'hillshade-exaggeration': c.relief, 'hillshade-shadow-color': c.ombre, 'hillshade-highlight-color': c.lumiere,
-      'hillshade-accent-color': c.ombre, 'hillshade-illumination-direction': 315 } });
-  }
-  couches.push(
+      'hillshade-accent-color': c.ombre, 'hillshade-illumination-direction': 315 } },
     // Le trait de côte passe sous la mer : ses bords intérieurs, qui ne sont pas des rivages, disparaissent.
-    { id: 'cote', type: 'line', source: 'plan', 'source-layer': 'water', filter: vraieEau, paint: { 'line-color': c.cote, 'line-width': soleil ? 3.4 : 2.6 } },
+    { id: 'cote', type: 'line', source: 'plan', 'source-layer': 'water', filter: vraieEau, paint: { 'line-color': c.cote, 'line-width': 2.6 } },
     { id: 'mer', type: 'fill', source: 'plan', 'source-layer': 'water', filter: vraieEau, paint: { 'fill-color': c.mer, 'fill-antialias': true } },
-    { id: 'cours-d-eau', type: 'line', source: 'plan', 'source-layer': 'waterway', filter: pasTunnel, paint: { 'line-color': soleil ? '#9A9A9A' : c.mer, 'line-width': parZoom(11, 0.6, 16, 3) } },
-  );
-  couches.push({ id: 'frontieres', type: 'line', source: 'plan', 'source-layer': 'boundary', maxzoom: 9,
-    filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], layout: { 'line-join': 'round' },
-    paint: { 'line-color': c.fait, 'line-width': 1.2 } });
-  if (!soleil) couches.push({ id: 'bati', type: 'fill', source: 'plan', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': c.bati } });
-  const chemins = { id: 'chemins', type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: 13.5,
-    filter: ['all', classe('path'), pasTunnel, ['!', ['in', ['get', 'subclass'], ['literal', ['cycleway', 'steps']]]]],
-    layout: { 'line-cap': 'round', 'line-join': 'round' },
-    paint: { 'line-color': soleil ? '#6E6E6E' : c.bord, 'line-width': parZoom(13.5, 0.5, 16, 1.6, 18, 3) } };
-  if (!soleil) couches.push(chemins);
-  const visibles = ROUTES.filter((r) => !(soleil && r.nom === 'service'));
+    { id: 'cours-d-eau', type: 'line', source: 'plan', 'source-layer': 'waterway', filter: pasTunnel, paint: { 'line-color': c.mer, 'line-width': parZoom(11, 0.6, 16, 3) } },
+    { id: 'frontieres', type: 'line', source: 'plan', 'source-layer': 'boundary', maxzoom: 9,
+      filter: ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]], layout: { 'line-join': 'round' },
+      paint: { 'line-color': c.fait, 'line-width': 1.2 } },
+    { id: 'bati', type: 'fill', source: 'plan', 'source-layer': 'building', minzoom: 13, paint: { 'fill-color': c.bati } },
+    { id: 'chemins', type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: 13.5,
+      filter: ['all', classe('path'), pasTunnel, ['!', ['in', ['get', 'subclass'], ['literal', ['cycleway', 'steps']]]]],
+      layout: { 'line-cap': 'round', 'line-join': 'round' },
+      paint: { 'line-color': c.bord, 'line-width': parZoom(13.5, 0.5, 16, 1.6, 18, 3) } },
+  ];
   // Sous un tunnel, la route continue en pâle, sans liseré.
-  for (const r of visibles.filter((v) => !['service', 'petite'].includes(v.nom))) {
+  for (const r of ROUTES.filter((v) => !['service', 'petite'].includes(v.nom))) {
     couches.push({ id: `tunnel-${r.nom}`, type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: r.des,
       filter: ['all', r.filtre, ['==', ['get', 'brunnel'], 'tunnel']],
-      paint: { 'line-color': soleil ? '#C4C4C4' : c.bord, 'line-opacity': soleil ? 1 : 0.55, 'line-width': larg(r.l, 0.8) } });
+      paint: { 'line-color': c.bord, 'line-opacity': 0.55, 'line-width': larg(r.l, 0.8) } });
   }
   for (const passe of ['bord', 'route']) {
-    for (const r of visibles) {
+    for (const r of ROUTES) {
       const base = { id: `${passe}-${r.nom}`, type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: r.des,
         filter: ['all', r.filtre, pasTunnel], layout: { 'line-cap': 'round', 'line-join': 'round' } };
       if (passe === 'bord') {
-        const bord = soleil ? r.bord.map((v, i) => (i % 2 ? v * 1.35 : v)) : r.bord;
         // Largeur du bord : la route, plus son liseré de chaque côté.
-        const deuxFois = r.l.flatMap((v, i) => (i % 2 ? [v + 2 * aLaLoupe(bord, r.l[i - 1])] : [v]));
+        const deuxFois = r.l.flatMap((v, i) => (i % 2 ? [v + 2 * aLaLoupe(r.bord, r.l[i - 1])] : [v]));
         couches.push({ ...base, paint: { 'line-color': c.bord, 'line-width': parZoom(...deuxFois) } });
       } else {
         couches.push({ ...base, paint: { 'line-color': c[r.couleur], 'line-width': larg(r.l) } });
@@ -82,7 +70,7 @@ export function styleCarte(theme, { traces = {}, epaisseur = 1 } = {}) {
   }
   couches.push(
     { id: 'train', type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: 13, filter: ['all', classe('rail'), pasTunnel],
-      paint: { 'line-color': soleil ? '#6E6E6E' : c.bord, 'line-width': parZoom(13, 0.7, 17, 2.4) } },
+      paint: { 'line-color': c.bord, 'line-width': parZoom(13, 0.7, 17, 2.4) } },
     { id: 'cyclable', type: 'line', source: 'plan', 'source-layer': 'transportation', minzoom: 11,
       filter: ['all', pasTunnel, ['==', ['get', 'subclass'], 'cycleway']], layout: { 'line-cap': 'round', 'line-join': 'round' },
       paint: { 'line-color': c.cyclable, 'line-width': parZoom(11, 0.9, 14, 1.9, 17, 5) } },

@@ -44,6 +44,7 @@ Prochain : mon accord sur ces images, puis le jalon 2, le socle.** Mets cette li
 
 - Changer le nom VeloGo, ou faire reprendre la pause automatique dès 3,6 km/h.
 - Google Maps, l'API de Strava, les cartes IGN TOP 25, le Navigation SDK de Mapbox (cahier des charges, partie 5).
+- Le mode « plein soleil », abandonné le 25/12/2026 pour toutes les versions : l'appli a deux thèmes, clair et sombre.
 
 ## Architecture
 

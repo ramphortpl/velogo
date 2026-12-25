@@ -16,6 +16,7 @@ Aucun code n'est écrit. Prochain : l'accord sur ces images, puis le jalon 2, le
 | Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
 | Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; quatre jusqu'au jalon 11, sans Communauté. Les réglages derrière la roue dentée de « Moi » |
 | Style | Retenu sur images : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
+| Thèmes | Clair et sombre, et pas d'autre. Le mode « plein soleil » est abandonné depuis le 25/12/2026, pour toutes les versions |
 | Communauté | Compte facultatif ; fil, sorties de groupe, classement à maillots. Au jalon 11, après la version 1.0 |
 | Pause automatique | Inchangée : reprise au-dessus de 6 km/h |
 | Skills | Vingt, copiés dans ce dépôt à une version figée : voir [SKILLS.md](SKILLS.md) |
@@ -102,7 +103,7 @@ Chaque jalon commence en mode plan et finit par des preuves : tests, captures, e
 | Jalon | À voir sur le téléphone | Risque |
 | --- | --- | --- |
 | 0. Mise en route | Rien d'installé ; l'ordinateur reconnaît le téléphone | Aucun : la protection du téléphone est déjà en place |
-| 1. Style | Rien ; tous les écrans de la version 1.0 sont en images, dont neuf images en « plein soleil » à regarder dehors | Changer d'avis après le jalon 3 oblige à refaire des écrans |
+| 1. Style | Rien ; tous les écrans de la version 1.0 sont en images | Changer d'avis après le jalon 3 oblige à refaire des écrans |
 | 2. Socle | « VeloGo essai » s'ouvre avec ses onglets et son style | Perdre la clé ou son mot de passe interdit toute mise à jour future |
 | 3. Rouler | Une vraie sortie enregistrée, écran éteint | Xiaomi coupe facilement une appli, écran éteint : l'essayer tôt, et comparer avec l'ancienne VeloGo sur le Galaxy A05s |
 | 4. Carte | La position, la boussole et les fonds de carte | Mapbox plafonne à 100 appareils par mois, émulateurs compris |
@@ -123,8 +124,6 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 
 - Jalon 2 : les deux images du logo (cahier des charges, 4.7) manquent encore dans `docs/logo/`. Les maquettes n'en ont qu'une
   petite copie, de 288 points, un peu floue sur l'écran de démarrage (51) et l'affiche (28).
-- Jalon 7 : le menu d'« Itinéraires » dit « Mes trajets » dans le cahier des charges (3.6), « Mes itinéraires » partout
-  ailleurs. Les images disent « Mes itinéraires » : à confirmer.
 - Jalon 9 : le texte de la page « Confidentialité » (39) est provisoire. Le vrai s'écrit avec `docs/CONFIDENTIALITE.md`.
 - Jalon 2 : l'Android Gradle Plugin 9.5 annonce la version 37 d'Android au maximum, et ce plan vise compileSdk 37.1.
   L'ancienne appli était fabriquée ainsi : à confirmer à la première fabrication.

@@ -16,33 +16,35 @@ d'altitude de la sortie. La même route court sur la montagne des écrans « Com
 
 ## Couleurs
 
-| Rôle | Clair | Sombre | Plein soleil |
-| --- | --- | --- | --- |
-| Fond, entre les blocs | `#E2EBE6` | `#000000` | `#FFFFFF` |
-| Bloc | `#FFFFFF` | `#0D211B` | `#FFFFFF` |
-| Bouton posé sur une carte | `#FFFFFF` | `#1D3A31` | `#FFFFFF`, cerné de noir |
-| Fond doux (case, vignette) | `#EDF5F1` | `#17312A` | |
-| Texte | `#06231B` | `#EEF8F3` | `#000000` |
-| Texte secondaire | `#51635B` | `#9FB8AE` | `#000000` |
-| Filet | `#D8E4DE` | `#21392F` | `#000000` |
-| Vert vif du logo | `#01CD95` | `#01CD95` | |
-| Texte sur le vert vif | `#04221A` | `#04221A` | |
-| Vert foncé du logo : barres, bouton secondaire | `#014A38` | `#EEF8F3` | `#000000` |
-| Bandeau de guidage, texte blanc | `#014A38` | `#014A38` | `#FFFFFF`, texte noir |
-| Rose du logo : la route | `#E70180` | `#FF3FA6` | `#E70180` |
-| Rose du bouton « Terminer », texte blanc | `#E5017F` | `#E5017F` | `#E5017F` |
-| Bleu : l'itinéraire à suivre | `#1565C0` | `#5AA5F5` | `#1565C0` |
-| Partie de l'itinéraire déjà faite | `#7C8B84` | `#7E9188` | `#8A8A8A` |
-| Ambre, en aplat, texte `#1F1300` | `#FFA91F` | `#FFA91F` | `#000000`, texte blanc |
-| Ambre, en texte ou en icône | `#965800` | `#FFB648` | `#000000` |
-| Rouge, en texte ou en icône | `#C4221B` | `#FF8F84` | `#000000` |
-| Rouge de la pointe nord | `#C4221B` | `#FF5C4D` | `#000000` |
-| Vert en texte : point du GPS, action d'une fenêtre | `#0A7A4A` | `#01CD95` | `#000000` |
-| Ma position et les ronds posés sur un tracé, cernés de blanc | `#014A38`, cœur `#01CD95` | les mêmes | `#000000`, cœur `#FFFFFF` |
-| Voile sous une feuille ou une fenêtre | `#04140E` à 52 % | `#000000` à 62 % | |
-| Jaune du maillot | `#FFD400` | `#FFD400` | |
-| Montagnes, de la plus lointaine à la plus proche | `#02B283` `#038F6B` `#036A50` `#014A38` `#01301F` | `#07402F` `#07593F` `#057D59` `#02A578` `#01CD95` | |
-| Ciel des montagnes | `#01CD95` | `#06291F` | |
+Deux thèmes, clair et sombre, et pas d'autre.
+
+| Rôle | Clair | Sombre |
+| --- | --- | --- |
+| Fond, entre les blocs | `#E2EBE6` | `#000000` |
+| Bloc | `#FFFFFF` | `#0D211B` |
+| Bouton posé sur une carte | `#FFFFFF` | `#1D3A31` |
+| Fond doux (case, vignette) | `#EDF5F1` | `#17312A` |
+| Texte | `#06231B` | `#EEF8F3` |
+| Texte secondaire | `#51635B` | `#9FB8AE` |
+| Filet | `#D8E4DE` | `#21392F` |
+| Vert vif du logo | `#01CD95` | `#01CD95` |
+| Texte sur le vert vif | `#04221A` | `#04221A` |
+| Vert foncé du logo : barres, bouton secondaire | `#014A38` | `#EEF8F3` |
+| Bandeau de guidage, texte blanc | `#014A38` | `#014A38` |
+| Rose du logo : la route | `#E70180` | `#FF3FA6` |
+| Rose du bouton « Terminer », texte blanc | `#E5017F` | `#E5017F` |
+| Bleu : l'itinéraire à suivre | `#1565C0` | `#5AA5F5` |
+| Partie de l'itinéraire déjà faite | `#7C8B84` | `#7E9188` |
+| Ambre, en aplat, texte `#1F1300` | `#FFA91F` | `#FFA91F` |
+| Ambre, en texte ou en icône | `#965800` | `#FFB648` |
+| Rouge, en texte ou en icône | `#C4221B` | `#FF8F84` |
+| Rouge de la pointe nord | `#C4221B` | `#FF5C4D` |
+| Vert en texte : point du GPS, action d'une fenêtre | `#0A7A4A` | `#01CD95` |
+| Ma position et les ronds posés sur un tracé, cernés de blanc | `#014A38`, cœur `#01CD95` | les mêmes |
+| Voile sous une feuille ou une fenêtre | `#04140E` à 52 % | `#000000` à 62 % |
+| Jaune du maillot | `#FFD400` | `#FFD400` |
+| Montagnes, de la plus lointaine à la plus proche | `#02B283` `#038F6B` `#036A50` `#014A38` `#01301F` | `#07402F` `#07593F` `#057D59` `#02A578` `#01CD95` |
+| Ciel des montagnes | `#01CD95` | `#06291F` |
 
 Toutes les valeurs, jusqu'aux plus petites, sont dans `docs/maquettes/sources/outils/style.css`.
 
@@ -102,7 +104,7 @@ plie, le panneau monte sur la carte et ses boutons se couchent, une page trop ha
 deux. S'arrêtent à 130 % : les écrans où l'on roule, les noms des onglets et ce qui est posé sur une carte. Android agrandit
 déjà moins les grands chiffres : la vitesse ne bouge presque pas.
 
-Essayé à 130 % sur les écrans 9, 11 à 16, 45 et 46, plein soleil compris, et à 200 % sur les autres écrans du téléphone. Pas
+Essayé à 130 % sur les écrans 9, 11 à 16, 45 et 46, et à 200 % sur les autres écrans du téléphone. Pas
 essayés : l'accueil et les itinéraires de la tablette (43, 44).
 
 ## Formes et espaces
@@ -119,7 +121,7 @@ essayés : l'accueil et les itinéraires de la tablette (43, 44).
 - Barre du bas : des cases égales de 64 dp, quatre dans la version 1.0, cinq au jalon 11. « Rouler » est une case pleine, vert
   vif, du bord haut au bord bas ; ouverte, elle porte une barre de 30 × 4 dp. Pas de bouton rond qui dépasse.
 - Un menu ou un choix s'ouvre en feuille, depuis le bas (planche 42). Une fenêtre au milieu de l'écran ne sert qu'à une
-  décision ; l'action proposée est à droite, en rouge si elle efface.
+  décision ; l'action proposée est à droite, ou en bas quand les deux ne tiennent pas côte à côte, et en rouge si elle efface.
 - Icônes Material Symbols, dessin « Rounded », graisse 500, 24 dp ; pleines pour l'onglet ouvert.
 
 ## La signature
@@ -144,10 +146,9 @@ essayés : l'accueil et les itinéraires de la tablette (43, 44).
 - **Guidage** : bandeau vert foncé en haut, avec le dessin du virage, sa distance et la rue. Sur la carte, la route à suivre
   est bleue, la partie faite grise, et une flèche blanche dessine le virage. La partie grise recouvre la trace rose, qui ne se
   voit donc que là où l'on a quitté la route (12).
-- **Guidage sans enregistrer** (11) : « Guidage seul » en haut, un anneau à la place du rond plein, et un seul bouton en bas,
-  « Enregistrer la sortie ».
-- **Pente** : au-delà de 4 %, sa case se remplit de rose ; en dessous de −4 %, de la couleur du bandeau « Distance, Durée »
-  (noir en plein soleil).
+- **Guidage sans enregistrer** (11) : « Guidage sans enregistrement » en haut, un anneau à la place du rond plein, et un seul
+  bouton en bas, « Enregistrer la sortie ».
+- **Pente** : au-delà de 4 %, sa case se remplit de rose ; en dessous de −4 %, de la couleur du bandeau « Distance, Durée ».
 - **Pause** : « EN PAUSE » prend la place de « km/h », le fond perd son vert vif et « Reprendre » devient le grand bouton.
   « À L'ARRÊT », lui, garde le vert : la sortie repartira seule.
 
@@ -160,17 +161,6 @@ essayés : l'accueil et les itinéraires de la tablette (43, 44).
 - La pastille du GPS a trois dessins : un rond plein quand tout va bien, un anneau quand la position est approximative, une
   croix quand rien ne s'enregistre. Ses huit cas sont sur la page des composants (47).
 - Une erreur s'écrit en toutes lettres, avec ce qu'on peut faire (planche 41).
-
-## Plein soleil
-
-- Ce réglage ne change que les écrans où l'on roule : 9, 11 à 16 et, sur une tablette, 45 et 46, qui ne sont pas dessinés dans ce
-  thème. Les autres gardent le clair ou le sombre.
-- Noir sur blanc, sans ombre. Les cases sont séparées par des traits noirs de 3 dp, « Pause » est cerné de 4 dp, ce qui flotte
-  sur la carte de 2,5 dp.
-- Seule la route garde ses couleurs (rose, bleu), avec « Terminer » et la pente qui monte.
-- La carte perd son relief et ses bâtiments : routes blanches cernées de noir, mer grise.
-- **L'alerte s'inverse** : le bandeau, blanc d'ordinaire, devient tout noir, à texte blanc, avec le triangle et un bord rayé
-  noir et blanc.
 
 ## Sur une carte
 
@@ -243,24 +233,6 @@ Elles montrent l'appli avec la communauté (jalon 11). Pour la version 1.0, les 
 
 Dessinés au jalon 1, à valider. Chaque écran porte un numéro : il suffit de le citer pour demander un changement. Un appui sur
 un aperçu l'agrandit ; les liens mènent aux images entières.
-
-### Plein soleil
-
-À regarder dehors, en plein écran : ces images ont la taille exacte de l'écran du Mi 9 Lite, 1080 × 2340 points.
-
-![En selle, guidage, hors itinéraire, arrivée, carte et pause, en noir sur blanc](maquettes/apercus/plein-soleil.webp)
-
-| N° | Écran | Images | L'œil va d'abord |
-| --- | --- | --- | --- |
-| 9 | En selle | [plein soleil](maquettes/plein-soleil/9-en-selle.webp) | La vitesse, puis la pente |
-| 9 | En selle, GPS perdu | [plein soleil](maquettes/plein-soleil/9-gps-perdu.webp) | Le bandeau noir, sous les cases |
-| 11 | Guidage | [plein soleil](maquettes/plein-soleil/11-guidage.webp) | Le virage et sa distance |
-| 12 | Hors itinéraire | [plein soleil](maquettes/plein-soleil/12-hors-itineraire.webp) | Le bandeau noir |
-| 13 | Arrivée | [plein soleil](maquettes/plein-soleil/13-arrivee.webp) | « Arrivée », puis « Terminer » |
-| 14 | Guidage, côté chiffres | [plein soleil](maquettes/plein-soleil/14-guidage-chiffres.webp) | La vitesse, puis le virage |
-| 15 | La sortie sur la carte | [plein soleil](maquettes/plein-soleil/15-sortie-sur-la-carte.webp) | La flèche noire, au bout de la route rose |
-| 16 | En pause | [plein soleil](maquettes/plein-soleil/16-en-pause.webp) | « EN PAUSE », puis « Reprendre » |
-| 16 | À l'arrêt | [plein soleil](maquettes/plein-soleil/16-a-l-arret.webp) | « À L'ARRÊT » |
 
 ### Au lancement
 
@@ -380,7 +352,8 @@ La liste des licences s'allongera avec les bibliothèques de l'appli.
 
 ### Composants
 
-Tout ce qui sert à construire un écran, sur une page (47) : [clair](maquettes/clair/47-composants.webp), [sombre](maquettes/sombre/47-composants.webp), [plein soleil](maquettes/plein-soleil/47-composants.webp).
+Tout ce qui sert à construire un écran, sur une page (47) : [clair](maquettes/clair/47-composants.webp),
+[sombre](maquettes/sombre/47-composants.webp).
 
 ![Couleurs, lettres, boutons, champs, lignes, bandeaux et pastilles](maquettes/clair/47-composants.webp)
 
@@ -399,19 +372,21 @@ node controle.mjs         # contrastes, zones de touche, textes coupés ou agran
 node cartes.mjs           # les cartes ; il faut Internet
 ```
 
+Ne refais que les écrans modifiés : d'une passe à l'autre, le lissage des lettres varie un peu, sans que l'œil le voie.
+
 Chaque écran est un fichier de `ecrans/` ; les couleurs, les lettres et les formes sont dans `outils/style.css`.
 
 ## Couleurs du fond de carte
 
 À reprendre dans les styles du cahier des charges (4.3) :
 
-| Élément | Clair | Sombre | Plein soleil |
-| --- | --- | --- | --- |
-| Terre, mer, côte | `#EDF1EE` `#BCE0E8` `#7FBAC6` | `#12241E` `#07222B` `#1F4A52` | `#FFFFFF` `#D4D4D4` `#000000` |
-| Routes, leur bord, autoroutes | `#FFFFFF` `#C8D3CC` `#D2DCD4` | de `#294038` à `#51675D`, `#0A1712`, `#4C6158` | `#FFFFFF`, `#000000`, `#FFFFFF` |
-| Pistes cyclables | `#038F6B` | `#02A578` | `#000000` |
-| Bâtiments | `#D9E1DC` | `#1D322A` | aucun |
-| Noms, leur contour | `#06231B` `#F6F9F7` | `#EEF8F3` `#0C1A15` | `#000000` `#FFFFFF` |
+| Élément | Clair | Sombre |
+| --- | --- | --- |
+| Terre, mer, côte | `#EDF1EE` `#BCE0E8` `#7FBAC6` | `#12241E` `#07222B` `#1F4A52` |
+| Routes, leur bord, autoroutes | `#FFFFFF` `#C8D3CC` `#D2DCD4` | de `#294038` à `#51675D`, `#0A1712`, `#4C6158` |
+| Pistes cyclables | `#038F6B` | `#02A578` |
+| Bâtiments | `#D9E1DC` | `#1D322A` |
+| Noms, leur contour | `#06231B` `#F6F9F7` | `#EEF8F3` `#0C1A15` |
 
 ## Interdits
 

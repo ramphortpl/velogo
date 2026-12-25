@@ -1,4 +1,4 @@
-// La page qui montre tout : couleurs, lettres, boutons, champs, lignes, états. En plein soleil, ce qui sert en roulant.
+// La page qui montre tout : couleurs, lettres, boutons, champs, lignes, états.
 import fs from 'node:fs';
 import { ic, bi, lien, onglets, inter, choix, numero, position, boussole, pastilleGps, pastilleMeteo, mention, boutonsCarte, bordProfil, hautSelle, sousCases, SANS_GPS, commandes } from '../outils/pieces.mjs';
 import { BOUCLE, CORNICHE, kmA } from '../outils/exemples.mjs';
@@ -15,7 +15,6 @@ export function couleurs(theme) {
   return Object.fromEntries([...bloc.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2].trim()]));
 }
 const NUANCES = [['Fond', 'fond'], ['Bloc', 'bloc'], ['Posé sur la carte', 'pose'], ['Fond doux', 'doux'], ['Filet', 'filet'], ['Texte', 'texte'], ['Texte second', 'texte2'], ['Vert vif', 'vif'], ['Vert foncé', 'fonce'], ['Rose, la route', 'rose'], ['Rose du bouton', 'terminer'], ['Bleu, à suivre', 'bleu'], ['Partie faite', 'fait'], ['Jaune, le maillot', 'jaune'], ['Ambre, aplat', 'ambre'], ['Ambre, texte', 'ambre-texte'], ['Rouge, l\'erreur', 'rouge'], ['Rouge, le nord', 'nord']];
-const NUANCES_SOLEIL = [['Fond', 'bloc'], ['Texte et bords', 'texte'], ['Rose, la route', 'rose'], ['Rose du bouton', 'terminer'], ['Bleu, à suivre', 'bleu'], ['Partie faite', 'fait'], ['Alerte, fond', 'ambre'], ['Alerte, texte', 'sur-ambre']];
 const km = (texte) => `${texte}<span class="unite"> km</span>`;
 const LETTRES = [
   ['chiffre-ecran', km('38,9'), 'Chiffre d\'un écran, 64'], ['chiffre-panneau', km(BOUCLE.km), 'Chiffre d\'un panneau, 50'], ['chiffre-carte', km(CORNICHE.km), 'Distance d\'une sortie, 42'],
@@ -32,8 +31,8 @@ const pastille = (texte, etat, note) => `<div style="display:flex;align-items:ce
 const bandeau = (note, corps, classe = '') => `<div><p class="legende" style="padding:0 16px 5px">${note}</p><div class="guide ${classe}" style="padding-top:14px">${corps}</div></div>`;
 
 function composants(T) {
-  const c = couleurs(T.nom); const soleil = T.nom === 'soleil'; const fondCarte = { clair: '#DDE3DF', sombre: '#12241E', soleil: '#FFFFFF' }[T.nom];
-  const teintes = partie('Couleurs', dedans(`<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px">${(soleil ? NUANCES_SOLEIL : NUANCES).map(([n, k]) => `<div style="display:flex;align-items:center;gap:10px"><span ${k === 'jaune' ? 'data-jaune' : ''} style="flex:none;width:44px;height:44px;background:${c[k]};box-shadow:inset 0 0 0 1px var(--filet)"></span><span><span class="semi" style="display:block">${n}</span><span class="libelle tnum">${c[k]}</span></span></div>`).join('')}</div>`));
+  const c = couleurs(T.nom); const fondCarte = { clair: '#DDE3DF', sombre: '#12241E' }[T.nom];
+  const teintes = partie('Couleurs', dedans(`<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:10px 14px">${NUANCES.map(([n, k]) => `<div style="display:flex;align-items:center;gap:10px"><span ${k === 'jaune' ? 'data-jaune' : ''} style="flex:none;width:44px;height:44px;background:${c[k]};box-shadow:inset 0 0 0 1px var(--filet)"></span><span><span class="semi" style="display:block">${n}</span><span class="libelle tnum">${c[k]}</span></span></div>`).join('')}</div>`));
   const lettres = partie('Lettres', dedans(LETTRES.map(([k, t, n]) => `<div style="padding:6px 0"><div class="${k}">${t}</div><div class="libelle">${n}</div></div>`).join('')));
   const gps = partie('Pastille du GPS', dedans([['GPS ±8 m', 'bon', 'Tout va bien'], ['GPS ±22 m', 'moyen', 'Au-delà de 15 m'], ['GPS ±48 m', 'mauvais', 'Au-delà de 35 m, plus rien ne s\'enregistre'], ['Recherche GPS', 'moyen', 'Position approchée affichée'], ['Recherche GPS', 'mauvais', 'Aucune position'], ['Approximatif', 'moyen', 'Position exacte non permise'], ['GPS coupé', 'mauvais', 'Localisation éteinte'], ['Pas de GPS', 'mauvais', 'Appareil sans puce']].map((x) => pastille(...x)).join('')));
   const surCarte = partie('Posé sur une carte', `<div style="position:relative;height:412px;background:${fondCarte}">${pastilleMeteo('left:16px;top:16px')}<div class="pose" style="right:16px;top:16px">${boussole(-24, 56)}</div>${boutonsCarte(['tout', 'fond', 'nord', 'marche', 'centre'], 'right:16px;top:96px', { t: 28, zone: 60 })}
@@ -50,12 +49,11 @@ function composants(T) {
     ${bandeau('Un fichier GPX, sans consigne de virage', manoeuvre('route', kmA(BOUCLE, BOUCLE.t.total - GUIDAGE.position), 'km', "Suis le tracé jusqu'à l'arrivée", '<span>13 min</span><span style="margin-left:auto">arrivée à 10:09</span>'))}
     ${bandeau('Hors itinéraire', alerte('Hors itinéraire', 'Rejoins le tracé (à 60 m)', 'Je recalcule si tu continues'), 'alerte')}
     ${bandeau('Le temps du calcul', alerte('Hors itinéraire', 'Rejoins le tracé (à 90 m)', "Calcul d'un nouvel itinéraire…"), 'alerte')}
-    ${bandeau('Un itinéraire enregistré ou un fichier GPX', alerte('Hors itinéraire', 'Rejoins le tracé (à 90 m)', 'Je ne recalcule pas cet itinéraire'), 'alerte')}</div>`);
-  const enSelle = partie('En selle', `<div class="selle" style="position:relative;height:${soleil ? 246 : 238}px">${hautSelle({ style: 'top:4px' })}<div class="tuiles" style="top:${soleil ? 92 : 78}px">${tuile('Pente', '4,4', '%', 'monte')}${tuile('Pente', '−6,1', '%', 'descend')}${tuile('Pente', '1,2', '%')}${tuile('Moyenne', '21,9', 'km/h')}${tuile('Max', '49,0')}${tuile('Vent', '14', 'km/h')}</div></div>
+    ${bandeau('Un itinéraire enregistré ou un fichier GPX', alerte('Hors itinéraire', 'Rejoins le tracé (à 90 m)', "Cet itinéraire n'est pas recalculé"), 'alerte')}</div>`);
+  const enSelle = partie('En selle', `<div class="selle" style="position:relative;height:238px">${hautSelle({ style: 'top:4px' })}<div class="tuiles" style="top:78px">${tuile('Pente', '4,4', '%', 'monte')}${tuile('Pente', '−6,1', '%', 'descend')}${tuile('Pente', '1,2', '%')}${tuile('Moyenne', '21,9', 'km/h')}${tuile('Max', '49,0')}${tuile('Vent', '14', 'km/h')}</div></div>
     <div class="selle" style="padding:8px 0">${sousCases({ style: 'position:static' })}${sousCases({ alerte: SANS_GPS, style: 'position:static' })}</div>
     <div class="selle" style="position:relative;height:112px">${commandes({ bas: 10 })}</div><div class="selle repos" style="position:relative;height:112px">${commandes({ bas: 10, reprendre: true })}</div>`);
-  const cadre = (...cols) => `<div style="width:${cols.length * 390 + (cols.length - 1) * 16 + 32}px;padding:16px;background:${soleil ? '#B8BEBB' : 'var(--fond)'};font-family:Archivo;color:var(--texte);display:flex;gap:16px;align-items:flex-start">${cols.map((x) => `<div style="width:390px;display:grid;gap:10px">${x.join('')}</div>`).join('')}</div>`;
-  if (soleil) return cadre([teintes, gps, sources], [bandeaux], [enSelle, surCarte]);
+  const cadre = (...cols) => `<div style="width:${cols.length * 390 + (cols.length - 1) * 16 + 32}px;padding:16px;background:var(--fond);font-family:Archivo;color:var(--texte);display:flex;gap:16px;align-items:flex-start">${cols.map((x) => `<div style="width:390px;display:grid;gap:10px">${x.join('')}</div>`).join('')}</div>`;
   const boutons = partie('Boutons', dedans(`<div style="display:grid;gap:10px"><button class="bouton grand">Démarrer</button><button class="bouton">Démarrer le guidage</button><button class="bouton second">${ic('my_location')}Partir de ma position</button><button class="bouton efface">${ic('delete')}Supprimer</button><button class="bouton simple">Envoyer plutôt le fichier GPX</button><div style="display:flex;gap:10px;align-items:center"><button class="bouton carre" aria-label="Enregistrer l'itinéraire">${ic('bookmark', 27)}</button><button class="lien">Actualiser la liste</button></div>
     <div style="margin-top:4px"><button class="bouton" style="width:100%" disabled>Démarrer le guidage</button><p class="legende" style="margin-top:5px">Éteint : l'écran dit ce qui manque, ici « Calcul de l'itinéraire… »</p></div></div>`));
   const champs = partie('Choisir et écrire', dedans(`<div style="display:grid;gap:14px">${choix(['Tranquille', 'Normale', 'Sportive'], 'Normale')}<div style="min-height:48px;display:flex;align-items:center;gap:16px">${inter(true, 'Allumé')}${inter(false, 'Éteint')}<span class="legende">Allumé, éteint</span></div><div class="champ"><span class="libelle">Titre</span><span class="valeur">${BOUCLE.nom}</span></div><div class="champ actif"><span class="libelle">Titre</span><span class="valeur">Dimanche 9 h</span></div><div><div class="champ" style="border:2.5px solid var(--rouge);padding:7px 13px 9px"><span class="libelle">Nom</span><span class="valeur">&nbsp;</span></div><p style="margin-top:5px;font:500 14px/19px Archivo;color:var(--rouge)">Il faut un nom.</p></div></div>`));
@@ -66,4 +64,4 @@ function composants(T) {
   const barre = partie('Barre du bas', onglets('Accueil', false));
   return cadre([teintes, lettres, signature], [boutons, champs, feuille, messages, lignes], [bandeaux, barre], [enSelle, surCarte, sources, gps]);
 }
-export const COMPOSANTS = [{ n: 47, nom: 'composants', titre: 'Les composants', themes: ['clair', 'sombre', 'soleil'], planche: true, dpr: 1.5, dessine: composants }];
+export const COMPOSANTS = [{ n: 47, nom: 'composants', titre: 'Les composants', dpr: 1.5, dessine: composants }];

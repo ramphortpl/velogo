@@ -12,7 +12,7 @@ const action = (nom, dessous, bouton) => `<div class="ligne"><span class="corps"
 function reglages({ play = false } = {}) {
   const maj = `<section class="bloc" style="padding:4px 16px 18px"><h2 class="nom">VeloGo 1.2.163 est disponible</h2><p class="legende">Tu as la version ${VERSION}. L'installation te demandera ton accord.</p><button class="bouton" style="width:100%;margin-top:12px">${ic('download')}Télécharger</button></section>`;
   return page(`${barreRetour('Réglages')}${play ? '' : maj}
-    ${partie('Pendant la sortie', reglage('Pause automatique', true, 'À l\'arrêt sous 3,6 km/h, reprise au-dessus de 6 km/h'), reglage('Écran toujours allumé', true), reglage('Luminosité au maximum', false), reglage('Écran guidon « plein soleil »', false, 'Noir sur blanc, sans ombres'))}
+    ${partie('Pendant la sortie', reglage('Pause automatique', true, 'À l\'arrêt sous 3,6 km/h, reprise au-dessus de 6 km/h'), reglage('Écran toujours allumé', true), reglage('Luminosité au maximum', false))}
     ${partie('Cartes', ouvre('Cartes hors ligne', '2 régions, 1,3 Go'))}
     ${partie('Itinéraires et guidage', reglage('Guidage vocal', false), reglage('Vibration', true, 'À chaque consigne et hors itinéraire'), `<div style="padding:12px 16px 14px"><div class="nom" style="font-weight:600">Allure</div><div class="legende" style="margin-bottom:10px">Sert à estimer les durées</div>${choix(['Tranquille', 'Normale', 'Sportive'], 'Normale')}</div>`)}
     ${partie('Météo', reglage('Afficher la météo', true), reglage('Alerte pluie', true, 'Pendant une sortie, une demi-heure avant'))}

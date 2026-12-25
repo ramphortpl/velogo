@@ -6,7 +6,7 @@
   --vif: #01CD95; --sur-vif: #04221A; --fonce: #014A38; --sur-fonce: #FFFFFF; --rose: #E70180; --terminer: #E5017F;
   --bleu: #1565C0; --sur-bleu: #FFFFFF; --jaune: #FFD400; --fait: #7C8B84;
   --ambre: #FFA91F; --sur-ambre: #1F1300; --ambre-texte: #965800; --rouge: #C4221B;
-  --gps-bon: #0A7A4A; --voile: rgba(4, 20, 14, .52); --ombre: 0 1px 3px rgba(0, 0, 0, .28); --contour-pose: none;
+  --gps-bon: #0A7A4A; --voile: rgba(4, 20, 14, .52); --ombre: 0 1px 3px rgba(0, 0, 0, .28);
   --selle: #01CD95; --sur-selle: #04221A; --bande: #014A38; --sur-bande: #FFFFFF; --selle-route: #E70180;
   --pause: #014A38; --sur-pause: #FFFFFF; --repos: #E2EBE6; --sur-repos: #06231B; --bande-repos: #014A38; --sur-bande-repos: #FFFFFF;
   --guide: #014A38; --sur-guide: #FFFFFF; --guide-filet: rgba(255, 255, 255, .24); --nord: #C4221B; --sud: #51635B;
@@ -20,24 +20,12 @@
   --vif: #01CD95; --sur-vif: #04221A; --fonce: #EEF8F3; --sur-fonce: #04221A; --rose: #FF3FA6; --terminer: #E5017F;
   --bleu: #5AA5F5; --sur-bleu: #04121F; --jaune: #FFD400; --fait: #7E9188;
   --ambre: #FFA91F; --sur-ambre: #1F1300; --ambre-texte: #FFB648; --rouge: #FF8F84;
-  --gps-bon: #01CD95; --voile: rgba(0, 0, 0, .62); --ombre: 0 1px 3px rgba(0, 0, 0, .5); --contour-pose: none;
+  --gps-bon: #01CD95; --voile: rgba(0, 0, 0, .62); --ombre: 0 1px 3px rgba(0, 0, 0, .5);
   --selle: #000000; --sur-selle: #01CD95; --bande: #01CD95; --sur-bande: #04221A; --selle-route: #FF3FA6;
   --pause: #01CD95; --sur-pause: #04221A; --repos: #000000; --sur-repos: #EEF8F3; --bande-repos: #17312A; --sur-bande-repos: #EEF8F3;
   --guide: #014A38; --sur-guide: #FFFFFF; --guide-filet: rgba(255, 255, 255, .24); --nord: #FF5C4D; --sud: #9FB8AE;
   --mont1: #07402F; --mont2: #07593F; --mont3: #057D59; --mont4: #02A578; --ciel: #06291F; --sur-ciel: #EEF8F3; --route-mont: #FF3FA6; --vignette: #24493D;
   --bref-lien: #014A38; --vert-texte: #01CD95;
-}
-/* Plein soleil : noir sur blanc, cases cernées de noir, sans ombre. Seules la route et « Terminer » gardent leur couleur. */
-[data-theme='soleil'] {
-  --fond: #FFFFFF; --bloc: #FFFFFF; --pose: #FFFFFF; --doux: #FFFFFF; --texte: #000000; --texte2: #000000; --filet: #000000;
-  --vif: #FFFFFF; --sur-vif: #000000; --fonce: #000000; --sur-fonce: #FFFFFF; --rose: #E70180; --terminer: #E5017F;
-  --bleu: #1565C0; --sur-bleu: #FFFFFF; --fait: #8A8A8A;
-  --ambre: #000000; --sur-ambre: #FFFFFF; --ambre-texte: #000000; --rouge: #000000;
-  --gps-bon: #000000; --ombre: none; --contour-pose: 2.5px solid #000000;
-  --selle: #FFFFFF; --sur-selle: #000000; --bande: #FFFFFF; --sur-bande: #000000; --selle-route: #E70180;
-  --pause: #FFFFFF; --sur-pause: #000000; --repos: #FFFFFF; --sur-repos: #000000; --bande-repos: #FFFFFF; --sur-bande-repos: #000000;
-  --guide: #FFFFFF; --sur-guide: #000000; --guide-filet: #000000; --nord: #000000; --sud: #FFFFFF; --sud-trait: #000000;
-  --bref-lien: #FFFFFF; --vert-texte: #000000; --repere: #000000; --repere-plein: #FFFFFF; --precision: rgba(0, 0, 0, .14);
 }
 
 * { box-sizing: border-box; }
@@ -93,13 +81,12 @@ svg { display: block; flex: none; }
 .nature { display: grid; grid-template-columns: 112px minmax(0, 1fr) 62px; column-gap: 10px; align-items: center; min-height: 34px; }
 
 /* Ce qui flotte sur une carte. */
-.pose { position: absolute; border-radius: 8px; background: var(--pose); color: var(--texte); box-shadow: var(--ombre); border: var(--contour-pose); display: flex; align-items: center; }
+.pose { position: absolute; border-radius: 8px; background: var(--pose); color: var(--texte); box-shadow: var(--ombre); display: flex; align-items: center; }
 .pose.colonne { flex-direction: column; }
 .pastilles { position: absolute; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; } .pastilles > .pose { position: static; }
 /* La mention des sources se touche : 48 dp de haut, le texte au bord. */
 .mention { position: absolute; min-width: 48px; height: 48px; display: flex; align-items: flex-start; font: 500 11px/14px Archivo; color: var(--texte); opacity: .86; }
 .mention.haut { align-items: flex-end; }
-[data-theme='soleil'] .mention { opacity: 1; font-weight: 600; } [data-theme='soleil'] .mention span { padding: 1px 4px; margin: -1px -4px; background: #FFFFFF; }
 .fond-carte { position: absolute; left: 0; top: 0; display: block; }
 
 /* Boutons */
@@ -132,8 +119,8 @@ svg { display: block; flex: none; }
 .feuille { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bloc); border-radius: 8px 8px 0 0; }
 .poignee { width: 36px; height: 4px; border-radius: 2px; margin: 0 auto; background: var(--texte2); opacity: .55; }
 .fenetre { background: var(--bloc); border-radius: 8px; padding: 22px 20px 12px; }
-.fenetre .actions { margin-top: 14px; display: flex; justify-content: flex-end; gap: 6px; }
-.fenetre .actions button { min-height: 48px; padding: 0 12px; font: 700 16px/21px Archivo; }
+.fenetre .actions { margin-top: 14px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 6px; }
+.fenetre .actions button { min-height: 48px; padding: 0 12px; font: 700 16px/21px Archivo; text-align: right; }
 .bref { border-radius: 8px; background: var(--texte); color: var(--bloc); padding: 14px 16px; display: flex; align-items: center; gap: 12px; font: 500 15px/20px Archivo; }
 .bref button { min-height: 48px; margin: -14px -6px -14px 0; padding: 0 6px; font-weight: 700; color: var(--bref-lien); } 
 
@@ -160,39 +147,25 @@ svg { display: block; flex: none; }
 .commandes .reprendre { flex: 1.55; background: var(--vif); color: var(--sur-vif); gap: 4px; font: 800 25px/31px Archivo; }
 .commandes .terminer { flex: 1; flex-direction: column; background: var(--terminer); color: #FFFFFF; font: 800 21px/26px Archivo; } .commandes .terminer span { font: 500 13px/17px Archivo; }
 .etat { font: 800 26px/32px Archivo; }
-[data-theme='soleil'] .bande { border: 3px solid #000; border-width: 3px 0; }
-[data-theme='soleil'] .tuiles { left: 0; right: 0; margin-top: -24px; row-gap: 0; border-bottom: 3px solid #000; }
-[data-theme='soleil'] .tuiles > * { padding: 12px 0 13px 14px; } [data-theme='soleil'] .tuiles > :nth-child(3n + 1) { padding-left: 20px; }
-[data-theme='soleil'] .tuiles > :nth-child(3n + 2), [data-theme='soleil'] .tuiles > :nth-child(3n) { border-left: 3px solid #000; }
-[data-theme='soleil'] .tuiles > :nth-child(n + 4) { border-top: 3px solid #000; }
-[data-theme='soleil'] .sous-cases { top: 666px; }
-[data-theme='soleil'] .commandes .pause { border: 4px solid #000; }
-[data-theme='soleil'] .commandes .reprendre { background: #000; color: #FFF; }
-[data-theme='soleil'] .etat { margin-top: 7px; background: #000; color: #FFF; padding: 0 10px; font-size: 22px; }
 
 /* La pente, au-delà de ±4 % : la case se remplit. Elle dépasse un peu de la grille pour garder les chiffres alignés. */
 .pente { position: relative; z-index: 0; } .pente::before { content: ''; position: absolute; z-index: -1; inset: -7px 10px -7px -10px; }
 .pente.monte { color: #FFFFFF; } .pente.monte::before { background: var(--terminer); }
 .pente.descend { color: var(--sur-bande); } .pente.descend::before { background: var(--bande); }
-[data-theme='soleil'] .pente::before { inset: 0; } [data-theme='soleil'] .pente.descend { color: #FFFFFF; } [data-theme='soleil'] .pente.descend::before { background: #000000; }
 
 /* Bandeau de guidage. L'alerte change la couleur, le dessin et le bord : jamais la seule couleur. */
 .guide { background: var(--guide); color: var(--sur-guide); }
 .guide.alerte { background: var(--ambre); color: var(--sur-ambre); --guide-filet: rgba(31, 19, 0, .32); }
 .rayures { height: 12px; background: repeating-linear-gradient(-45deg, var(--sur-ambre) 0 9px, var(--ambre) 9px 18px); }
-[data-theme='soleil'] .guide, [data-theme='soleil'] .selle.dessus { border-bottom: 4px solid #000; }
-[data-theme='soleil'] .guide.alerte { border-bottom: 0; --guide-filet: rgba(255, 255, 255, .5); }
 .panneau { position: absolute; left: 0; right: 0; bottom: 0; height: 208px; background: var(--selle); color: var(--sur-selle); }
 .panneau .unite { line-height: 0; }
-[data-theme='soleil'] .panneau { border-top: 4px solid #000; }
 
 /* Sur la bande foncée d'une tablette, « Pause » reprend le vert vif pour ressortir. */
 [data-theme='clair'] .guidon .pause { background: var(--vif); color: var(--sur-vif); } [data-theme='sombre'] .guidon .pause { background: #04221A; color: var(--vif); }
 
 /* En selle, avec les textes agrandis à 130 % : les cases se rapprochent, le panneau de la carte grandit, et la vitesse cède un peu de
    place au bandeau de guidage. */
-.texte-130 .tuiles { row-gap: 6px; } :root:not([data-theme='soleil']) .texte-130 .tuiles { margin-top: -6px; } .texte-130 .sous-cases.alerte { top: 652px; height: 58px; } .texte-130 .panneau { height: 218px; } .texte-130 .vitesse.guidee { font-size: 110px !important; margin-top: 3px; }
-[data-theme='soleil'] .texte-130 .tuiles { row-gap: 0; } [data-theme='soleil'] .texte-130 .tuiles > * { padding-top: 7px; padding-bottom: 8px; }
+.texte-130 .tuiles { row-gap: 6px; margin-top: -6px; } .texte-130 .sous-cases.alerte { top: 652px; height: 58px; } .texte-130 .panneau { height: 218px; } .texte-130 .vitesse.guidee { font-size: 110px !important; margin-top: 3px; }
 
 /* Textes agrandis au-delà de 130 % : rien n'est coupé. La valeur passe sous le nom, les choix s'empilent, une rangée se plie, un
    panneau monte sur la carte ; une feuille, une fenêtre ou une page plus haute que l'écran défile : on la montre en entier. */

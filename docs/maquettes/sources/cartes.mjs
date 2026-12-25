@@ -43,18 +43,19 @@ export const CARTES = {
   calcul: { l: 390, h: 560, centre: [7.3865, 43.7391], zoom: 12.575, noms: 'villes', traces: { aSuivre: morceau(petite, 0, POINTS_KM[2]) }, reperes: POINTS, zones: [[0, 36, 390, 90], [6, 412, 116, 68], [0, 496, 390, 64]], autour: 20, poses: { 'La Turbie': [310, 167], 'Èze': [38, 365], "Cap-d'Ail": [330, 472] } },
   vierge: { l: 390, h: 640, centre: [7.3865, 43.7360], zoom: 12.575, noms: 'routes', maxNoms: 12, reperes: { position: [7.3963, 43.7256] }, zones: [[0, 36, 390, 90], [6, 520, 116, 68], [322, 440, 68, 200]] },
   point: { l: 390, h: 620, emprise: emprise(morceau(petite)), marges: { top: 150, bottom: 110, left: 46, right: 46 }, noms: 'villes', traces: { aSuivre: morceau(petite) }, reperes: POINTS, zones: [[0, 36, 390, 90]], autour: 26, poses: { 'La Turbie': [318, 166], 'Èze': [46, 361] } },
-  guidage: { l: 393, h: 851, themes: ['clair', 'sombre', 'soleil'], centre: pointA(petite, GUIDAGE.position), zoom: 16.45, cap: cap(petite, GUIDAGE.position + 30, 60), pente: 50, decale: [0, -98], noms: 'rues', maxNoms: 4, longueurMin: 90, epaisseur: 3.4, tailleNoms: 1.15,
+  // Ces quatre cartes débordent de l'écran, de 3 dp à droite et de 7 dp en bas : les rogner déplacerait le tracé sur les images.
+  guidage: { l: 393, h: 851, centre: pointA(petite, GUIDAGE.position), zoom: 16.45, cap: cap(petite, GUIDAGE.position + 30, 60), pente: 50, decale: [0, -98], noms: 'rues', maxNoms: 4, longueurMin: 90, epaisseur: 3.4, tailleNoms: 1.15,
     traces: { parcourue: morceau(petite, GUIDAGE.position - 700, GUIDAGE.position), aSuivre: morceau(petite, GUIDAGE.position, GUIDAGE.position + 2600), ...fleche(petite, GUIDAGE.virage) },
     ajoute: [{ texte: "Avenue du Cap d'Ail", p: petite.points[372], genre: 'rue', d: [36, 30] }], retire: ["Avenue des Anciens Combattants d'AFN", 'Place Neuve'],
     reperes: { position: pointA(petite, GUIDAGE.position) }, zones: [[0, 0, 393, 336], [0, 560, 393, 290], [310, 300, 83, 290], [130, 460, 130, 120]] },
-  hors: { l: 393, h: 851, themes: ['clair', 'sombre', 'soleil'], centre: pointA(grande, PERDU), zoom: 16.3, cap: cap(grande, PERDU, 40), pente: 50, decale: [0, -36], noms: 'rues', maxNoms: 4, longueurMin: 90, epaisseur: 3.4, tailleNoms: 1.15,
+  hors: { l: 393, h: 851, centre: pointA(grande, PERDU), zoom: 16.3, cap: cap(grande, PERDU, 40), pente: 50, decale: [0, -36], noms: 'rues', maxNoms: 4, longueurMin: 90, epaisseur: 3.4, tailleNoms: 1.15,
     // La trace rose ne se voit que là où l'on a quitté l'itinéraire : ailleurs, la partie faite, grise, la recouvre.
     traces: { parcourue: morceau(petite, GUIDAGE.virage - 500, GUIDAGE.virage - 4), aSuivre: morceau(petite, GUIDAGE.virage - 4, GUIDAGE.virage + 2600), faite: morceau(grande, auCarrefour, PERDU) },
     reperes: { position: pointA(grande, PERDU), virage: carrefour }, zones: [[0, 0, 393, 346], [0, 560, 393, 290], [310, 320, 83, 270], [120, 400, 150, 130]] },
-  arrivee: { l: 393, h: 851, themes: ['clair', 'sombre', 'soleil'], centre: pointA(petite, petite.total - 12), zoom: 16.75, cap: cap(petite, petite.total - 40, 50), pente: 50, decale: [0, -98], noms: 'rues', maxNoms: 4, longueurMin: 40, epaisseur: 3.4, tailleNoms: 1.15,
+  arrivee: { l: 393, h: 851, centre: pointA(petite, petite.total - 12), zoom: 16.75, cap: cap(petite, petite.total - 40, 50), pente: 50, decale: [0, -98], noms: 'rues', maxNoms: 4, longueurMin: 40, epaisseur: 3.4, tailleNoms: 1.15,
     traces: { parcourue: morceau(petite, petite.total - 900, petite.total - 12), aSuivre: morceau(petite, petite.total - 12) },
     reperes: { position: pointA(petite, petite.total - 12), arrivee: pointA(petite, petite.total) }, zones: [[0, 0, 393, 312], [0, 560, 393, 290], [310, 300, 83, 290], [130, 430, 130, 150]] },
-  sortie: { l: 393, h: 851, themes: ['clair', 'sombre', 'soleil'], centre: pointA(grande, 19200), zoom: 15.1, cap: cap(grande, 19200, 300), decale: [0, -70], noms: 'routes', maxNoms: 9, longueurMin: 40, epaisseur: 1.5,
+  sortie: { l: 393, h: 851, centre: pointA(grande, 19200), zoom: 15.1, cap: cap(grande, 19200, 300), decale: [0, -70], noms: 'routes', maxNoms: 9, longueurMin: 40, epaisseur: 1.5,
     traces: { faite: morceau(grande, 0, 19200) }, reperes: { position: pointA(grande, 19200) }, zones: [[0, 0, 393, 236], [0, 640, 393, 220], [310, 390, 83, 260], [130, 430, 130, 130]] },
   detail: { l: 390, h: 400, emprise: emprise(morceau(grande)), marges: { top: 118, bottom: 104, left: 26, right: 26 }, noms: 'villes', traces: { faite: morceau(grande) }, reperes: { depart: P1, curseur: pointA(grande, 6200) }, zones: [[0, 40, 390, 76], [0, 316, 390, 84]] },
   'accueil-1': { l: 390, h: 300, emprise: emprise(morceau(grande)), marges: { top: 34, bottom: 92, left: 24, right: 24 }, noms: 'villes', traces: { faite: morceau(grande) }, zones: [[0, 0, 200, 26], [0, 216, 390, 84]] },
@@ -90,7 +91,7 @@ export async function fabriqueCartes(demandees = [], { force = true } = {}) {
   const serveur = await ouvreServeur(); const navigateur = await lanceNavigateur();
   const pages = new Map();
   await enParallele(travaux, 4, async ({ nom, theme, spec }, rang) => {
-    const dpr = theme === 'soleil' ? 2.75 : spec.dpr ?? 2; const cle = `${rang}-${dpr}`;
+    const dpr = spec.dpr ?? 2; const cle = `${rang}-${dpr}`;
     if (!pages.has(cle)) {
       const contexte = await navigateur.newContext({ deviceScaleFactor: dpr, viewport: { width: 860, height: 900 } });
       const page = await contexte.newPage(); await page.goto(serveur.adresse + '/outils/page-carte.html'); await page.waitForFunction(() => window.pret);

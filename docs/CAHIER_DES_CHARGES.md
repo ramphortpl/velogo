@@ -166,8 +166,7 @@ sauf si tu proposes mieux.
   mouvement, vitesse moyenne, vitesse max, pente (colorée au-delà de ±4 %), dénivelé positif, altitude, heure.
 - En paysage : la vitesse à gauche, les tuiles à droite. La météo du moment en dessous.
 - Sur la carte pendant une sortie : un rappel compact (vitesse, distance, durée).
-- Réglages : thème « plein soleil » (noir sur blanc, tuiles cernées de noir, sans ombres), écran toujours allumé,
-  luminosité au maximum.
+- Réglages : écran toujours allumé, luminosité au maximum.
 
 ## 3.4 Position et GPS
 
@@ -274,7 +273,7 @@ sauf si tu proposes mieux.
   l'écran.
 - « Annuler le dernier geste » et « Rétablir » : deux boutons posés sur la carte.
 - Menu ⋮ : « Partir de ma position », « Inverser le sens », « Tout effacer » (qui s'annule), « Partager
-  l'itinéraire », guidage vocal oui ou non, « Mes trajets », « Importer un fichier GPX ».
+  l'itinéraire », guidage vocal oui ou non, « Mes itinéraires », « Importer un fichier GPX ».
 - Boucle (deux points au moins) : après le dernier point, l'itinéraire revient au départ ; les points sont numérotés
   sur la carte, dans l'ordre où l'itinéraire y passe (images dessinées par l'appli, de 1 à 59 : tous les fonds n'ont
   pas de police).
@@ -454,8 +453,7 @@ sauf si tu proposes mieux.
 ## 3.16 Réglages, liste exacte
 
 - En tête, dans la version github : « VeloGo x.y.z est disponible » et « Télécharger », quand une mise à jour existe.
-- Pendant la sortie : « Pause automatique » (oui), « Écran toujours allumé » (oui), « Luminosité au maximum » (non),
-  « Écran guidon « plein soleil » » (non).
+- Pendant la sortie : « Pause automatique » (oui), « Écran toujours allumé » (oui), « Luminosité au maximum » (non).
 - Cartes : « Cartes hors ligne ».
 - Itinéraires et guidage : « Guidage vocal » (non), « Vibration » (oui), « Allure » (Tranquille, Normale, Sportive).
 - Météo : « Afficher la météo » (oui), « Alerte pluie » (oui).
@@ -541,7 +539,7 @@ sauf si tu proposes mieux.
 - Mémoire des téléchargements d'une fabrication à l'autre (cache GitHub), écrite avant toute étape qui reçoit le mot
   de passe de la clé, jamais avec lui.
 - Écrans vérifiables sans téléphone : chaque écran a une version « contenu », sans accès aux données, rendue en image
-  au format du Mi 9 Lite (clair, sombre, plein soleil, tablette) ; les calculs testés sur l'ordinateur ; les
+  au format du Mi 9 Lite (clair, sombre, tablette) ; les calculs testés sur l'ordinateur ; les
   itinéraires calculés pour de vrai sur des données réelles (partie 4.8).
 - L'ancienne appli avait 567 tests (208 sur les calculs, 16 sur les itinéraires, 343 sur l'appli) : fais au moins
   aussi bien.
@@ -820,6 +818,8 @@ Tests et fabrication
 - Google Maps (mon choix du 27/11/2026 : leurs règles de guidage sont impossibles à tenir avec des itinéraires
   OpenStreetMap, rien hors ligne, compte de facturation obligatoire) ; l'API de Strava (ses conditions interdisent les
   applis concurrentes) ; les cartes IGN TOP 25 ; le Navigation SDK de Mapbox.
+- Le mode « plein soleil » (les écrans où l'on roule, en noir sur blanc) : abandonné le 25/12/2026, après l'avoir vu en
+  images, et pour toutes les versions. L'appli a deux thèmes, clair et sombre ; rien ne le remplace.
 - Strava : reprendre ses gestes (le tracé au doigt vient de là), jamais son identité (nom, orange, icônes, noms de
   fonctions).
 
@@ -853,7 +853,7 @@ Tests et fabrication
   13. iPhone, parité : cartes hors ligne, itinéraires, guidage, puis la communauté.
   Ensuite, les nouveautés, un jalon chacune : je te dirai lesquelles.
 - Fini veut dire : tests et lint au vert, avec la sortie des commandes ; captures de chaque écran touché (clair,
-  sombre, plein soleil, tablette) ; scénario d'émulateur à jour ; version d'essai installée sur mon téléphone, avec
+  sombre, tablette) ; scénario d'émulateur à jour ; version d'essai installée sur mon téléphone, avec
   la liste de ce que je dois essayer ; CLAUDE.md, docs/PARITE.md et docs/NOUVEAUTES.md à jour (et, s'il le faut, la
   politique de confidentialité, la fiche Google Play et les autorisations déclarées) ; envoyé, fabrication GitHub
   réussie.

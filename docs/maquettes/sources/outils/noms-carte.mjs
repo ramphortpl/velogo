@@ -3,7 +3,6 @@
 const COULEURS = {
   clair: { nom: '#06231B', second: '#51635B', contour: '#F6F9F7', eau: '#2F6F7D' },
   sombre: { nom: '#EEF8F3', second: '#9FB8AE', contour: '#0C1A15', eau: '#7FB4C0' },
-  soleil: { nom: '#000000', second: '#000000', contour: '#FFFFFF', eau: '#000000' },
 };
 const toile = document.createElement('canvas').getContext('2d');
 
@@ -102,8 +101,8 @@ export function poseNoms(carte, svg, s) {
       pris.push(b); restants -= 1;
       const texte = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       texte.setAttribute('text-anchor', 'middle'); texte.setAttribute('fill', g.couleur); texte.setAttribute('stroke', c.contour);
-      texte.setAttribute('stroke-width', s.theme === 'soleil' ? 4 : 3.2); texte.setAttribute('stroke-linejoin', 'round');
-      texte.style.cssText = `font: ${s.theme === 'soleil' ? 800 : g.gras} ${t}px Archivo; font-stretch: ${g.large ? 112.5 : 100}%; paint-order: stroke`;
+      texte.setAttribute('stroke-width', 3.2); texte.setAttribute('stroke-linejoin', 'round');
+      texte.style.cssText = `font: ${g.gras} ${t}px Archivo; font-stretch: ${g.large ? 112.5 : 100}%; paint-order: stroke`;
       mots.forEach((m, i) => { const e = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); e.setAttribute('x', b.x + l / 2); e.setAttribute('y', b.y + t * (0.93 + i * 1.12)); e.textContent = m; texte.append(e); });
       noeuds.push(texte); break;
     }
