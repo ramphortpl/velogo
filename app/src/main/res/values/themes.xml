@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="VeloGo" parent="android:Theme.Material.Light.NoActionBar" />
+
+    <!-- Le logo sur sa plaque claire, même en thème sombre. -->
+    <style name="VeloGo.Demarrage" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/plaque</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/demarrage</item>
+        <item name="postSplashScreenTheme">@style/VeloGo</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

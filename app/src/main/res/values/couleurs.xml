@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Seulement ce qu'Android dessine avant l'appli : l'écran de démarrage et l'icône. Le reste est dans theme/Couleurs.kt. -->
+<resources>
+    <color name="plaque">#F6FAF8</color>
+    <color name="icone_fond">#C4F7E4</color>
+</resources>

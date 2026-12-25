@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Provisoire, en attendant les deux images du logo (docs/logo) : la petite copie, réduite à 66 dp sur les 108 de la couche. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo"
+    android:inset="19.4%" />

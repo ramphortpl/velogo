@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android agrandit ce dessin à 288 dp et n'en montre qu'un rond de 192 : le logo, à 136 dp, y tient jusqu'aux coins. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/logo"
+    android:inset="26.4%" />
