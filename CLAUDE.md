@@ -3,8 +3,8 @@
 Appli Android de vélo pour la France, gratuite, en Kotlin et Jetpack Compose. L'iPhone viendra après la version 1.0.
 Je ne suis pas développeur : réponds en français simple, sans jargon, et dis-moi ce que je dois vérifier moi-même.
 
-**Où on en est : jalon 1 dessiné, à valider. Tous les écrans de la version 1.0 sont en images. Aucun code n'est écrit.
-Prochain : mon accord sur ces images, puis le jalon 2, le socle.** Mets cette ligne à jour à la fin de chaque jalon.
+**Où on en est : jalon 1 terminé, validé le 25/12/2026. Tous les écrans de la version 1.0 sont en images, le style est figé.
+Aucun code n'est écrit. Prochain : mon accord sur le plan du jalon 2, le socle.** Mets cette ligne à jour à la fin de chaque jalon.
 
 ## À lire
 

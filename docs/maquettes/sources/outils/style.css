@@ -71,7 +71,7 @@ svg { display: block; flex: none; }
 .icone { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; flex: none; }
 
 /* Le panneau sous une carte ; des lignes en colonnes ; le vélo, la préférence et le tracé ; heure par heure. */
-.sous-carte { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bloc); }
+.sous-carte { position: absolute; left: 0; right: 0; bottom: 0; background: var(--bloc); } .sous-carte .chiffre-panneau .unite { line-height: 0; } /* sinon « km » pousse le chiffre sous le profil */
 .rang { display: grid; align-items: center; }
 .selecteurs { padding: 8px 16px 0; display: grid; grid-template-columns: 1.15fr 1.1fr .75fr; column-gap: 8px; }
 .selecteurs > button { height: 52px; font: 700 15px/20px Archivo; } .selecteurs > button > * { display: block; } .selecteurs > button > :last-child { display: flex; align-items: center; white-space: nowrap; }
@@ -134,7 +134,7 @@ svg { display: block; flex: none; }
 .selle { background: var(--selle); color: var(--sur-selle); }
 .selle.repos { background: var(--repos); color: var(--sur-repos); --bande: var(--bande-repos); --sur-bande: var(--sur-bande-repos); }
 .haut-selle { position: absolute; left: 0; right: 0; top: 36px; height: 60px; padding: 0 2px 0 16px; display: flex; align-items: center; justify-content: space-between; font: 700 17px/22px Archivo; }
-.vitesse { font: 900 168px/168px Archivo; letter-spacing: -.05em; text-align: center; } .vitesse.guidee { font-size: 122px; line-height: 122px; }
+.vitesse { font: 900 168px/168px Archivo; letter-spacing: -.05em; text-align: center; } .vitesse.guidee { font-size: 122px; line-height: 122px; } .vitesse.inconnue { font-weight: 600; font-stretch: 112.5%; letter-spacing: .03em; }
 .bande { position: absolute; left: 0; right: 0; height: 104px; padding: 14px 20px 0; background: var(--bande); color: var(--sur-bande); display: grid; grid-template-columns: 1fr 1fr; }
 .bande .l { font: 600 15px/19px Archivo; } .bande .c { font: 800 46px/50px Archivo; font-stretch: 112.5%; letter-spacing: -.03em; } .bande .unite { font-size: 17px; font-weight: 700; }
 .tuiles { position: absolute; left: 20px; right: 12px; display: grid; grid-template-columns: 1.2fr 1.04fr 1fr; row-gap: 24px; }

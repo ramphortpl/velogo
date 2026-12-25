@@ -47,7 +47,7 @@ function composants(T) {
     ${bandeau('Un giratoire', manoeuvre('roundabout_right', '300', 'm', '2e sortie · Boulevard de la Moyenne Corniche', RESTANT))}
     ${bandeau('Rien avant longtemps', manoeuvre('straight', '3,2', 'km', 'Tout droit', RESTANT))}
     ${bandeau('Un fichier GPX, sans consigne de virage', manoeuvre('route', kmA(BOUCLE, BOUCLE.t.total - GUIDAGE.position), 'km', "Suis le tracé jusqu'à l'arrivée", '<span>13 min</span><span style="margin-left:auto">arrivée à 10:09</span>'))}
-    ${bandeau('Hors itinéraire', alerte('Hors itinéraire', 'Rejoins le tracé (à 60 m)', 'Je recalcule si tu continues'), 'alerte')}
+    ${bandeau('Hors itinéraire', alerte('Hors itinéraire', 'Rejoins le tracé (à 60 m)', 'Nouvel itinéraire si tu continues'), 'alerte')}
     ${bandeau('Le temps du calcul', alerte('Hors itinéraire', 'Rejoins le tracé (à 90 m)', "Calcul d'un nouvel itinéraire…"), 'alerte')}
     ${bandeau('Un itinéraire enregistré ou un fichier GPX', alerte('Hors itinéraire', 'Rejoins le tracé (à 90 m)', "Cet itinéraire n'est pas recalculé"), 'alerte')}</div>`);
   const enSelle = partie('En selle', `<div class="selle" style="position:relative;height:238px">${hautSelle({ style: 'top:4px' })}<div class="tuiles" style="top:78px">${tuile('Pente', '4,4', '%', 'monte')}${tuile('Pente', '−6,1', '%', 'descend')}${tuile('Pente', '1,2', '%')}${tuile('Moyenne', '21,9', 'km/h')}${tuile('Max', '49,0')}${tuile('Vent', '14', 'km/h')}</div></div>

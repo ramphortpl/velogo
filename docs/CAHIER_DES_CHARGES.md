@@ -307,7 +307,7 @@ sauf si tu proposes mieux.
 - Bandeau sous la barre du haut : flèche et distance de la prochaine manœuvre (arrondie à 10 m sous 95 m, à 50 m sous
   950 m, puis en kilomètres), nom de la rue (« À gauche · Rue de la Gare » ; au giratoire, « 2e sortie · … »), deux
   manœuvres enchaînées (« …, puis … »), distance et temps restants ; hors itinéraire : « Hors itinéraire »,
-  « Rejoins le tracé (à 60 m) », « Je recalcule si tu continues », « Calcul d'un nouvel itinéraire… » ; l'arrivée ;
+  « Rejoins le tracé (à 60 m) », « Nouvel itinéraire si tu continues », « Calcul d'un nouvel itinéraire… » ; l'arrivée ;
   la croix arrête le guidage (pas l'enregistrement).
 - Voix (désactivée par défaut ; synthèse vocale d'Android ; la musique baisse le temps de la phrase) : « Dans
   150 mètres, tourne à gauche, rue de la Gare » ; « D 81 » se dit « départementale 81 » ; « Tu t'écartes de

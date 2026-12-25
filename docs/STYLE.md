@@ -1,8 +1,9 @@
 # Style de VeloGo
 
-Le style a été retenu le 24/12/2026, sur les images 1 à 10. Les autres écrans, de 11 à 52, ont été dessinés au jalon 1 : ils
-sont **à valider**. Ensuite, ce document et les images de `docs/maquettes/` font foi pour l'apparence ; le
-[cahier des charges](CAHIER_DES_CHARGES.md) fait foi pour ce que fait l'appli.
+Le style a été retenu le 24/12/2026, sur les images 1 à 10. Les autres écrans, de 11 à 52, ont été dessinés au jalon 1 et validés
+le 25/12/2026 : le style est figé. Ce document et les images de `docs/maquettes/` font foi pour l'apparence ; le
+[cahier des charges](CAHIER_DES_CHARGES.md) fait foi pour ce que fait l'appli. Seuls les écrans 9, 11 et 12 peuvent encore changer,
+après un essai dehors, en plein jour (voir [PLAN.md](PLAN.md), « Reste à vérifier »).
 
 ## L'idée
 
@@ -132,7 +133,8 @@ essayés : l'accueil et les itinéraires de la tablette (43, 44).
   en plaine (30 m) garde une forme de 18 dp, une montée de 400 m en fait 64.
 - La trace est rose, bordée de blanc en clair et de `#0A1712` en sombre. Elle ne passe jamais sous le profil : le cadrage
   de la carte lui laisse 74 dp en bas.
-- Pour un itinéraire ou une sortie prévue, le même dessin en bleu.
+- Pour un itinéraire ou une sortie prévue, le même dessin en bleu. Sous lui, le chiffre du panneau garde 10 dp : rien n'en cache le
+  sommet (22, 49).
 - En selle, le profil déjà parcouru forme le haut du bandeau « Distance, Durée ».
 - Montagnes : les crêtes vues du lieu de rendez-vous, calculées sur le relief, en cinq bandes. La route rose court sur la
   plus proche. À essayer au jalon 11 ; repli prévu : le profil de l'itinéraire.
@@ -156,8 +158,8 @@ essayés : l'accueil et les itinéraires de la tablette (43, 44).
 
 - « Hors itinéraire » change trois choses à la fois : la couleur du bandeau, un triangle à la place du virage, un bord rayé. Il
   annonce un nouveau calcul, sauf pour un itinéraire enregistré ou un fichier GPX, jamais recalculés : il le dit alors (47).
-- GPS perdu (9) : la vitesse et la pente s'écrivent « – », et un bandeau prend la place de la météo, sous les cases :
-  « Recherche GPS : rien ne s'enregistre ».
+- GPS perdu (9) : la vitesse s'écrit « --,- », en traits plus fins et plus écartés que ses chiffres (600 élargi) ; la pente, « – ».
+  Un bandeau prend la place de la météo, sous les cases : « Recherche GPS : rien ne s'enregistre ».
 - La pastille du GPS a trois dessins : un rond plein quand tout va bien, un anneau quand la position est approximative, une
   croix quand rien ne s'enregistre. Ses huit cas sont sur la page des composants (47).
 - Une erreur s'écrit en toutes lettres, avec ce qu'on peut faire (planche 41).
@@ -231,7 +233,7 @@ Elles montrent l'appli avec la communauté (jalon 11). Pour la version 1.0, les 
 
 ## Écrans de la version 1.0
 
-Dessinés au jalon 1, à valider. Chaque écran porte un numéro : il suffit de le citer pour demander un changement. Un appui sur
+Dessinés au jalon 1, validés le 25/12/2026. Chaque écran porte un numéro : il suffit de le citer pour demander un changement. Un appui sur
 un aperçu l'agrandit ; les liens mènent aux images entières.
 
 ### Au lancement

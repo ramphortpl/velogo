@@ -11,13 +11,15 @@ export const tuile = (nom, valeur, unite = '', pente = '') => `<div class="${pen
 const bande = (haut, distance, duree) => `<div class="bande" style="top:${haut}px"><div><div class="l">Distance</div><div class="c">${distance}<span class="unite"> km</span></div></div><div><div class="l">Durée</div><div class="c tnum">${duree}</div></div></div>`;
 /** Les six cases, toujours à la même place, avec ou sans guidage. Une pente inconnue s'écrit « – ». */
 const tuiles = (t) => `<div class="tuiles" style="top:514px">${tuile('Pente', t.pente, t.pente === '–' ? '' : '%', sensPente(t.pente))}${tuile('Montée', t.montee, 'm')}${tuile('Altitude', t.altitude, 'm')}${tuile('Moyenne', t.moyenne, 'km/h')}${tuile('Max', t.max)}${tuile('Vent', '14', 'km/h')}</div>`;
+/** La vitesse, quand le GPS est perdu : des traits plus fins que les chiffres, sinon les deux tirets font un pavé. */
+const VITESSE_INCONNUE = '--,-';
 /** Au-delà de ±4 % (cahier, 3.3), la case se remplit : rose quand ça monte, foncé quand ça descend. */
 const sensPente = (p) => { const v = Number(p.replace(',', '.').replace('−', '-')); return v > 4 ? 'monte' : v < -4 ? 'descend' : ''; };
 
 function enSelle(T, { vitesse = EN_ROUTE.vitesse, pente = EN_ROUTE.pente, haut = hautSelle(), repos = false, reprendre = false, unite, alerte } = {}) {
   return `<div class="ecran selle ${repos ? 'repos' : ''}" style="width:${T.L}px;height:${T.H}px">
     ${titreCache('Sortie en cours')}${haut}
-    <div class="vitesse abs" style="left:0;right:8px;top:100px">${vitesse}</div>
+    <div class="vitesse ${vitesse === VITESSE_INCONNUE ? 'inconnue' : ''} abs" style="left:0;right:8px;top:100px">${vitesse}</div>
     ${unite ?? `<div class="abs" style="right:22px;top:254px;font:700 22px/28px Archivo">km/h</div>`}
     <div class="abs" style="left:0;top:296px;width:${T.L}px;height:92px">${bordProfil(grande, { l: T.L, h: 92, couleur: 'var(--selle-route)', fond: 'var(--bande)', trait: 5, a: EN_ROUTE.metres })}</div>
     ${bande(386, EN_ROUTE.km, EN_ROUTE.duree)}
@@ -80,7 +82,7 @@ function guidage(T, { enregistre = true } = {}) {
 }
 function hors(T) {
   return surCarte(T, { nom: 'hors', classe: 'guide alerte',
-    tete: `${hautSelle({ vers: 'chiffres', heure: '9:57' })}${alerte('Hors itinéraire', 'Rejoins le tracé (à 60 m)', 'Je recalcule si tu continues')}`,
+    tete: `${hautSelle({ vers: 'chiffres', heure: '9:57' })}${alerte('Hors itinéraire', 'Rejoins le tracé (à 60 m)', 'Nouvel itinéraire si tu continues')}`,
     bas: panneau({ vitesse: '19,8', distance: km(FAIT + 230), duree: '25:14', bord: bordSuivi(T, FAIT + 150) }) });
 }
 function arrivee(T) {
@@ -129,7 +131,7 @@ function notification(T) {
 }
 
 export const ROUTE = [
-  { n: 9, nom: 'gps-perdu', titre: 'En selle, GPS perdu', dessine: (T) => enSelle(T, { vitesse: '–', pente: '–', alerte: SANS_GPS }) },
+  { n: 9, nom: 'gps-perdu', titre: 'En selle, GPS perdu', dessine: (T) => enSelle(T, { vitesse: VITESSE_INCONNUE, pente: '–', alerte: SANS_GPS }) },
   { n: 11, nom: 'guidage', titre: 'Guidage', dessine: (T) => guidage(T) },
   { n: 11, nom: 'guidage-seul', titre: 'Guidage, sans enregistrer', dessine: (T) => guidage(T, { enregistre: false }) },
   { n: 12, nom: 'hors-itineraire', titre: 'Hors itinéraire', dessine: hors },

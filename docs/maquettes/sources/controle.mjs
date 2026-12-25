@@ -70,6 +70,9 @@ function releve({ mini }) {
       const horsCadre = q.left > R.right || q.top > R.bottom || q.bottom < R.top || q.right < R.left; const defile = e.closest('[data-defile]');
       if (defile) { const c = defile.getBoundingClientRect(); if (horsCadre || q.right > Math.min(c.right, R.right) || q.bottom > Math.min(c.bottom, R.bottom)) continue; }
       if (cache) defauts.push(`texte caché : « ${court(t)} » sous ${typeof cache === 'string' ? cache : 'un dessin'}`);
+      // Un gros chiffre dont un dessin, peint par-dessus, cache le sommet ou le pied : dans Archivo, à 0,18 et 0,88 fois sa taille.
+      else if (taille >= 24 && /^[\d\p{Lu}]/u.test(t) && !e.closest('[data-reduit]') && [0.19, 0.87].some((k) => [q.left + 0.3 * taille, cx].some((x) => {
+        const haut = document.elementFromPoint(x, q.top + k * taille); return haut && haut !== e && haut.tagName !== 'svg' && !e.contains(haut) && !haut.contains(e) && !haut.closest('.voile, .feuille, .fenetre'); }))) defauts.push(`texte rogné par un dessin : « ${court(t)} »`);
       let coupe = q.left < R.left - 1 || q.right > R.right + 1 || q.top < R.top - 1 || q.bottom > R.bottom + 1;
       for (let x = e; x && x !== racine.parentElement; x = x.parentElement) {
         const o = getComputedStyle(x); if (o.overflow === 'visible' && o.overflowX === 'visible') continue;

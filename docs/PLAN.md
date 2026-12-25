@@ -3,8 +3,8 @@
 Écrit le 24/12/2026. Le détail de ce que fait l'appli est dans [CAHIER_DES_CHARGES.md](CAHIER_DES_CHARGES.md) ; en cas de
 désaccord entre les deux, le cahier des charges l'emporte.
 
-**Où on en est : jalon 1 dessiné, à valider. Tous les écrans de la version 1.0 sont en images, dans [STYLE.md](STYLE.md).
-Aucun code n'est écrit. Prochain : l'accord sur ces images, puis le jalon 2, le socle.**
+**Où on en est : jalon 1 terminé, validé le 25/12/2026. Tous les écrans de la version 1.0 sont en images, dans
+[STYLE.md](STYLE.md). Aucun code n'est écrit. Prochain : le jalon 2, le socle, une fois son plan accepté.**
 
 ## Décisions prises
 
@@ -15,7 +15,7 @@ Aucun code n'est écrit. Prochain : l'accord sur ces images, puis le jalon 2, le
 | Téléphone de référence | Xiaomi Mi 9 Lite, sous Android 10, à la place du Galaxy A05s. L'émulateur, lui, est sous Android 15 |
 | Clé de signature | Créée par un assistant dans le terminal, rangée dans les secrets GitHub, avec une copie hors de GitHub |
 | Onglets | Accueil, Itinéraires, Rouler, Communauté, Moi ; quatre jusqu'au jalon 11, sans Communauté. Les réglages derrière la roue dentée de « Moi » |
-| Style | Retenu sur images : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
+| Style | Retenu sur images, figé le 25/12/2026 : rangé comme Strava, aux couleurs du logo. Voir [STYLE.md](STYLE.md) |
 | Thèmes | Clair et sombre, et pas d'autre. Le mode « plein soleil » est abandonné depuis le 25/12/2026, pour toutes les versions |
 | Communauté | Compte facultatif ; fil, sorties de groupe, classement à maillots. Au jalon 11, après la version 1.0 |
 | Pause automatique | Inchangée : reprise au-dessus de 6 km/h |
@@ -122,6 +122,8 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 
 ## Reste à vérifier
 
+- Mon essai dehors, en plein jour, reste à faire : ouvrir les images des écrans 9, 11 et 12 sur le téléphone, en plein écran. Je dirai
+  s'ils doivent changer, avant le jalon 3 pour le 9, avant le jalon 8 pour les 11 et 12.
 - Jalon 2 : les deux images du logo (cahier des charges, 4.7) manquent encore dans `docs/logo/`. Les maquettes n'en ont qu'une
   petite copie, de 288 points, un peu floue sur l'écran de démarrage (51) et l'affiche (28).
 - Jalon 9 : le texte de la page « Confidentialité » (39) est provisoire. Le vrai s'écrit avec `docs/CONFIDENTIALITE.md`.

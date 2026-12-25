@@ -215,7 +215,7 @@ dessiné au jalon 1.
 - [ ] **3.7.6** Bandeau : nom de la rue (« À gauche · Rue de la Gare » ; au giratoire, « 2e sortie · … ») · jalon 8 · preuve :
 - [ ] **3.7.7** Bandeau : deux manœuvres enchaînées (« …, puis … ») · jalon 8 · preuve :
 - [ ] **3.7.8** Bandeau : distance et temps restants, puis l'arrivée · jalon 8 · preuve :
-- [ ] **3.7.9** Bandeau hors itinéraire : « Hors itinéraire », « Rejoins le tracé (à 60 m) », « Je recalcule si tu continues », « Calcul d'un nouvel itinéraire… » · jalon 8 · preuve :
+- [ ] **3.7.9** Bandeau hors itinéraire : « Hors itinéraire », « Rejoins le tracé (à 60 m) », « Nouvel itinéraire si tu continues », « Calcul d'un nouvel itinéraire… » · jalon 8 · preuve :
 - [ ] **3.7.10** La croix du bandeau arrête le guidage, pas l'enregistrement · jalon 8 · preuve :
 - [ ] **3.7.11** Voix désactivée par défaut, avec la synthèse vocale d'Android · jalon 8 · preuve :
 - [ ] **3.7.12** La musique baisse le temps de la phrase, sans s'arrêter · jalon 8 · preuve :
@@ -473,7 +473,7 @@ agrandis (130 % en roulant, 200 % ailleurs ; ceux de la tablette, à 130 %, en r
 textes coupés ou superposés, boutons cachés ou hors de l'écran, et les 183 textes cités par la partie 3 du cahier des charges :
 163 sont sur un écran ; les 20 autres ont leur raison, écrite dans `docs/maquettes/sources/controle.mjs`.
 
-- [ ] **É0** Les écrans sont validés, le style est figé · jalon 1 · preuve :
+- [x] **É0** Les écrans sont validés, le style est figé · jalon 1 · preuve : « Je valide le jalon 1 », le 25/12/2026, avec trois corrections, faites le jour même : le 9 ; les 12 et 47 ; les 22 et 49
 - [x] **É9** En selle, GPS perdu · jalon 1 · preuve : `clair/9-gps-perdu.webp`, `sombre/9-gps-perdu.webp`
 - [x] **É11** Guidage, avec ou sans enregistrement · jalon 1 · preuve : `clair/11-guidage.webp`, `sombre/11-guidage.webp`, `clair/11-guidage-seul.webp`, `sombre/11-guidage-seul.webp`
 - [x] **É12** Hors itinéraire, avec une alerte qui ne tient pas à la seule couleur · jalon 1 · preuve : `clair/12-hors-itineraire.webp`, `sombre/12-hors-itineraire.webp`
