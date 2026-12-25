@@ -15,7 +15,7 @@ dessiné au jalon 1.
 
 - [ ] **1.1** Un jeton secret de Mapbox (« sk. ») collé par erreur est refusé par la fabrication, et signalé · jalon 4 · preuve :
 - [ ] **2.1** Batterie : la version github demande directement à Android de ne pas la mettre en veille ; la version play ouvre la fiche de l'appli, sans cette autorisation · jalon 3 · preuve :
-- [ ] **2.2** Pas de sauvegarde dans le cloud d'Android ; le transfert vers un autre appareil reste permis · jalon 2 · preuve :
+- [x] **2.2** Pas de sauvegarde dans le cloud d'Android ; le transfert vers un autre appareil reste permis · jalon 2 · preuve : test `rien ne part dans le cloud d'Android` ; téléphone simulé (Android 15), le 25/12/2026 : sauvegarde dans le cloud refusée (« Backup is not allowed »), transfert vers un autre appareil accepté. Sous Android 11 et avant, le Mi 9 Lite compris, Android coupe les deux ensemble : là, changer de téléphone passera par la sauvegarde en ZIP (3.16.8)
 
 ## 3.1 Organisation
 
@@ -404,7 +404,7 @@ Déjà comptés ailleurs : les mentions des cartes, cliquables (3.5.10), et le l
 - [ ] **3.19.3** Couleurs de fonction : vert vif pour agir et pour « Rouler » ; rose pour la trace, le profil, « Terminer » et la pente qui monte ; bleu #1565C0 pour l'itinéraire à suivre et la pluie ; ambre pour ce qui demande attention ; rouge pour les erreurs et la pointe nord · jalon 10 · preuve :
 - [ ] **3.19.4** Le jaune n'apparaît nulle part ailleurs que sur le maillot du premier · jalon 10 · preuve :
 - [ ] **3.19.5** Ni verre, ni dégradés, ni reflets, ni pilules partout, ni textes d'aide bavards · jalon 10 · preuve :
-- [ ] **3.19.6** Police Archivo (OFL) pour les textes et les chiffres, icônes Material Symbols (Apache 2.0) ; polices et icônes sous licence libre seulement · jalon 2 · preuve :
+- [x] **3.19.6** Police Archivo (OFL) pour les textes et les chiffres, icônes Material Symbols (Apache 2.0) ; polices et icônes sous licence libre seulement · jalon 2 · preuve : tests `les textes et les chiffres sont en Archivo, à la bonne graisse et à la bonne largeur` et `les licences de la police et des icônes sont dans l'appli` ; capture `docs/captures/clair/licences.png`
 - [ ] **3.19.7** Chiffres lisibles d'un coup d'œil au soleil, même sur un écran LCD peu lumineux · jalon 3 · preuve :
 - [ ] **3.19.8** Pendant la sortie, cibles bien plus grandes que 48 dp · jalon 3 · preuve :
 - [ ] **3.19.9** Partout ailleurs, cibles d'au moins 48 dp · jalon 10 · preuve :

@@ -50,11 +50,20 @@ Aucun code n'est écrit. Prochain : mon accord sur le plan du jalon 2, le socle.
 
 `noyau` (calculs) et `donnees` (base, réglages) sans rien d'Android, communs avec l'iPhone. `itineraire` et `carte` : une
 seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `play`. Détail dans `docs/PLAN.md`.
+À côté : `fabrique/` prépare les données des cartes et des itinéraires ; `outils/`, les icônes et la signature.
 
 ## Commandes
 
 ```bash
-python3 .claude/hooks/test_protege_telephone.py  # essai de la protection du téléphone
+# Tests et captures comparées, puis contrôle du code des deux versions
+./gradlew jvmTest :itineraire:test :app:verifyRoborazziGithubEssai
+./gradlew lintGithubRelease lintPlayRelease
+# Un écran change exprès : refaire les captures (docs/captures), puis les regarder
+./gradlew recordRoborazziGithubEssai
+# « VeloGo essai », dans app/build/outputs/apk/github/essai
+./gradlew assembleGithubEssai
+# Essais de la protection du téléphone et des outils
+python3 .claude/hooks/test_protege_telephone.py && python3 fabrique/test_decoupe_rd5.py && python3 outils/test_pages16ko.py
 # Téléphone simulé, Android 15, sans fenêtre (en arrière-plan) ; puis son arrêt
 ~/Android/Sdk/emulator/emulator -avd velogo_a15 -no-window -no-audio -no-snapshot -no-metrics -gpu swangle_indirect
 adb -s emulator-5554 emu kill
@@ -62,4 +71,4 @@ adb -s emulator-5554 emu kill
 node fabrique.mjs 11 12 && node apercus.mjs && node controle.mjs
 ```
 
-Le reste (fabrication, tests, captures) s'ajoute au jalon 2.
+À chaque envoi, GitHub refait tout cela, essaie la partie commune sur un iPhone simulé, puis signe : `.github/workflows/fabrication.yml`.

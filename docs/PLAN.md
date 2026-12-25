@@ -70,12 +70,12 @@ Pas de Hilt, l'outil d'assemblage habituel d'Android : il n'existe pas sur iPhon
 | MapLibre Native | 13.8.1, OpenGL ES | La 13.8.0 corrige encore six défauts propres à la variante Vulkan |
 | Mapbox Maps SDK | 11.37.1, variante ndk27 | Sortie le 15/12/2026, donc loin de la limite de douze mois |
 | OkHttp | 4.12.0 | Celle qu'embarque MapLibre 13.8.1 |
-| BRouter | 1.7.11 | La 1.7.10 sert de repli si les données publiées n'ont pas suivi |
+| BRouter | 1.7.10 | La 1.7.11 attend des données au numéro 11.3 ; celles de brouter.de portent encore le 11.2, celui de la 1.7.10. À revoir au jalon 5 |
 | Robolectric, Roborazzi | 4.18.1, 1.83.0 | Rendent chaque écran en image sans téléphone |
 | Planetiler, go-pmtiles, bundletool | 0.11.2, 1.31.2, 1.18.3 | Fabrique des cartes, contrôle de la version Google Play |
 
-Android visé : minSdk 26, targetSdk 37, compileSdk 37.1. L'accord entre toutes ces versions reste à prouver : c'est la
-première fabrication, au jalon 2, qui tranche.
+Android visé : minSdk 26, targetSdk 37, compileSdk 37.1. Toutes ces versions s'entendent : la fabrication l'a prouvé au jalon 2, sur
+l'ordinateur et sur GitHub, iPhone simulé compris. MapLibre, Mapbox et OkHttp n'y sont pas encore : ils arrivent au jalon 4.
 
 ## Outils de l'ordinateur
 
@@ -92,9 +92,10 @@ Installés au jalon 0, sur Ubuntu. En tout, environ 6,7 Go sur le disque.
 Au jalon 1, l'outil qui dessine les maquettes s'est ajouté dans `docs/maquettes/sources/`, et nulle part ailleurs : MapLibre
 GL JS 6.23.1 et Playwright 1.64.1. Rien de tout cela n'entre dans l'appli.
 
-À prendre le moment venu, dans les Releases de leur dépôt : `pmtiles` (jalon 2), Planetiler (jalon 5), bundletool (jalon 9).
-Au jalon 10, une image d'Android 8.0, le plus ancien accepté : 1 Go à télécharger. Gradle et les bibliothèques arrivent seuls
-à la première fabrication.
+Au jalon 2, `pmtiles` s'est ajouté dans `~/.local/bin`, pour découper les cartes. Gradle et les bibliothèques sont arrivés seuls.
+
+À prendre le moment venu, dans les Releases de leur dépôt : Planetiler (jalon 5), bundletool (jalon 9). Au jalon 10, une image
+d'Android 8.0, le plus ancien accepté : 1 Go à télécharger.
 
 ## Jalons
 
@@ -124,11 +125,9 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 
 - Mon essai dehors, en plein jour, reste à faire : ouvrir les images des écrans 9, 11 et 12 sur le téléphone, en plein écran. Je dirai
   s'ils doivent changer, avant le jalon 3 pour le 9, avant le jalon 8 pour les 11 et 12.
-- Jalon 2 : les deux images du logo (cahier des charges, 4.7) manquent encore dans `docs/logo/`. Les maquettes n'en ont qu'une
-  petite copie, de 288 points, un peu floue sur l'écran de démarrage (51) et l'affiche (28).
+- Les deux images du logo (cahier des charges, 4.7) manquent encore dans `docs/logo/`. Il n'y en a qu'une petite copie, de 288 points :
+  l'icône de l'appli est provisoire, et le logo un peu flou sur l'écran de démarrage (51) et l'affiche (28).
 - Jalon 9 : le texte de la page « Confidentialité » (39) est provisoire. Le vrai s'écrit avec `docs/CONFIDENTIALITE.md`.
-- Jalon 2 : l'Android Gradle Plugin 9.5 annonce la version 37 d'Android au maximum, et ce plan vise compileSdk 37.1.
-  L'ancienne appli était fabriquée ainsi : à confirmer à la première fabrication.
 - Jalon 2 : Xiaomi bloque l'installation par câble tant que « Installer via USB » est éteint, et l'allumer demanderait un
   compte Xiaomi, d'après des témoignages. L'autre voie : ouvrir l'APK depuis le téléphone.
 - Jalon 2 : par Gradle, la protection du téléphone refuse d'installer une autre version que l'essai, et demande l'accord pour
@@ -137,6 +136,6 @@ sont les deux parties les plus risquées, autant les éprouver d'abord.
 - Jalon 4 : le Mi 9 Lite a une boussole, et le cahier des charges s'en passe. À décider : l'appli s'en sert-elle à l'arrêt ?
 - Les registres de marques (INPI, EUIPO), avant Google Play.
 - Les conditions de Mapbox, d'Open-Meteo, de CyclOSM et de l'IGN, au jalon où chaque service entre.
-- Le numéro de table des données publiées par brouter.de, à la première fabrication des cartes.
+- Jalon 5 : le numéro des données publiées par brouter.de, 11.2 au 25/12/2026. S'il passe à 11.3, BRouter passe à la 1.7.11.
 - Avant la communauté : le projet de loi sur les réseaux sociaux, l'offre gratuite de Supabase, les règles de Google Play sur
   les contenus des utilisateurs (cahier des charges, 3.21).
