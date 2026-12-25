@@ -4,11 +4,12 @@
 Claude Code lance ce script avant chaque commande (voir .claude/settings.json).
 Code de sortie 2 : commande refusée, et le texte écrit sur stderr dit pourquoi à Claude.
 
-Ce qui passe : la version d'essai (fr.velogo.mobile.essai), les émulateurs nommés dans la commande
+Ce qui passe : ouvrir, arrêter et lire la version d'essai (fr.velogo.mobile.essai), les émulateurs nommés dans la commande
 (adb -s emulator-5554, adb -e, ANDROID_SERIAL=emulator-5554, --serial ou --device emulator-5554) et, pour l'ancienne appli et
 la vraie, ce qui ne fait que lire (dumpsys, pidof, logcat, pm list, pm path).
-Ce qui demande l'accord de la personne : toucher l'écran du téléphone (le script ne sait pas quelle appli est affichée) et y
-installer une appli, par adb, par l'outil android ou par Gradle (là, seulement la version d'essai : les autres sont refusées).
+Ce qui demande l'accord de la personne : toucher l'écran du téléphone (le script ne sait pas quelle appli est affichée), y
+installer une appli, par adb, par l'outil android ou par Gradle (là, seulement la version d'essai : les autres sont refusées),
+et retirer la version d'essai ou effacer ses données : elle contient de vraies sorties.
 Dans le doute, la commande est refusée. Limite : le script lit la commande, pas le contenu d'un fichier de script.
 Après une modification : python3 .claude/hooks/test_protege_telephone.py
 """
@@ -21,6 +22,9 @@ import sys
 ESSAI = re.compile(r'fr\.velogo\.mobile\.essai(\.test)?')
 VELOGO = re.compile(r'fr\.velogo\.(app|mobile)(?!\.essai|\w)')
 PERTE = re.compile(r'uninstall|clear-app-state|\b(pm|package)\b\W{0,6}clear\b', re.I)
+# Ce qui ferait perdre les sorties de la version d'essai (pas de son appli de test) : la retirer, la vider, effacer ses fichiers.
+ESSAI_SEULE = re.compile(r'fr\.velogo\.mobile\.essai(?!\.test|\w)')
+PERTE_ESSAI = re.compile(PERTE.pattern + r'|\breinstall\b|(?<!\S)(\S*/)?(rm|rmdir|unlink|mv)(?!\S)|(?<!\S)-delete\b', re.I)
 PAQUET = re.compile(r'[A-Za-z]\w*(\.[A-Za-z]\w*)+')
 ARCHIVE = re.compile(r'\.(apk|apks|aab|ipa|zip)$', re.I)
 SEPARATEUR = re.compile(r'[;|&()]+')  # shlex colle les suites : « ); » est un seul mot
@@ -40,9 +44,11 @@ LECTURES_PM = {'list', 'path', 'dump'}
 LECTURES_MCP = {'snapshot', 'screenshot'}
 GESTES = {'am', 'monkey', 'appops', 'deviceidle', 'settings', 'run-as', 'kill', 'pkill', 'killall', 'open', 'close'}
 INSTALLE = re.compile(r'[:\w-]*\binstall(?!Dist)', re.I)  # tâches Gradle : installGithubEssai, :app:install…
+DESINSTALLE = re.compile(r'uninstall|connected\w*(test|check|coverage)|deviceandroidtest|devicecheck', re.I)
 # Les commandes de l'outil android de Google qui agissent sur un appareil.
 ANDROID_APPAREIL = {'run', 'install', 'input', 'layout', 'screen', 'profiler', 'device'}
 TOUCHE = "elle ouvre, arrête ou modifie VeloGo (l'ancienne appli ou la vraie) sur le téléphone"
+VIDE_ESSAI = 'cette commande retire « VeloGo essai » de ton téléphone ou efface ses données : ses sorties seraient perdues'
 CONSEIL = ("Si c'est vraiment voulu, explique à la personne ce qui serait perdu et laisse-la lancer la commande "
            "elle-même. Pour la version d'essai, écris fr.velogo.mobile.essai en entier ; pour un émulateur, nomme-le "
            "(adb -s emulator-5554 …).")
@@ -229,10 +235,15 @@ def controle_velogo(m, commande, relais):
     return TOUCHE if (APPLI.search(texte) or ailleurs) and not lecture else None
 
 
-def question(m):
-    """Ce que la personne accepte elle-même, à chaque fois : un appui sur son écran, une appli installée."""
+def question(m, commande):
+    """Ce que la personne accepte elle-même, à chaque fois : un appui sur son écran, une appli installée, l'essai vidé."""
     noms, texte = [outil(mot) for mot in m], ' '.join(m)
     appui = re.search(r'(?<!\S)(/system/bin/)?(input|sendevent)(?!\S)', texte)
+    # Le verbe peut se cacher dans une variable (adb $V …) : il est alors ailleurs dans la commande.
+    if OUTILS_APPLI & set(noms) and ESSAI_SEULE.search(texte) and PERTE_ESSAI.search(commande if '$' in texte else texte):
+        return VIDE_ESSAI
+    if {'gradlew', 'gradle'} & set(noms) and any(DESINSTALLE.search(mot) for mot in m):
+        return VIDE_ESSAI
     if premier(m) in ('input', 'sendevent') or ('adb' in noms and appui and 'dumpsys' not in m):
         return "cette commande touche l'écran de ton téléphone : regarde d'abord quelle appli est affichée"
     if 'monkey' in noms and not re.search(r'LAUNCHER 1\b|^[^<>]* 1$', texte):  # « 1 » ouvre l'appli, sans plus
@@ -251,10 +262,9 @@ def controle_gradle(m):
     for tache in m[1:]:
         if INSTALLE.match(tache) and 'essai' not in tache.lower():
             return "cette tâche Gradle installe sur le téléphone branché une autre version que l'essai"
-        if re.search(r'uninstall|connected\w*(test|check|coverage)|deviceandroidtest|devicecheck', tache, re.I):
-            if 'essai' not in tache.lower():
-                return ("cette tâche Gradle désinstalle l'appli du téléphone branché, parfois seulement à la fin des "
-                        "tests ; choisis la variante d'essai")
+        if DESINSTALLE.search(tache) and 'essai' not in tache.lower():
+            return ("cette tâche Gradle désinstalle l'appli du téléphone branché, parfois seulement à la fin des "
+                    "tests ; choisis la variante d'essai")
     return None
 
 
@@ -294,30 +304,31 @@ def verdict(commande):
             if VELOGO.search(texte) and PERTE.search(texte):  # filet : VeloGo et un verbe de perte, quelle que soit l'écriture
                 return 'elle vise VeloGo et pourrait la désinstaller ou effacer ses données', None
             if m is not entier:
-                a_demander = a_demander or question(m)
+                a_demander = a_demander or question(m, commande)
     return None, a_demander
 
 
-def refus_mcp(nom, entree):
-    """Même contrôle quand agent-device est branché comme serveur MCP."""
+def verdict_mcp(nom, entree):
+    """Même contrôle, et mêmes réponses, quand agent-device est branché comme serveur MCP."""
     verbe = nom.rsplit('__', 1)[-1].replace('_', '-')
     texte = json.dumps(entree, ensure_ascii=False)
     valeurs = re.findall(r'"([^"]*)"', texte)
     if any(v.startswith('emulator-') for v in valeurs):
-        return None
+        return None, None
     if verbe in ('uninstall', 'reinstall') or 'clear-app-state' in texte or verbe == 'clear-app-state':
         if not cibles_permises(valeurs):
-            return "elle retire une appli du téléphone ou efface ses données (par agent-device)"
+            return "elle retire une appli du téléphone ou efface ses données (par agent-device)", None
+        return None, VIDE_ESSAI if ESSAI_SEULE.search(texte) else None
     if APPLI.search(texte) and verbe not in LECTURES_MCP:
-        return TOUCHE + ' (par agent-device)'
-    return None
+        return TOUCHE + ' (par agent-device)', None
+    return None, None
 
 
 def main():
     try:
         demande = json.load(sys.stdin)
         nom, entree = demande.get('tool_name', ''), demande.get('tool_input') or {}
-        raison, a_demander = (refus_mcp(nom, entree), None) if nom.startswith('mcp__') else verdict(entree.get('command', ''))
+        raison, a_demander = verdict_mcp(nom, entree) if nom.startswith('mcp__') else verdict(entree.get('command', ''))
     except Exception as erreur:  # un contrôle en panne ne doit rien laisser passer
         raison, a_demander = f'le contrôle est en panne ({erreur})', None
     if raison:
