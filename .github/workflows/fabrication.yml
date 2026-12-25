@@ -1,0 +1,138 @@
+# Fabrique et contrôle VeloGo à chaque envoi sur GitHub. Rien n'est publié.
+# Ne renomme jamais ce fichier : le numéro de chaque version est celui de la fabrication, et GitHub le compte par fichier.
+#
+# Dans le message du dernier commit envoyé : « [skip ci] » ne lance rien (GitHub s'en charge) ; « [sans publication] » lance tout
+# sans rien publier.
+name: Fabrication
+
+on:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  controles:
+    name: Tests et contrôles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Reprend les téléchargements de la dernière fois
+        id: telechargements
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: linux-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties', '**/robolectric.properties') }}
+          restore-keys: linux-
+
+      - name: Protection du téléphone et outils
+        run: |
+          python3 .claude/hooks/test_protege_telephone.py
+          python3 fabrique/test_decoupe_rd5.py
+          python3 outils/test_pages16ko.py
+          shellcheck fabrique/*.sh outils/*.sh
+
+      # Le premier appel à Gradle télécharge presque tout. Un dépôt de bibliothèques peut ne pas répondre : trois tentatives.
+      - name: Fabrique l'appli, dans ses deux versions
+        run: |
+          fabrique() { ./gradlew --console=plain :app:assembleGithubRelease :app:bundlePlayRelease "$@"; }
+          fabrique || { sleep 20; fabrique; } || { sleep 60; fabrique --stacktrace; }
+      - name: Tests et captures d'écran
+        run: ./gradlew --console=plain jvmTest :itineraire:test :app:verifyRoborazziGithubEssai
+      - name: Contrôle du code (lint), pour les deux versions
+        run: ./gradlew --console=plain :app:lintGithubRelease :app:lintPlayRelease
+
+      - name: Garde les téléchargements pour la prochaine fois
+        if: steps.telechargements.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.m2/repository
+          key: ${{ steps.telechargements.outputs.cache-primary-key }}
+
+      - name: En cas d'échec, garde les rapports et les captures qui diffèrent
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapports
+          path: |
+            **/build/reports
+            **/build/outputs/roborazzi
+          retention-days: 7
+      - name: Passe l'appli à la machine qui signe
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: appli-sans-signature
+          path: |
+            app/build/outputs/**/*.apk
+            app/build/outputs/**/*.aab
+          if-no-files-found: error
+          retention-days: 1
+
+  iphone:
+    name: Partie commune, sur un iPhone simulé
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ~/.konan
+          key: mac-${{ hashFiles('gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties') }}
+          restore-keys: mac-
+      - name: Tests
+        run: |
+          essaie() { ./gradlew --console=plain :noyau:iosSimulatorArm64Test :donnees:iosSimulatorArm64Test "$@"; }
+          essaie || { sleep 20; essaie; } || { sleep 60; essaie --stacktrace; }
+
+  # Seule machine à recevoir la clé et son mot de passe : elle n'a ni Gradle, ni bibliothèque téléchargée, ni mémoire à écrire.
+  signature:
+    name: Signature
+    needs: [controles, iphone]
+    if: vars.VELOGO_EMPREINTE != '' # à retirer dès que la clé existe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: appli-sans-signature
+          path: appli
+      - name: Range les deux fichiers ensemble
+        run: |
+          mkdir signes
+          find appli -type f -exec mv -t signes {} +
+      - name: Signe, et vérifie la signature
+        env:
+          CLE: ${{ secrets.VELOGO_KEYSTORE }}
+          MOT_DE_PASSE: ${{ secrets.VELOGO_KEYSTORE_PASSWORD }}
+        run: outils/signe.sh signes
+      - name: Pages de 16 Ko
+        run: python3 outils/pages16ko.py signes/*.apk signes/*.aab
+      - name: Publier ?
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          case "$MESSAGE" in
+            *'[sans publication]'*) echo "Non : « [sans publication] » est écrit dans le message." ;;
+            *) echo "Non : la publication s'ajoutera au jalon 10, après « publie »." ;;
+          esac
+          echo "Les fichiers signés disparaissent avec cette machine."
