@@ -62,11 +62,11 @@ private fun Essai(titre: String, dessous: String, resultat: Resultat) {
             Resultat.EnAttente -> Unit
             Resultat.EnCours -> Text("Calcul…", Modifier.padding(top = 8.dp), couleurs.texte2, style = Lettres.texteMoyen)
             is Resultat.Trajet -> {
-                Chiffre(uneDecimale(resultat.metres / 1000.0), "km", Lettres.chiffreCarte, tailleUnite = 17, Modifier.padding(top = 4.dp))
+                Chiffre(uneDecimale(resultat.metres / 1000.0), "km", Lettres.chiffreCarte, Modifier.padding(top = 4.dp))
                 Text("Calculé en ${uneDecimale(resultat.duree.toDouble(DurationUnit.SECONDS))}\u00A0s", style = Lettres.nom)
             }
             is Resultat.Rues -> {
-                Chiffre(resultat.nombre.toString(), "rues", Lettres.chiffreCarte, tailleUnite = 17, Modifier.padding(top = 4.dp))
+                Chiffre(resultat.nombre.toString(), "rues", Lettres.chiffreCarte, Modifier.padding(top = 4.dp))
                 resultat.trouvees.forEach { (nom, trouvee) ->
                     Row(Modifier.padding(top = 4.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) {
                         Icone(

@@ -52,18 +52,18 @@ fun Choix(options: List<String>, choisie: String, onChoix: (String) -> Unit, mod
 
     @Composable
     fun option(nom: String, modifier: Modifier) {
-        val oui = nom == choisie
+        val allumee = nom == choisie
         Box(
             modifier.heightIn(min = 48.dp)
-                .background(if (oui) couleurs.fonce else couleurs.bloc)
-                .selectable(oui, role = Role.RadioButton) { onChoix(nom) }
+                .background(if (allumee) couleurs.fonce else couleurs.bloc)
+                .selectable(allumee, role = Role.RadioButton) { onChoix(nom) }
                 .padding(horizontal = 4.dp),
             Alignment.Center,
         ) {
             Text(
                 nom,
-                color = if (oui) couleurs.surFonce else couleurs.texte,
-                style = if (oui) Lettres.gras else Lettres.semi,
+                color = if (allumee) couleurs.surFonce else couleurs.texte,
+                style = if (allumee) Lettres.gras else Lettres.semi,
                 textAlign = TextAlign.Center,
             )
         }
@@ -119,10 +119,7 @@ fun Champ(etiquette: String, saisie: TextFieldState, modifier: Modifier = Modifi
     Column(modifier) {
         BasicTextField(
             saisie,
-            Modifier.fillMaxWidth().semantics {
-                contentDescription = etiquette
-                if (erreur != null) error(erreur)
-            },
+            Modifier.fillMaxWidth().semantics { if (erreur != null) error(erreur) },
             textStyle = Lettres.valeur.copy(color = couleurs.texte),
             lineLimits = TextFieldLineLimits.SingleLine,
             interactionSource = interactions,

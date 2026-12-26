@@ -48,8 +48,8 @@ jobs:
           fabrique || { sleep 20; fabrique; } || { sleep 60; fabrique --stacktrace; }
       - name: Tests et captures d'écran
         run: ./gradlew --console=plain jvmTest :itineraire:test :app:verifyRoborazziGithubEssai
-      - name: Contrôle du code (lint), pour les deux versions
-        run: ./gradlew --console=plain :app:lintGithubRelease :app:lintPlayRelease
+      - name: Contrôle du code (lint), pour les deux versions et l'essai
+        run: ./gradlew --console=plain :app:lintGithubRelease :app:lintPlayRelease :app:lintGithubEssai
 
       - name: Garde les téléchargements pour la prochaine fois
         if: steps.telechargements.outputs.cache-hit != 'true'
@@ -102,6 +102,7 @@ jobs:
         run: |
           essaie() { ./gradlew --console=plain :noyau:iosSimulatorArm64Test :donnees:iosSimulatorArm64Test "$@"; }
           essaie || { sleep 20; essaie; } || { sleep 60; essaie --stacktrace; }
+          grep -ho '<testsuite name="[^"]*" tests="[0-9]*"' */build/test-results/iosSimulatorArm64Test/*.xml # combien, pour de vrai
 
   # Seule machine à recevoir la clé et son mot de passe : elle n'a ni Gradle, ni bibliothèque téléchargée, ni mémoire à écrire.
   signature:

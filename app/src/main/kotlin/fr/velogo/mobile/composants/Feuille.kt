@@ -9,8 +9,10 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.SheetValue
@@ -27,7 +29,10 @@ import fr.velogo.mobile.theme.Lettres
 import fr.velogo.mobile.theme.VeloGo
 import kotlinx.coroutines.launch
 
-/** Un menu ou un choix, qui monte du bas. [contenu] reçoit de quoi la refermer en douceur, une fois le choix fait. */
+/**
+ * Un menu ou un choix, qui monte du bas, et qui défile s'il est plus haut que l'écran. [contenu] reçoit de quoi la refermer en
+ * douceur, une fois le choix fait.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun Feuille(onFermee: () -> Unit, contenu: @Composable (ferme: () -> Unit) -> Unit) {
@@ -42,7 +47,9 @@ fun Feuille(onFermee: () -> Unit, contenu: @Composable (ferme: () -> Unit) -> Un
         scrimColor = VeloGo.couleurs.voile,
         dragHandle = { Poignee() },
     ) {
-        contenu { portee.launch { etat.hide() }.invokeOnCompletion { onFermee() } }
+        Column(Modifier.verticalScroll(rememberScrollState())) {
+            contenu { portee.launch { etat.hide() }.invokeOnCompletion { onFermee() } }
+        }
     }
 }
 

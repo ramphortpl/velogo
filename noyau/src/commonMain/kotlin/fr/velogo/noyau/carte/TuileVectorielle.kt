@@ -10,13 +10,17 @@ import okio.Buffer
  */
 class TuileVectorielle(private val octets: ByteArray) {
 
-    /** Les attributs de chaque objet de cette couche. Les valeurs sont des textes, des nombres ou des booléens. */
-    fun objets(couche: String): List<Map<String, Any>> {
-        var objets = emptyList<Map<String, Any>>()
+    /**
+     * Les attributs de chaque objet de cette couche. Les valeurs sont des textes, des nombres ou des booléens.
+     *
+     * @throws CarteIllisible si la tuile est abîmée
+     */
+    fun objets(couche: String): List<Map<String, Any>> = lecture {
+        val objets = mutableListOf<Map<String, Any>>()
         Buffer().write(octets).champs { numero, valeur ->
-            if (numero == 3) objets = objets + attributs(valeur as Buffer, couche)
+            if (numero == 3) objets += attributs(valeur as Buffer, couche)
         }
-        return objets
+        objets
     }
 
     private fun attributs(couche: Buffer, voulue: String): List<Map<String, Any>> {

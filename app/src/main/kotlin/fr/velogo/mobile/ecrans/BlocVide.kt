@@ -17,9 +17,9 @@ import fr.velogo.mobile.composants.RouteVide
 import fr.velogo.mobile.theme.Lettres
 import fr.velogo.mobile.theme.VeloGo
 
-/** Ce qu'on voit à la place d'une liste encore vide : une route en pointillé, et le bouton qui permet de commencer, s'il existe. */
+/** Ce qu'on voit à la place d'une liste encore vide : une route en pointillé, et [bouton], s'il existe, pour commencer. */
 @Composable
-fun BlocVide(titre: String, texte: String? = null, bouton: String? = null, onBouton: () -> Unit = {}) {
+fun BlocVide(titre: String, texte: String? = null, bouton: Pair<String, () -> Unit>? = null) {
     Bloc(Modifier.padding(top = 26.dp, bottom = 30.dp)) {
         RouteVide()
         Column(Modifier.fillMaxWidth().padding(32.dp, 20.dp, 32.dp, 0.dp), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -27,7 +27,7 @@ fun BlocVide(titre: String, texte: String? = null, bouton: String? = null, onBou
             if (texte != null) {
                 Text(texte, Modifier.padding(top = 6.dp), VeloGo.couleurs.texte2, style = Lettres.texteFeuille, textAlign = TextAlign.Center)
             }
-            if (bouton != null) BoutonPrincipal(bouton, onBouton, Modifier.fillMaxWidth().padding(top = 20.dp))
+            if (bouton != null) BoutonPrincipal(bouton.first, bouton.second, Modifier.fillMaxWidth().padding(top = 20.dp))
         }
     }
 }

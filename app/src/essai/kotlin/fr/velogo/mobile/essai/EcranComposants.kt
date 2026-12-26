@@ -61,7 +61,7 @@ import fr.velogo.mobile.theme.VeloGo
 @Composable
 fun EcranComposants(onRetour: () -> Unit) {
     Page("Composants", onRetour) {
-        Partie("Couleurs") { Nuances() }
+        Partie("Couleurs", premiere = true) { Nuances() }
         Partie("Lettres") { Alphabet() }
         Partie("Boutons") { Boutons() }
         Partie("Choisir et écrire") { Champs() }
@@ -74,8 +74,8 @@ fun EcranComposants(onRetour: () -> Unit) {
 }
 
 @Composable
-private fun Partie(titre: String, marge: Boolean = true, contenu: @Composable ColumnScope.() -> Unit) {
-    if (titre != "Couleurs") EntreBlocs()
+private fun Partie(titre: String, premiere: Boolean = false, marge: Boolean = true, contenu: @Composable ColumnScope.() -> Unit) {
+    if (!premiere) EntreBlocs()
     Bloc {
         TitreDePartie(titre)
         Column(if (marge) Modifier.padding(16.dp, 0.dp, 16.dp, 18.dp) else Modifier, Arrangement.spacedBy(if (marge) 10.dp else 0.dp), content = contenu)
@@ -132,15 +132,15 @@ private fun Alphabet() {
     @Composable
     fun lettres(usage: String, exemple: String, style: TextStyle) = lettres(usage) { Text(exemple, style = style) }
 
-    lettres("Chiffre d'un écran, 64") { Chiffre("80,6", "km", Lettres.chiffreEcran, tailleUnite = 20) }
-    lettres("Chiffre d'un panneau, 50") { Chiffre("12,7", "km", Lettres.chiffrePanneau, tailleUnite = 18) }
-    lettres("Distance d'une sortie, 42") { Chiffre("26,2", "km", Lettres.chiffreCarte, tailleUnite = 17) }
+    lettres("Chiffre d'un écran, 64") { Chiffre("80,6", "km", Lettres.chiffreEcran) }
+    lettres("Chiffre d'un panneau, 50") { Chiffre("12,7", "km", Lettres.chiffrePanneau) }
+    lettres("Distance d'une sortie, 42") { Chiffre("26,2", "km", Lettres.chiffreCarte) }
     lettres("Titre d'un onglet, 28 élargi", "Itinéraires", Lettres.titre)
     lettres("Titre d'une sortie, 27", "Sortie du matin", Lettres.titreSortie)
     lettres("Titre d'une page, à côté du retour, 24 élargi", "Mes itinéraires", Lettres.titreRetour)
     lettres("Titre de partie, 21", "Profil", Lettres.titre2)
     lettres("Chiffre du détail, 23", "1:12:01", Lettres.chiffreDetail)
-    lettres("Chiffre secondaire, 19", "468 m", Lettres.chiffre)
+    lettres("Chiffre secondaire, 19", "468\u00A0m", Lettres.chiffre)
     lettres("Nom, 16", "Provence-Alpes-Côte d'Azur", Lettres.nom)
     lettres("Texte, 15 et 16", "Le GPS cherche ses satellites.", Lettres.texte)
     lettres("Légende, 14", "Hier à 9:12", Lettres.legende.copy(color = VeloGo.couleurs.texte2))
@@ -159,7 +159,7 @@ private fun Boutons() {
         Lien("Actualiser la liste", {})
     }
     BoutonPrincipal("Démarrer le guidage", {}, large, actif = false)
-    Text("Éteint : l'écran dit ce qui manque, ici « Calcul de l'itinéraire… »", color = VeloGo.couleurs.texte2, style = Lettres.legende)
+    Text("Éteint : l'écran dit ce qui manque, ici «\u00A0Calcul de l'itinéraire…\u00A0»", color = VeloGo.couleurs.texte2, style = Lettres.legende)
 }
 
 @Composable
@@ -167,7 +167,7 @@ private fun Champs() {
     var allure by rememberSaveable { mutableStateOf("Normale") }
     var gauche by rememberSaveable { mutableStateOf(true) }
     var droite by rememberSaveable { mutableStateOf(false) }
-    val titre = rememberTextFieldState("Dimanche 9 h")
+    val titre = rememberTextFieldState("Dimanche 9\u00A0h")
     val nom = rememberTextFieldState()
     Choix(listOf("Tranquille", "Normale", "Sportive"), allure, { allure = it })
     Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -185,7 +185,7 @@ private val VELOS = listOf("Vélo de route", "VTC · Gravel", "VTT")
 private fun UneFeuille() {
     var velo by rememberSaveable { mutableStateOf(VELOS[1]) }
     var ouverte by rememberSaveable { mutableStateOf(false) }
-    BoutonSecond("Vélo : $velo", { ouverte = true }, Modifier.fillMaxWidth())
+    BoutonSecond(velo, { ouverte = true }, Modifier.fillMaxWidth())
     if (ouverte) {
         Feuille(onFermee = { ouverte = false }) { ferme ->
             TitreDeFeuille("Vélo")
@@ -202,11 +202,11 @@ private fun UneFeuille() {
 @Composable
 private fun Messages() {
     var ouverte by rememberSaveable { mutableStateOf(false) }
-    MessageBref("Tracé effacé.", action = "Annuler")
+    MessageBref("Tracé effacé.", action = "Annuler" to {})
     BoutonSecond("Ouvrir une fenêtre", { ouverte = true }, Modifier.fillMaxWidth())
     if (ouverte) {
         Fenetre(
-            "Supprimer ce segment ?",
+            "Supprimer ce segment\u00A0?",
             "Tes sorties ne sont pas touchées.",
             refuser = "Garder",
             accepter = "Supprimer",
@@ -217,10 +217,11 @@ private fun Messages() {
     }
 }
 
+/** L'image 47 en montre d'autres, qui viennent avec leur écran : téléchargement au jalon 5, sortie, segment et record au jalon 6. */
 @Composable
 private fun Lignes() {
     Filet()
-    Ligne("Provence-Alpes-Côte d'Azur", dessous = "742 Mo")
+    Ligne("Provence-Alpes-Côte d'Azur", dessous = "742\u00A0Mo")
     Filet()
     Ligne("Mes sorties", icone = R.drawable.ic_history, valeur = "214", onClick = {})
 }

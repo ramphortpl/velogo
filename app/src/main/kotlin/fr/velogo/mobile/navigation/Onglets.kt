@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.DividerDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.VerticalDivider
 import androidx.compose.runtime.Composable
@@ -55,6 +56,11 @@ enum class Onglet(val page: NavKey, val nom: String, @DrawableRes val icone: Int
     MOI(Moi, "Moi", R.drawable.ic_account_circle, R.drawable.ic_account_circle_plein),
 }
 
+private val CASE_DU_BAS = 64.dp
+
+/** Ce que prend la barre du bas, avec son filet, au-dessus de la barre de gestes du téléphone. */
+val HAUTEUR_DE_LA_BARRE = CASE_DU_BAS + DividerDefaults.Thickness
+
 /** En bas, sur un téléphone. */
 @Composable
 fun BarreDOnglets(ouvert: Onglet, onOnglet: (Onglet) -> Unit) {
@@ -63,7 +69,7 @@ fun BarreDOnglets(ouvert: Onglet, onOnglet: (Onglet) -> Unit) {
         NomsBornes {
             Row(Modifier.fillMaxWidth().selectableGroup()) {
                 for (onglet in Onglet.entries) {
-                    CaseDOnglet(onglet, onglet == ouvert, 64.dp, 27.dp, Lettres.onglet, enBas = true, { onOnglet(onglet) }, Modifier.weight(1f))
+                    CaseDOnglet(onglet, onglet == ouvert, CASE_DU_BAS, 27.dp, Lettres.onglet, enBas = true, { onOnglet(onglet) }, Modifier.weight(1f))
                 }
             }
         }

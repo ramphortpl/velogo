@@ -75,8 +75,8 @@ fun Collines(modifier: Modifier = Modifier) {
         fun colline(couleur: Color, pied: Float, creux: Float, decalage: Float) {
             val crete = Path().apply {
                 moveTo(0f, size.height)
-                for (rang in 0..PAS) {
-                    val part = rang.toFloat() / PAS
+                for (rang in 0..TRAITS_DE_CRETE) {
+                    val part = rang.toFloat() / TRAITS_DE_CRETE
                     val hauteur = pied + creux + creux * sin(part * 2 * PI + decalage).toFloat()
                     lineTo(part * size.width, size.height - hauteur.dp.toPx())
                 }
@@ -92,4 +92,5 @@ fun Collines(modifier: Modifier = Modifier) {
     }
 }
 
-private const val PAS = 40
+/** La crête d'une colline est une courbe faite de petits traits droits. */
+private const val TRAITS_DE_CRETE = 40

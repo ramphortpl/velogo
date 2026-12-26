@@ -118,8 +118,8 @@ Chaque jalon commence en mode plan et finit par des preuves : tests, captures, e
 | 12. iPhone, premiers pas | « VeloGo essai » sur l'iPhone : GPS, carte, sortie | Avec un compte Apple gratuit, l'appli ne s'ouvre plus au bout de 7 jours |
 | 13. iPhone, parité | Cartes hors ligne, itinéraires, guidage, communauté | L'App Store coûte 99 $ par an |
 
-Le jalon 2 contient deux essais techniques sans écran : calculer un itinéraire à Corte et lire une carte hors ligne. Ce
-sont les deux parties les plus risquées, autant les éprouver d'abord.
+Le jalon 2 contient deux essais techniques : calculer un itinéraire à Corte et lire une carte hors ligne. Ce sont les deux
+parties les plus risquées, autant les éprouver d'abord. Leur page n'existe que dans « VeloGo essai », et disparaît au jalon 7.
 
 ## Reste à vérifier
 

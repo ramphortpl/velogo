@@ -51,14 +51,15 @@ class CarteHorsLigneTest {
         }
     }
 
+    /** Une petite carte inventée, sans compression : deux sommaires de deux tuiles, dont une répétée trois fois. */
+    private fun surDeuxNiveaux() = carteInventee(
+        listOf(Entree(Tuile(2, 0, 0), "a"), Entree(Tuile(2, 1, 0), "bb")),
+        listOf(Entree(Tuile(2, 1, 1), "ccc", repetitions = 3), Entree(Tuile(2, 3, 3), "d")),
+    )
+
     @Test
     fun une_grande_carte_range_ses_tuiles_sur_deux_niveaux() {
-        // Une petite carte inventée, sans compression : deux sommaires de deux tuiles, dont une répétée trois fois.
-        val carte = carteInventee(
-            listOf(Entree(Tuile(2, 0, 0), "a"), Entree(Tuile(2, 1, 0), "bb")),
-            listOf(Entree(Tuile(2, 1, 1), "ccc", repetitions = 3), Entree(Tuile(2, 3, 3), "d")),
-        )
-        carte.use { fichier ->
+        surDeuxNiveaux().use { fichier ->
             val lue = CarteHorsLigne(fichier)
             fun texte(x: Int, y: Int) = lue.tuile(Tuile(2, x, y))?.decodeToString()
             assertEquals("a", texte(0, 0))
@@ -67,6 +68,46 @@ class CarteHorsLigneTest {
             assertEquals(listOf("ccc", "ccc", "ccc", null), listOf(texte(1, 1), texte(0, 1), texte(0, 2), texte(0, 3)))
             assertEquals("d", texte(3, 3))
         }
+    }
+
+    @Test
+    fun une_carte_coupee_ou_abimee_est_refusee_sans_autre_erreur() {
+        val saine = surDeuxNiveaux().octets
+        val coupees = saine.indices.map { saine.copyOf(it) }
+        val abimees = saine.indices.flatMap { rang ->
+            listOf(0x00, 0x7F, 0x80, 0xFF).map { octet -> saine.copyOf().also { it[rang] = octet.toByte() } }
+        }
+        for (octets in coupees + abimees) {
+            try {
+                val carte = CarteHorsLigne(FichierEnMemoire(octets))
+                for (x in 0..3) for (y in 0..3) carte.tuile(Tuile(2, x, y))
+            } catch (_: CarteIllisible) {
+                // La seule erreur permise.
+            }
+        }
+        assertFailsWith<CarteIllisible> { CarteHorsLigne(FichierEnMemoire(coupees.last())).tuile(Tuile(2, 3, 3)) }
+    }
+
+    @Test
+    fun un_sommaire_qui_renvoie_a_lui_meme_est_refuse() {
+        // Sans répétition, une ligne désigne un autre sommaire. Celui-ci, de cinq octets, est à l'adresse 0 : c'est le même.
+        carteInventee(listOf(Entree(Tuile(2, 0, 0), "12345", repetitions = 0))).use { fichier ->
+            assertFailsWith<CarteIllisible> { CarteHorsLigne(fichier).tuile(Tuile(2, 0, 0)) }
+        }
+    }
+
+    @Test
+    fun une_tuile_abimee_est_refusee_sans_autre_erreur() = carteDeCorte { carte ->
+        val saine = checkNotNull(carte.tuile(Tuile.de(gare, 15)))
+        val refusees = (saine.indices step saine.size / 300).count { rang ->
+            try {
+                TuileVectorielle(saine.copyOf().also { it[rang] = (it[rang].toInt() xor 0xFF).toByte() }).objets("roads")
+                false
+            } catch (_: CarteIllisible) {
+                true
+            }
+        }
+        assertTrue(refusees > 0, "aucune tuile abîmée n'a été refusée")
     }
 
     @Test

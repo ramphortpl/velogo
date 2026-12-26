@@ -39,12 +39,12 @@ import fr.velogo.mobile.ecrans.EcranMoi
 import fr.velogo.mobile.ecrans.EcranReglages
 import fr.velogo.mobile.ecrans.EcranRouler
 import fr.velogo.mobile.ecrans.EcranTexteDeLicence
-import fr.velogo.mobile.ecrans.Emprunt
 import fr.velogo.mobile.essai.LiensDEssai
 import fr.velogo.mobile.essai.pagesDEssai
 import fr.velogo.mobile.navigation.Accueil
 import fr.velogo.mobile.navigation.BarreDOnglets
 import fr.velogo.mobile.navigation.ColonneDOnglets
+import fr.velogo.mobile.navigation.HAUTEUR_DE_LA_BARRE
 import fr.velogo.mobile.navigation.Itineraires
 import fr.velogo.mobile.navigation.Licences
 import fr.velogo.mobile.navigation.Moi
@@ -57,21 +57,21 @@ import fr.velogo.mobile.navigation.rememberNavigateur
 import fr.velogo.mobile.theme.VeloGo
 import java.time.LocalDate
 
-/** À partir de cette largeur, les onglets passent à gauche. */
-private val GRAND_ECRAN = 600.dp
+/** À partir de cette largeur, en dp, les onglets passent à gauche, et l'appli tourne avec l'écran. */
+const val GRAND_ECRAN = 600
 
 /** Toute l'appli : les onglets, et la page ouverte. */
 @Composable
 fun Appli(aujourdhui: LocalDate = rememberAujourdhui()) {
     val navigateur = rememberNavigateur()
-    val grand = LocalWindowInfo.current.containerDpSize.width >= GRAND_ECRAN
+    val grand = LocalWindowInfo.current.containerDpSize.width >= GRAND_ECRAN.dp
     // Ce que la barre d'onglets couvre en bas : les pages n'ont plus à s'en écarter.
-    val barre = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom).add(WindowInsets(bottom = 65.dp))
+    val barre = WindowInsets.navigationBars.only(WindowInsetsSides.Bottom).add(WindowInsets(bottom = HAUTEUR_DE_LA_BARRE))
     Row(Modifier.fillMaxSize().background(VeloGo.couleurs.fond)) {
         if (grand) ColonneDOnglets(navigateur.onglet, navigateur::ouvre)
         Column(Modifier.weight(1f)) {
             NavDisplay(
-                entries = navigateur.pages(pagesDeLAppli(navigateur, aujourdhui)),
+                entries = navigateur.pages(pagesDeLAppli(navigateur, aujourdhui, grand)),
                 modifier = Modifier.weight(1f).then(
                     if (grand) Modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.End)) else Modifier.consumeWindowInsets(barre),
                 ),
@@ -89,16 +89,19 @@ private val sansAnimation = NavDisplay.transitionSpec { EnterTransition.None tog
     NavDisplay.popTransitionSpec { EnterTransition.None togetherWith ExitTransition.None }
 
 @Composable
-private fun pagesDeLAppli(navigateur: Navigateur, aujourdhui: LocalDate) = entryProvider<NavKey> {
-    entry<Accueil>(metadata = sansAnimation) { EcranAccueil(aujourdhui, onRouler = { navigateur.ouvre(Onglet.ROULER) }) }
+private fun pagesDeLAppli(navigateur: Navigateur, aujourdhui: LocalDate, grand: Boolean) = entryProvider<NavKey> {
+    entry<Accueil>(metadata = sansAnimation) {
+        // Sur un grand écran, le logo est déjà au-dessus des onglets.
+        EcranAccueil(aujourdhui, avecLogo = !grand, onRouler = { navigateur.ouvre(Onglet.ROULER) })
+    }
     entry<Itineraires>(metadata = sansAnimation) { EcranItineraires() }
     entry<Rouler>(metadata = sansAnimation) { EcranRouler() }
     entry<Moi>(metadata = sansAnimation) { EcranMoi(aujourdhui, onReglages = { navigateur.ouvre(Reglages) }) }
     entry<Reglages> {
         EcranReglages(versionInstallee(), navigateur::retour, onLicences = { navigateur.ouvre(Licences) }, essai = { LiensDEssai(navigateur::ouvre) })
     }
-    entry<Licences> { EcranLicences(navigateur::retour, onEmprunt = { navigateur.ouvre(TexteDeLicence(it.name)) }) }
-    entry<TexteDeLicence> { EcranTexteDeLicence(Emprunt.valueOf(it.emprunt), navigateur::retour) }
+    entry<Licences> { EcranLicences(navigateur::retour, onEmprunt = { navigateur.ouvre(TexteDeLicence(it)) }) }
+    entry<TexteDeLicence> { EcranTexteDeLicence(it.emprunt, navigateur::retour) }
     pagesDEssai(navigateur)
 }
 

@@ -40,12 +40,17 @@ private fun lettre(graisse: Int, taille: Int, ligne: Int, police: FontFamily = n
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None),
     )
 
+/** Un gros chiffre, et l'unité qui le suit : toujours en largeur normale, et plus petite que lui. */
+class LettresDeChiffre(val valeur: TextStyle, tailleUnite: Int) {
+    val unite = lettre(700, tailleUnite, tailleUnite).toSpanStyle()
+}
+
 /** Les lettres de docs/STYLE.md, par leur usage. */
 object Lettres {
     /** Le chiffre dominant d'un écran : la semaine, l'année. */
-    val chiffreEcran = lettre(800, 64, 66, elargie, espace = -.03)
-    val chiffrePanneau = lettre(800, 50, 54, elargie, espace = -.03)
-    val chiffreCarte = lettre(800, 42, 44, elargie, espace = -.02)
+    val chiffreEcran = LettresDeChiffre(lettre(800, 64, 66, elargie, espace = -.03), tailleUnite = 20)
+    val chiffrePanneau = LettresDeChiffre(lettre(800, 50, 54, elargie, espace = -.03), tailleUnite = 18)
+    val chiffreCarte = LettresDeChiffre(lettre(800, 42, 44, elargie, espace = -.02), tailleUnite = 17)
     val chiffreDetail = lettre(700, 23, 28, chassesFixes = true)
     val chiffre = lettre(700, 19, 24, chassesFixes = true)
 
@@ -70,7 +75,4 @@ object Lettres {
 
     val onglet = lettre(500, 12, 15, etroite)
     val ongletCote = lettre(500, 13, 16, etroite)
-
-    /** L'unité, collée à un chiffre : toujours en largeur normale, et plus petite que lui. */
-    fun unite(taille: Int, graisse: Int = 700) = lettre(graisse, taille, taille).toSpanStyle()
 }

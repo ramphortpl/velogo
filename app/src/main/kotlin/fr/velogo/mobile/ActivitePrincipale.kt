@@ -29,6 +29,6 @@ class ActivitePrincipale : ComponentActivity() {
     @SuppressLint("SourceLockedOrientationActivity")
     private fun oriente(configuration: Configuration) {
         requestedOrientation =
-            if (configuration.smallestScreenWidthDp >= 600) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
+            if (configuration.smallestScreenWidthDp >= GRAND_ECRAN) ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED else ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
     }
 }

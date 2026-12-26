@@ -21,12 +21,12 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import fr.velogo.mobile.R
 import fr.velogo.mobile.theme.Lettres
+import fr.velogo.mobile.theme.LettresDeChiffre
 import fr.velogo.mobile.theme.VeloGo
 
 /** Un bloc pleine largeur. Entre deux, [EntreBlocs]. */
@@ -81,19 +81,19 @@ fun Ligne(
 
 /** Un chiffre et son unité, plus petite que lui, toujours sur la même ligne. */
 @Composable
-fun Chiffre(valeur: String, unite: String, lettres: TextStyle, tailleUnite: Int, modifier: Modifier = Modifier) {
+fun Chiffre(valeur: String, unite: String, lettres: LettresDeChiffre, modifier: Modifier = Modifier) {
     Text(
         buildAnnotatedString {
             append(valeur)
-            withStyle(Lettres.unite(tailleUnite)) { append("\u00A0$unite") }
+            withStyle(lettres.unite) { append("\u00A0$unite") }
         },
         // Compose ne serre pas les lettres plus hautes que leur interligne : sans cela, un gros chiffre prendrait trop de place.
         modifier.layout { mesurable, contraintes ->
             val texte = mesurable.measure(contraintes)
-            val hauteur = lettres.lineHeight.roundToPx()
+            val hauteur = lettres.valeur.lineHeight.roundToPx()
             layout(texte.width, hauteur) { texte.place(0, (hauteur - texte.height) / 2) }
         },
         softWrap = false,
-        style = lettres,
+        style = lettres.valeur,
     )
 }

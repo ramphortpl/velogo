@@ -1,6 +1,7 @@
 package fr.velogo.mobile.essai
 
 import android.app.Application
+import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -72,7 +73,8 @@ class EssaisTechniquesModele(application: Application) : AndroidViewModel(applic
             val (trajet, duree) = measureTimedValue { CalculDeTrajet(donnees, travail).calcule(etapes, Velo.ROUTE) }
             Resultat.Trajet(trajet.metres, duree)
         } catch (erreur: TrajetImpossible) {
-            Resultat.Echec("Aucun trajet : ${erreur.message}")
+            Log.w("VeloGo", "Trajet impossible", erreur)
+            Resultat.Echec("Aucun trajet. Il manque peut-être un morceau de la Corse.")
         }
     }
 

@@ -55,9 +55,9 @@ seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `
 ## Commandes
 
 ```bash
-# Tests et captures comparées, puis contrôle du code des deux versions
+# Tests et captures comparées, puis contrôle du code des deux versions et de l'essai
 ./gradlew jvmTest :itineraire:test :app:verifyRoborazziGithubEssai
-./gradlew lintGithubRelease lintPlayRelease
+./gradlew lintGithubRelease lintPlayRelease lintGithubEssai
 # Un écran change exprès : refaire les captures (docs/captures), puis les regarder
 ./gradlew recordRoborazziGithubEssai
 # « VeloGo essai », dans app/build/outputs/apk/github/essai
@@ -71,4 +71,5 @@ adb -s emulator-5554 emu kill
 node fabrique.mjs 11 12 && node apercus.mjs && node controle.mjs
 ```
 
-À chaque envoi, GitHub refait tout cela, essaie la partie commune sur un iPhone simulé, puis signe : `.github/workflows/fabrication.yml`.
+À chaque envoi, GitHub refait les tests, les captures et les contrôles, essaie la partie commune sur un iPhone simulé, puis signe :
+`.github/workflows/fabrication.yml`.

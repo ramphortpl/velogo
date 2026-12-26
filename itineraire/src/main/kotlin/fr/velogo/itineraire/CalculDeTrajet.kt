@@ -9,6 +9,7 @@ import btools.router.RoutingContext
 import btools.router.RoutingEngine
 import fr.velogo.noyau.Lieu
 import java.io.File
+import kotlin.math.abs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.ensureActive
@@ -78,7 +79,7 @@ private fun trajet(trace: OsmTrack) = Trajet(
     metres = trace.distance,
     montee = trace.ascend,
     points = trace.nodes.map(::point),
-    consignes = LectureVeloGo.consignes(trace).map { Consigne(it.rang, virage(it.commande), it.sortie) },
+    consignes = LectureVeloGo.consignes(trace).map { consigne(it.rang, it.commande, it.sortie) },
     voies = voies(trace),
 )
 
@@ -86,6 +87,9 @@ private fun point(point: OsmPathElement) = Trajet.Point(
     lieu = Lieu((point.iLat - 90_000_000) / 1e6, (point.iLon - 180_000_000) / 1e6),
     altitude = point.elev.takeUnless { point.sElev == Short.MIN_VALUE },
 )
+
+/** BRouter compte en négatif les sorties d'un giratoire qui se prend par la gauche. */
+internal fun consigne(rang: Int, commande: Int, sortie: Int) = Consigne(rang, virage(commande), abs(sortie))
 
 /** Les codes sont ceux de btools.router.VoiceHint. */
 private fun virage(commande: Int) = when (commande) {

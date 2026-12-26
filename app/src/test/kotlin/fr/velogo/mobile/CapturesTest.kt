@@ -1,7 +1,6 @@
 package fr.velogo.mobile
 
 import android.app.Application
-import android.content.pm.ActivityInfo
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.test.DeviceConfigurationOverride
 import androidx.compose.ui.test.WindowInsets
@@ -50,18 +49,10 @@ class CapturesTest(private val nom: String, private val vue: Vue) {
             // La page des composants est photographiée d'un coup, sur un écran très long.
             if (nom == "composants") RuntimeEnvironment.setQualifiers("+h${if (vue.textes > 1) 6400 else 3900}dp")
             RuntimeEnvironment.setFontScale(vue.textes)
-            // Une activité vide, pour ces images seulement : elle n'est pas dans l'appli.
+            ActiviteVide().before()
             val appli = ApplicationProvider.getApplicationContext<Application>()
-            with(shadowOf(appli.packageManager)) {
-                addOrUpdateActivity(
-                    ActivityInfo().apply {
-                        packageName = appli.packageName
-                        name = ComponentActivity::class.java.name
-                        theme = R.style.VeloGo
-                    },
-                )
-                getInternalMutablePackageInfo(appli.packageName).versionName = "0.0.0" // le vrai numéro change à chaque envoi
-            }
+            // Le vrai numéro change à chaque envoi.
+            shadowOf(appli.packageManager).getInternalMutablePackageInfo(appli.packageName).versionName = "0.0.0"
         }
     }
 
@@ -115,7 +106,7 @@ class CapturesTest(private val nom: String, private val vue: Vue) {
             "composants" to { ouvreReglages("Composants") },
             "feuille" to {
                 ouvreReglages("Composants")
-                ecran.onNodeWithText("Vélo : VTC · Gravel").performScrollTo().performClick()
+                ecran.onNodeWithText("VTC · Gravel").performScrollTo().performClick()
             },
             "fenetre" to {
                 ouvreReglages("Composants")

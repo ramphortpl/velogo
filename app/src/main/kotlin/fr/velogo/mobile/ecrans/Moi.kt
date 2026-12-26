@@ -44,7 +44,7 @@ fun EcranMoi(aujourdhui: LocalDate, onReglages: () -> Unit) {
         }
         Bloc(Modifier.padding(16.dp, 18.dp, 16.dp, 20.dp)) {
             Text("En ${aujourdhui.year}", Modifier.semantics { heading() }, VeloGo.couleurs.texte2, style = Lettres.semi)
-            Chiffre("0", "km", Lettres.chiffreEcran, tailleUnite = 20)
+            Chiffre("0", "km", Lettres.chiffreEcran)
             Text(
                 "Tes kilomètres, tes records et tes segments viendront avec ta première sortie.",
                 Modifier.padding(top = 14.dp),

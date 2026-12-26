@@ -2,6 +2,7 @@ package fr.velogo.itineraire
 
 import fr.velogo.noyau.Lieu
 import java.io.File
+import kotlin.math.abs
 import kotlin.system.measureTimeMillis
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -46,6 +47,12 @@ class CalculDeTrajetTest {
             runBlocking { calcul().calcule(listOf(enMer, citadelle), Velo.ROUTE) }
         }
         assertEquals("datafile dalle-E7_N41.rd5 not found", erreur.message)
+    }
+
+    @Test
+    fun `la sortie d'un giratoire se compte à partir de 1, même quand il se prend par la gauche`() {
+        assertEquals(Consigne(4, Virage.GIRATOIRE, 2), consigne(rang = 4, commande = 13, sortie = 2))
+        assertEquals(Consigne(4, Virage.GIRATOIRE, 2), consigne(rang = 4, commande = 14, sortie = -2))
     }
 
     @Test
@@ -99,7 +106,7 @@ class CalculDeTrajetTest {
         assertEquals(attendu.montee, trajet.montee)
         assertEquals(attendu.points, trajet.points.map { it.lieu })
         assertEquals(attendu.altitudes, trajet.points.map { it.altitude })
-        assertEquals(attendu.consignes.map { (rang, code, sortie) -> Consigne(rang, virages.getValue(code), sortie) }, trajet.consignes)
+        assertEquals(attendu.consignes.map { (rang, code, sortie) -> Consigne(rang, virages.getValue(code), abs(sortie)) }, trajet.consignes)
         assertEquals(attendu.metresParVoie, trajet.voies.groupingBy { it.attributs }.fold(0) { total, voie -> total + voie.metres })
         assertEquals("deux voies de suite ont les mêmes attributs", 0, trajet.voies.zipWithNext().count { (a, b) -> a.attributs == b.attributs })
     }

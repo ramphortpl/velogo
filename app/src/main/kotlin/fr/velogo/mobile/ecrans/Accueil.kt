@@ -30,19 +30,18 @@ import java.time.LocalDate
 
 /** Avant la première sortie. La semaine et les sorties se rempliront au jalon 6. */
 @Composable
-fun EcranAccueil(aujourdhui: LocalDate, onRouler: () -> Unit) {
-    Page("Accueil", avecLogo = true) {
+fun EcranAccueil(aujourdhui: LocalDate, avecLogo: Boolean, onRouler: () -> Unit) {
+    Page("Accueil", avecLogo = avecLogo) {
         Bloc(Modifier.padding(16.dp, 6.dp, 16.dp, 20.dp)) {
             Text("Cette semaine", Modifier.semantics { heading() }, VeloGo.couleurs.texte2, style = Lettres.semi)
-            Chiffre("0", "km", Lettres.chiffreEcran, tailleUnite = 20)
+            Chiffre("0", "km", Lettres.chiffreEcran)
             JoursDeLaSemaine(aujourdhui.dayOfWeek)
         }
         EntreBlocs()
         BlocVide(
             "Aucune sortie pour l'instant",
             "La première s'affichera ici, avec sa carte et son profil.",
-            bouton = "Rouler",
-            onBouton = onRouler,
+            bouton = "Rouler" to onRouler,
         )
     }
 }
@@ -53,14 +52,14 @@ private fun JoursDeLaSemaine(aujourdhui: DayOfWeek) {
     val couleurs = VeloGo.couleurs
     Row(Modifier.fillMaxWidth().padding(top = 60.dp).clearAndSetSemantics {}, Arrangement.spacedBy(8.dp)) {
         DayOfWeek.entries.zip("LMMJVSD".toList()) { jour, lettre ->
-            val oui = jour == aujourdhui
+            val enCours = jour == aujourdhui
             Column(Modifier.weight(1f), Arrangement.spacedBy(7.dp), Alignment.CenterHorizontally) {
-                Box(Modifier.fillMaxWidth().height(4.dp).background(if (oui) couleurs.vif else couleurs.filet))
+                Box(Modifier.fillMaxWidth().height(4.dp).background(if (enCours) couleurs.vif else couleurs.filet))
                 Text(
                     lettre.toString(),
-                    Modifier.background(if (oui) couleurs.vif else couleurs.bloc).widthIn(min = 26.dp).padding(vertical = 1.5.dp),
-                    if (oui) couleurs.surVif else couleurs.texte2,
-                    style = if (oui) Lettres.libelle.copy(fontWeight = FontWeight.Bold) else Lettres.libelle,
+                    Modifier.background(if (enCours) couleurs.vif else couleurs.bloc).widthIn(min = 26.dp).padding(vertical = 1.5.dp),
+                    if (enCours) couleurs.surVif else couleurs.texte2,
+                    style = if (enCours) Lettres.libelle.copy(fontWeight = FontWeight.Bold) else Lettres.libelle,
                     textAlign = TextAlign.Center,
                 )
             }

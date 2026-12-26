@@ -17,6 +17,9 @@ build/
 *.aab
 *.ipa
 
+# Données de la Corse pour les essais, à refaire (fabrique/README.md)
+/corse/
+
 # Outils et brouillons
 .idea/
 *.iml

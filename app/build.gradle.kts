@@ -7,7 +7,8 @@ plugins {
     alias(libs.plugins.roborazzi)
 }
 
-// Le numéro de la version : celui de la fabrication sur GitHub ; sur l'ordinateur, le nombre d'envois du dépôt.
+// Le numéro de la version : celui de la fabrication sur GitHub ; sur l'ordinateur, le nombre d'envois du dépôt. Il ne doit jamais
+// baisser : Android refuserait la mise à jour, et il faudrait désinstaller « VeloGo essai », avec ses sorties.
 val numero = providers.environmentVariable("GITHUB_RUN_NUMBER")
     .orElse(providers.exec { commandLine("git", "rev-list", "--count", "HEAD") }.standardOutput.asText)
     .map { it.trim().toInt() }
@@ -68,6 +69,7 @@ android {
             it.maxHeapSize = "2g"
             it.maxParallelForks = 3
             it.systemProperty("robolectric.pixelCopyRenderMode", "hardware") // les images de Roborazzi
+            it.systemProperty("robolectric.windowManager.useRequestedSize", "true") // une fenêtre a sa vraie largeur
         }
     }
 
@@ -81,9 +83,12 @@ android {
 }
 
 androidComponents {
+    // L'APK se télécharge depuis GitHub : ses bibliothèques y sont compressées. Google Play compresse lui-même ce qu'il envoie.
+    onVariants(selector().withFlavor("distribution" to "github")) { it.packaging.jniLibs.useLegacyPackaging = true }
     // Deux types suffisent : la vraie appli et l'essai.
     beforeVariants(selector().withBuildType("debug")) { it.enable = false }
     // Le code des deux distributions est le même : le tester une fois suffit. Un écran qui diffère prend la distribution en paramètre.
+    // Au jalon 3, leurs autorisations ne seront plus les mêmes (PARITE 2.1) : AutorisationsTest devra lire aussi celles de « play ».
     beforeVariants(selector().withFlavor("distribution" to "play")) { it.hostTests.values.forEach { tests -> tests.enable = false } }
 }
 
@@ -109,5 +114,4 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.robolectric)
     testImplementation(libs.roborazzi)
-    testImplementation(libs.roborazzi.compose)
 }

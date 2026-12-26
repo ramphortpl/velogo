@@ -2,7 +2,8 @@
 
 Prépare sur l'ordinateur les données qui vont dans l'appli. Pour l'instant, deux petits morceaux de Corte, dans `corte/` : les
 routes pour calculer un itinéraire, et la carte. `corte.sh` les refait. Ils servent aux tests et aux « Essais techniques » de
-« VeloGo essai ».
+« VeloGo essai ». La carte garde ses sept couches, et pas seulement les routes que demande le cahier des charges (4.8) : elle reste
+petite, et servira aussi à dessiner la carte dans les tests du jalon 4.
 
 Le long trajet de ces essais, de Corte à Ajaccio, demande toute la Corse. Ses 5 Mo ne sont pas dans le dépôt :
 

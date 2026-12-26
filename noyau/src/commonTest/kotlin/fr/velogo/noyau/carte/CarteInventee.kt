@@ -7,7 +7,7 @@ import okio.FileHandle
 class Entree(val tuile: Tuile, val contenu: String, val repetitions: Int = 1)
 
 /** Une carte PMTiles sans compression, avec un sommaire de second niveau par liste. */
-fun carteInventee(vararg listes: List<Entree>): FileHandle {
+fun carteInventee(vararg listes: List<Entree>): FichierEnMemoire {
     val contenus = Buffer()
     val sommaires = Buffer()
     val premierNiveau = mutableListOf<LigneDeSommaire>()
@@ -53,7 +53,7 @@ private fun Buffer.varint(nombre: Long) {
     writeByte(reste.toInt())
 }
 
-private class FichierEnMemoire(private val octets: ByteArray) : FileHandle(readWrite = false) {
+class FichierEnMemoire(val octets: ByteArray) : FileHandle(readWrite = false) {
     override fun protectedRead(fileOffset: Long, array: ByteArray, arrayOffset: Int, byteCount: Int): Int {
         if (fileOffset >= octets.size) return -1
         val taille = minOf(byteCount, octets.size - fileOffset.toInt())
