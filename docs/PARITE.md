@@ -19,7 +19,7 @@ dessiné au jalon 1.
 
 ## 3.1 Organisation
 
-- [ ] **3.1.1** Quatre onglets en bas jusqu'au jalon 11 : « Accueil », « Itinéraires », « Rouler » (une case pleine) et « Moi » · jalon 2 · preuve :
+- [x] **3.1.1** Quatre onglets en bas jusqu'au jalon 11 : « Accueil », « Itinéraires », « Rouler » (une case pleine) et « Moi » · jalon 2 · preuve : tests `quatre onglets, dans l'ordre, et « Accueil » ouvert` et `sur un téléphone, les onglets sont en bas, et « Rouler » a la même taille que les autres` ; captures `docs/captures/clair/accueil.png` et `docs/captures/sombre/accueil.png` ; Mi 9 Lite, le 26/12/2026
 - [ ] **3.1.2** Aucun onglet vide, aucun « bientôt » · jalon 7 · preuve :
 - [ ] **3.1.3** « Rouler », avant le départ : la pastille du GPS en haut, « Démarrer » en bas · jalon 3 · preuve :
 - [ ] **3.1.4** « Rouler », avant le départ : la carte · jalon 4 · preuve :
@@ -414,14 +414,14 @@ Déjà comptés ailleurs : les mentions des cartes, cliquables (3.5.10), et le l
 
 De 3.20.1 à 3.20.6 : automatiquement, à chaque envoi sur une branche de travail.
 
-- [ ] **3.20.1** Les tests, et le lint des deux versions · jalon 2 · preuve :
-- [ ] **3.20.2** APK signé et AAB, même signature vérifiée · jalon 2 · preuve :
-- [ ] **3.20.3** Bibliothèques natives compatibles avec les pages de 16 Ko · jalon 2 · preuve :
+- [x] **3.20.1** Les tests, et le lint des deux versions · jalon 2 · preuve : à chaque envoi, `.github/workflows/fabrication.yml`, machine « Tests et contrôles » : tests, captures comparées, lint de github et de play ; au vert le 26/12/2026 (fabrication n° 4), avec la partie commune sur un iPhone simulé
+- [x] **3.20.2** APK signé et AAB, même signature vérifiée · jalon 2 · preuve : `outils/signe.sh`, fabrication n° 4, le 26/12/2026 : l'APK et l'AAB portent l'empreinte notée dans `CLAUDE.md` ; essayé avec une clé jetable, il refuse toute autre empreinte
+- [x] **3.20.3** Bibliothèques natives compatibles avec les pages de 16 Ko · jalon 2 · preuve : `outils/pages16ko.py`, fabrication n° 4, le 26/12/2026 : bon pour les deux bibliothèques 64 bits de l'APK et de l'AAB ; ses essais : `outils/test_pages16ko.py`
 - [ ] **3.20.4** Jeton Mapbox présent quand il doit l'être, et seulement alors · jalon 4 · preuve :
 - [ ] **3.20.5** Version github essayée sur un émulateur Android 15 · jalon 3 · preuve :
 - [ ] **3.20.6** Version play essayée sur un émulateur Android 15, par l'APK que bundletool tire de l'AAB, avec un itinéraire calculé · jalon 9 · preuve :
 - [ ] **3.20.7** Release publiée (APK et AAB) seulement si tout a réussi et après « publie », avec la première section de docs/NOUVEAUTES.md ; cochée juste après la publication · jalon 10 · preuve :
-- [ ] **3.20.8** Dans le message du dernier commit, « [sans publication] » lance tout sans rien publier, et « [skip ci] » ne lance rien · jalon 2 · preuve :
+- [x] **3.20.8** Dans le message du dernier commit, « [sans publication] » lance tout sans rien publier, et « [skip ci] » ne lance rien · jalon 2 · preuve : « [sans publication] » : fabrication n° 4, le 26/12/2026, tout lancé jusqu'à la signature, rien de publié ; « [skip ci] » : l'envoi 4823c3b n'a lancé aucune fabrication
 - [ ] **3.20.9** « [essai mapbox] », seulement quand le moteur Mapbox change : l'émulateur affiche une vraie carte Mapbox ; sans cette mention, l'essai vérifie que les fonds sont proposés et l'accord demandé, puis annule · jalon 4 · preuve :
 - [ ] **3.20.10** Émulateur avec le moteur graphique ANGLE (-gpu swangle_indirect) : textes et position visibles sur les cartes MapLibre · jalon 4 · preuve :
 - [ ] **3.20.11** Scénario d'essai : une sortie simulée à Corte, le GPS muet, la pause automatique, la reprise après arrêt forcé, la première ouverture · jalon 3 · preuve :
@@ -433,7 +433,7 @@ De 3.20.1 à 3.20.6 : automatiquement, à chaque envoi sur une branche de travai
 - [ ] **3.20.17** Captures d'écran et film du démarrage d'une sortie publiés avec la fabrication · jalon 9 · preuve :
 - [ ] **3.20.18** Le scénario retrouve les éléments par leur texte ou leur description, et vérifie un itinéraire à l'écran (points bleus comptés) · jalon 9 · preuve :
 - [ ] **3.20.19** Le scénario écarte les pannes de l'émulateur sans jamais masquer une panne de l'appli · jalon 9 · preuve :
-- [ ] **3.20.20** Mémoire des téléchargements écrite avant toute étape qui reçoit le mot de passe de la clé, jamais avec lui · jalon 2 · preuve :
+- [x] **3.20.20** Mémoire des téléchargements écrite avant toute étape qui reçoit le mot de passe de la clé, jamais avec lui · jalon 2 · preuve : la clé n'arrive que sur la machine « Signature », qui n'a pas de mémoire et ne démarre qu'après les deux autres, seules à en écrire une ; journal des fabrications n° 2 et n° 4, le 26/12/2026
 - [ ] **3.20.21** Chaque écran a une version « contenu », rendue en image au format du Mi 9 Lite : clair, sombre, tablette · jalon 10 · preuve :
 - [ ] **3.20.22** Calculs testés sur l'ordinateur ; itinéraires calculés pour de vrai, sur des données réelles · jalon 7 · preuve :
 - [ ] **3.20.23** Au moins 567 tests (208 sur les calculs, 16 sur les itinéraires, 343 sur l'appli) · jalon 10 · preuve :

@@ -80,6 +80,7 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+  # GitHub manque parfois de Mac : il annule alors cette machine au bout de 15 minutes. La relancer : gh run rerun NUMÉRO --failed
   iphone:
     name: Partie commune, sur un iPhone simulé
     runs-on: macos-26
