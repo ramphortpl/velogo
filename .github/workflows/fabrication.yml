@@ -108,7 +108,6 @@ jobs:
   signature:
     name: Signature
     needs: [controles, iphone]
-    if: vars.VELOGO_EMPREINTE != '' # à retirer dès que la clé existe
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

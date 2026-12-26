@@ -52,6 +52,13 @@ Aucun code n'est écrit. Prochain : mon accord sur le plan du jalon 2, le socle.
 seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `play`. Détail dans `docs/PLAN.md`.
 À côté : `fabrique/` prépare les données des cartes et des itinéraires ; `outils/`, les icônes et la signature.
 
+## Signature
+
+La clé de VeloGo est dans les secrets GitHub, avec une copie ailleurs. Perdue, plus aucune mise à jour n'est possible : ne la
+remplace jamais. L'empreinte SHA-256 de son certificat, publique, est la seule de ce fichier, car `outils/signe.sh` l'y cherche :
+
+`BF:92:FD:14:EB:AD:D5:D9:9A:BD:5B:10:1F:E4:E4:20:6E:78:3E:8F:8D:D6:88:C7:3C:30:22:75:6D:9B:A2:72`
+
 ## Commandes
 
 ```bash
@@ -62,6 +69,8 @@ seule entrée chacun. `app` : écrans, GPS, notification, versions `github` et `
 ./gradlew recordRoborazziGithubEssai
 # « VeloGo essai », dans app/build/outputs/apk/github/essai
 ./gradlew assembleGithubEssai
+# L'empreinte d'un APK : la même que dans « Signature », en minuscules et sans les deux-points
+~/Android/Sdk/build-tools/36.0.0/apksigner verify --print-certs fichier.apk
 # Essais de la protection du téléphone et des outils
 python3 .claude/hooks/test_protege_telephone.py && python3 fabrique/test_decoupe_rd5.py && python3 outils/test_pages16ko.py
 # Téléphone simulé, Android 15, sans fenêtre (en arrière-plan) ; puis son arrêt
