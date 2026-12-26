@@ -10,7 +10,8 @@ la vraie, ce qui ne fait que lire (dumpsys, pidof, logcat, pm list, pm path).
 Ce qui demande l'accord de la personne : toucher l'écran du téléphone (le script ne sait pas quelle appli est affichée), y
 installer une appli, par adb, par l'outil android ou par Gradle (là, seulement la version d'essai : les autres sont refusées),
 et retirer la version d'essai ou effacer ses données : elle contient de vraies sorties.
-Dans le doute, la commande est refusée. Limite : le script lit la commande, pas le contenu d'un fichier de script.
+Dans le doute, la commande est refusée. Limites : le script lit la commande, pas le contenu d'un fichier de script ; et il ne
+voit pas qu'un fichier de la version d'essai serait remplacé par un autre (cp, >, adb push).
 Après une modification : python3 .claude/hooks/test_protege_telephone.py
 """
 import functools
@@ -24,7 +25,8 @@ VELOGO = re.compile(r'fr\.velogo\.(app|mobile)(?!\.essai|\w)')
 PERTE = re.compile(r'uninstall|clear-app-state|\b(pm|package)\b\W{0,6}clear\b', re.I)
 # Ce qui ferait perdre les sorties de la version d'essai (pas de son appli de test) : la retirer, la vider, effacer ses fichiers.
 ESSAI_SEULE = re.compile(r'fr\.velogo\.mobile\.essai(?!\.test|\w)')
-PERTE_ESSAI = re.compile(PERTE.pattern + r'|\breinstall\b|(?<!\S)(\S*/)?(rm|rmdir|unlink|mv)(?!\S)|(?<!\S)-delete\b', re.I)
+PERTE_ESSAI = re.compile(
+    PERTE.pattern + r'|\breinstall\b|(?<!\S)(\S*/)?(rm|rmdir|unlink|mv|truncate)(?!\S)|(?<!\S)-delete\b', re.I)
 PAQUET = re.compile(r'[A-Za-z]\w*(\.[A-Za-z]\w*)+')
 ARCHIVE = re.compile(r'\.(apk|apks|aab|ipa|zip)$', re.I)
 SEPARATEUR = re.compile(r'[;|&()]+')  # shlex colle les suites : « ); » est un seul mot
@@ -44,7 +46,8 @@ LECTURES_PM = {'list', 'path', 'dump'}
 LECTURES_MCP = {'snapshot', 'screenshot'}
 GESTES = {'am', 'monkey', 'appops', 'deviceidle', 'settings', 'run-as', 'kill', 'pkill', 'killall', 'open', 'close'}
 INSTALLE = re.compile(r'[:\w-]*\binstall(?!Dist)', re.I)  # tâches Gradle : installGithubEssai, :app:install…
-DESINSTALLE = re.compile(r'uninstall|connected\w*(test|check|coverage)|deviceandroidtest|devicecheck', re.I)
+DESINSTALLE = re.compile(r'uninstall|connected|deviceandroidtest|devicecheck|(^|:)device', re.I)
+TACHES_DU_TELEPHONE = ('install', 'uninstall', 'connected', 'device')  # le premier mot de leur nom
 # Les commandes de l'outil android de Google qui agissent sur un appareil.
 ANDROID_APPAREIL = {'run', 'install', 'input', 'layout', 'screen', 'profiler', 'device'}
 TOUCHE = "elle ouvre, arrête ou modifie VeloGo (l'ancienne appli ou la vraie) sur le téléphone"
@@ -239,8 +242,9 @@ def question(m, commande):
     """Ce que la personne accepte elle-même, à chaque fois : un appui sur son écran, une appli installée, l'essai vidé."""
     noms, texte = [outil(mot) for mot in m], ' '.join(m)
     appui = re.search(r'(?<!\S)(/system/bin/)?(input|sendevent)(?!\S)', texte)
-    # Le verbe peut se cacher dans une variable (adb $V …) : il est alors ailleurs dans la commande.
-    if OUTILS_APPLI & set(noms) and ESSAI_SEULE.search(texte) and PERTE_ESSAI.search(commande if '$' in texte else texte):
+    # Un verbe de perte compte quelle que soit l'écriture. Il peut se cacher dans une variable (adb $V …) : il est alors ailleurs.
+    outil_appli = OUTILS_APPLI & set(noms) and PERTE_ESSAI.search(commande if '$' in texte else texte)
+    if ESSAI_SEULE.search(texte) and (outil_appli or PERTE.search(texte)):
         return VIDE_ESSAI
     if {'gradlew', 'gradle'} & set(noms) and any(DESINSTALLE.search(mot) for mot in m):
         return VIDE_ESSAI
@@ -265,6 +269,10 @@ def controle_gradle(m):
         if DESINSTALLE.search(tache) and 'essai' not in tache.lower():
             return ("cette tâche Gradle désinstalle l'appli du téléphone branché, parfois seulement à la fin des "
                     "tests ; choisis la variante d'essai")
+        # Gradle comprend « uGE » pour uninstallGithubEssai.
+        debut = re.match('[A-Za-z]?[a-z]*', tache.rsplit(':', 1)[-1])[0].lower()
+        if debut and any(mot.startswith(debut) and mot != debut for mot in TACHES_DU_TELEPHONE):
+            return 'cette tâche Gradle est abrégée, et pourrait toucher au téléphone branché ; écris son nom en entier'
     return None
 
 

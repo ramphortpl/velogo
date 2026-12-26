@@ -162,6 +162,18 @@ REFUSEES = [
     'adb shell pm clear fr.velogo.app --serial emulator-5554',
     # Gradle installerait une autre version que l'essai
     './gradlew :app:installGithubRelease',
+    # Gradle comprend les noms abrégés : uGE vaut uninstallGithubEssai
+    './gradlew uGE',
+    './gradlew :app:uA',
+    './gradlew UGE',
+    './gradlew unGiEs',
+    './gradlew cGEAT',
+    './gradlew :app:conAT',
+    './gradlew iGR',
+    './gradlew jvmTest insGR',
+    './gradlew dC',
+    './gradlew connectedC',
+    './gradlew :app:deviceC',
 ]
 
 # Permises seulement si la personne répond oui : la question est posée à chaque fois
@@ -216,6 +228,12 @@ DEMANDEES = [
     './gradlew :app:uninstallGithubEssai',
     './gradlew :app:connectedGithubEssaiAndroidTest',
     './gradlew testGithubEssaiUnitTest connectedGithubEssaiAndroidTest',
+    './gradlew :app:connectedGithubEssaiA',
+    'adb shell run-as fr.velogo.mobile.essai truncate -s 0 databases/sorties.db',
+    'adb shell truncate -s 0 /sdcard/Android/data/fr.velogo.mobile.essai/files/cartes/corse.pmtiles',
+    # Le même filet que pour VeloGo : quelle que soit l'écriture
+    'python3 -c "import subprocess; subprocess.run([\'adb\', \'uninstall\', \'fr.velogo.mobile.essai\'])"',
+    "python3 - <<'EOF'\nimport os\nos.system('adb shell pm clear fr.velogo.mobile.essai')\nEOF",
 ]
 
 PERMISES = [
@@ -229,6 +247,10 @@ PERMISES = [
     'ANDROID_SERIAL=emulator-5554 ./gradlew connectedGithubEssaiAndroidTest',
     'export ANDROID_SERIAL=emulator-5554; ./gradlew connectedCheck',
     './gradlew testGithubEssaiUnitTest lint',
+    './gradlew jvmTest :itineraire:test :app:verifyRoborazziGithubEssai lintPlayRelease assembleGithubEssai',
+    './gradlew --console=plain :noyau:iosSimulatorArm64Test :noyau:compileAndroidDeviceTest dependencies init check clean',
+    'ANDROID_SERIAL=emulator-5554 ./gradlew uGE',
+    'python3 -c "import subprocess; subprocess.run([\'adb\', \'uninstall\', \'fr.velogo.mobile.essai.test\'])"',
     'adb shell rm /data/local/tmp/capture.png',
     'adb logcat -c && adb logcat -d',
     'adb shell dumpsys package fr.velogo.app',
