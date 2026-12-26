@@ -27,7 +27,8 @@ jarsigner -verify "$aab" | grep -q '^jar verified'
 
 empreintes() { tr -d ': ' | tr a-f A-F | sort -u; }
 attendue=$({ grep -oE '\b([0-9A-F]{2}:){31}[0-9A-F]{2}\b' "$racine/CLAUDE.md" || true; } | empreintes)
-de_l_apk=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^Signer.* certificate SHA-256 digest: //p' | empreintes)
+# Selon sa version, apksigner écrit « Signer #1 certificate… » ou « V3.0 Signer: certificate… ».
+de_l_apk=$("$apksigner" verify --print-certs "$apk" | sed -n 's/^.*certificate SHA-256 digest: //p' | empreintes)
 de_l_aab=$(keytool -printcert -jarfile "$aab" | sed -n 's/^.*SHA256: //p' | empreintes)
 echo "Empreinte attendue : $attendue"
 echo "Celle de l'APK      : $de_l_apk"
